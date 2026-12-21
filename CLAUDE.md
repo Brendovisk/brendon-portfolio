@@ -1,0 +1,43 @@
+@AGENTS.md
+
+# Brendon Franco — portfolio
+
+Personal portfolio with an artistic, Awwwards-level feel. Brief, copy and visual references: `docs/brainstorm.md` and `docs/references/`.
+
+## Stack
+
+- Next.js 16 (App Router, `cacheComponents` on), React 19, TypeScript, Tailwind 4
+- GSAP 3.15 + `@gsap/react`, Lenis smooth scroll
+- Three.js + React Three Fiber for WebGL, Matter.js for 2D physics
+- Vitest + Testing Library (jsdom) for unit tests
+
+## Commands
+
+- `npm run dev`: dev server
+- `npm test`: unit tests once; `npm run test:watch` in watch mode
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`: run all three plus tests before calling work done
+
+## Code rules
+
+- **Comments only when they carry a real purpose**: a non-obvious why, a workaround, a browser or library quirk. No comments that restate the code, narrate steps, or label sections.
+- Build `className`s with `cn()` from `@/lib/cn` (clsx + tailwind-merge) whenever classes are conditional or a `className` prop is merged in. Later classes win on conflicts.
+- Import `gsap` and its plugins from `@/lib/gsap`, never from `"gsap"` directly, so plugins are registered.
+- In components, use `useGSAP` with a `scope`. Callbacks that create tweens after setup go through `contextSafe`.
+- Every motion effect has a reduced-motion path. Gate effects with `gsap.matchMedia()` and the queries in `@/lib/media`.
+- Never call `Math.random()`, `Date.now()` or other unstable values during render: `cacheComponents` prerendering rejects them. Use them inside effects.
+- Effects render real DOM for content (text, `<img>`, lists) and only add visuals on top, so content stays accessible and indexable.
+- Pure math (layout mapping, sizing) lives in plain functions so it can be unit tested without WebGL.
+
+## Structure
+
+- `src/app`: routes. `/lab` is the sandbox for motion experiments before they go into real pages.
+- `src/components/motion`: DOM and physics effects (Matter.js).
+- `src/components/webgl`: the shared WebGL stage (one canvas for the whole site), image distortion and the ink cursor.
+- `src/components/transition`: intro loader and page transitions. Use `TransitionLink` for internal links.
+- `src/components/providers`: app-wide providers (smooth scroll).
+- `src/lib`: shared helpers.
+
+## Tests
+
+- Every component gets a colocated `*.test.tsx` covering rendering, accessibility attributes, reduced-motion behavior and cleanup on unmount.
+- WebGL shaders can't run in jsdom: test the gating, registration and math around them instead, and mock `@react-three/fiber`'s `Canvas`.
