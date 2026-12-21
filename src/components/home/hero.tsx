@@ -1,5 +1,7 @@
 import { PhysicsLetters } from "@/components/motion/physics-letters";
+import { SpotlightReveal } from "@/components/motion/spotlight-reveal";
 import { EMAIL, mailto, site } from "@/content/site";
+import { cn } from "@/lib/cn";
 import { Arrow } from "./arrow";
 import { ProofSheet } from "./proof-sheet";
 import { StickHint } from "./stick-hint";
@@ -36,27 +38,45 @@ export function Hero() {
         />
       </div>
 
-      <ProofSheet className="grid flex-1 gap-8 p-5 md:grid-cols-[1fr_minmax(18rem,26rem)] md:gap-12 md:p-10">
-        <h1
-          id="hero-name"
-          className="self-end font-condensed text-[clamp(4rem,12vw,12rem)] leading-[0.82] font-extrabold tracking-[-0.02em] uppercase"
+      <ProofSheet className="flex flex-1 flex-col">
+        <SpotlightReveal
+          className="grid flex-1 gap-8 p-5 md:grid-cols-[1fr_minmax(18rem,26rem)] md:gap-12 md:p-10"
+          revealClassName="bg-ink text-stock"
+          reveal={<HeroCopy lens />}
         >
-          <span className="sr-only">{site.name},</span> Frontend <br />
-          Engineer
-        </h1>
-        <div className="flex flex-col justify-between gap-8">
-          <p className="text-2xl leading-tight font-semibold text-balance md:text-[2rem]">{site.pitch}</p>
-          <p className="text-lg leading-snug">{site.experienceLine}</p>
-          <a
-            href={mailto}
-            className="inline-flex items-center gap-3 self-start border-b-[3px] border-current text-2xl font-bold hover:border-transparent md:text-3xl"
-          >
-            Email Brendon
-            <Arrow />
-            <span className="sr-only"> ({EMAIL})</span>
-          </a>
-        </div>
+          <HeroCopy />
+        </SpotlightReveal>
       </ProofSheet>
     </section>
+  );
+}
+
+function HeroCopy({ lens = false }: { lens?: boolean }) {
+  return (
+    <>
+      <h1
+        id={lens ? undefined : "hero-name"}
+        className="self-end font-condensed text-[clamp(4rem,12vw,12rem)] leading-[0.82] font-extrabold tracking-[-0.02em] uppercase"
+      >
+        {!lens && <span className="sr-only">{site.name},</span>} Frontend <br />
+        Engineer
+      </h1>
+      <div className="flex flex-col justify-between gap-8">
+        <p className="text-2xl leading-tight font-semibold text-balance md:text-[2rem]">{site.pitch}</p>
+        <p className="text-lg leading-snug">{site.experienceLine}</p>
+        <a
+          href={lens ? undefined : mailto}
+          className={cn(
+            "inline-flex items-center gap-3 self-start border-b-[3px] border-current text-2xl font-bold md:text-3xl",
+            // Keyed to the real link's hover, so the copy in the lens drops its underline with it.
+            "[[data-spotlight]:has(a[href]:hover)_&]:border-transparent",
+          )}
+        >
+          Email Brendon
+          <Arrow />
+          {!lens && <span className="sr-only"> ({EMAIL})</span>}
+        </a>
+      </div>
+    </>
   );
 }

@@ -13,8 +13,9 @@ describe("Hero", () => {
 
   it("states the pitch and role", () => {
     render(<Hero />);
-    expect(screen.getByText(site.pitch)).toBeInTheDocument();
-    expect(screen.getByText(site.experienceLine)).toBeInTheDocument();
+    const ignore = "[data-lens] *, script, style";
+    expect(screen.getByText(site.pitch, { ignore })).toBeInTheDocument();
+    expect(screen.getByText(site.experienceLine, { ignore })).toBeInTheDocument();
   });
 
   it("makes email the primary action and spells out the address for screen readers", () => {
@@ -40,6 +41,18 @@ describe("Hero sorts", () => {
     expect(letters.map((letter) => letter.textContent).join("")).toBe("BRENDON");
     letters.forEach((letter) => expect(letter).toHaveClass("cursor-grab", "text-paper"));
     expect(container.querySelector("[data-loose]")).toBeNull();
+  });
+
+  it("shows the proof's negative through a lens hidden from assistive tech, without a second h1, id or link", () => {
+    const { container } = render(<Hero />);
+    const lens = container.querySelector("[data-lens]")!;
+    expect(lens).toHaveAttribute("aria-hidden", "true");
+    expect(lens).toHaveClass("bg-ink", "text-stock");
+    expect(lens).toHaveTextContent(/Frontend\s*Engineer/);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(container.querySelectorAll("#hero-name")).toHaveLength(1);
+    expect(lens.querySelector("a[href]")).toBeNull();
+    expect(screen.getAllByRole("link", { name: /Email Brendon/ })).toHaveLength(1);
   });
 
   it("sets the E upside down, through CSS when motion is reduced", () => {
