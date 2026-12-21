@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import Matter from "matter-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { gsap } from "@/lib/gsap";
+import { markCovered, markRevealed } from "@/lib/reveal";
 import { media } from "@/test/media";
 import { mockElementRects } from "@/test/rects";
 import { PhysicsLetters } from "./physics-letters";
@@ -206,5 +207,80 @@ describe("PhysicsLetters sensor permission", () => {
     tap();
 
     expect(requestPermission).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("PhysicsLetters entrance", () => {
+  let rects: ReturnType<typeof mockElementRects>;
+  beforeEach(() => {
+    rects = mockElementRects();
+  });
+  afterEach(() => {
+    rects.mockRestore();
+    markCovered();
+    vi.restoreAllMocks();
+  });
+
+  const entrance = { delay: 0, stagger: 0 };
+
+  it("holds the letters just above the container while the page is covered", () => {
+    const add = vi.spyOn(Matter.Composite, "add");
+    const { container } = render(<PhysicsLetters text="AB" shape="box" entrance={entrance} />);
+    gsap.ticker.tick();
+
+    letters(container).forEach((span) => {
+      // Fully above the top edge (bottom at or over it), at a random height.
+      const y = Number(span.style.transform.match(/^translate3d\([-\d.]+px, ([-\d.]+)px/)?.[1]);
+      expect(y).toBeLessThanOrEqual(-100);
+    });
+    const added = add.mock.calls.flatMap(([, objects]) => (Array.isArray(objects) ? objects : [objects]));
+    expect(added.filter((object) => object.type === "body" && !(object as Matter.Body).isStatic)).toHaveLength(0);
+  });
+
+  it("drops every letter into the world once the page is uncovered", () => {
+    const add = vi.spyOn(Matter.Composite, "add");
+    render(<PhysicsLetters text="AB" shape="box" entrance={entrance} />);
+
+    markRevealed();
+    gsap.ticker.tick();
+
+    const dropped = add.mock.calls
+      .map(([, object]) => object)
+      .filter((object) => !Array.isArray(object) && object.type === "body" && !(object as Matter.Body).isStatic);
+    expect(dropped).toHaveLength(2);
+  });
+
+  it("stops waiting for the reveal on unmount", () => {
+    const add = vi.spyOn(Matter.Composite, "add");
+    const { unmount } = render(<PhysicsLetters text="AB" shape="box" entrance={entrance} />);
+    unmount();
+    add.mockClear();
+
+    markRevealed();
+    gsap.ticker.tick();
+
+    expect(add).not.toHaveBeenCalled();
+  });
+});
+
+describe("PhysicsLetters flipped letter", () => {
+  let rects: ReturnType<typeof mockElementRects>;
+  beforeEach(() => {
+    rects = mockElementRects();
+  });
+  afterEach(() => rects.mockRestore());
+
+  it("marks only the flipped letter", () => {
+    const { container } = render(<PhysicsLetters text="ABC" flipped={1} />);
+    expect(letters(container).map((span) => span.hasAttribute("data-flipped"))).toEqual([false, true, false]);
+  });
+
+  it("starts the flipped letter's body half a turn round, so it rests upside down", () => {
+    const { container } = render(<PhysicsLetters text="AB" shape="box" flipped={1} />);
+    const [plain, flipped] = letters(container).map((span) =>
+      Number(span.style.transform.match(/rotate\(([-\d.e]+)rad\)/)?.[1]),
+    );
+    expect(plain).toBeCloseTo(0, 1);
+    expect(flipped).toBeCloseTo(Math.PI, 1);
   });
 });

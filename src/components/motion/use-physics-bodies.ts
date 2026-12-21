@@ -4,6 +4,7 @@ import { type RefObject } from "react";
 import Matter from "matter-js";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { FINE_POINTER, MOTION_OK, matches } from "@/lib/media";
+import { whenRevealed } from "@/lib/reveal";
 import { gravityFromOrientation, shakeKick, windowKick, type Vec, type WindowFrame } from "./physics-math";
 
 export type PhysicsOptions = {
@@ -17,6 +18,11 @@ export type PhysicsOptions = {
   gravity?: number;
   /** Hops one body once after `delay` seconds, so the pile reads as loose before anyone touches it. */
   nudge?: { index: number; delay: number };
+  /**
+   * Bodies wait just above the container and drop in, in random order, once the page is uncovered
+   * (see `@/lib/reveal`): after `delay` seconds, roughly one every `stagger`.
+   */
+  entrance?: { delay: number; stagger: number };
   /** Moving or resizing the browser window throws the bodies around. */
   shake?: boolean;
   /** On phones, gravity follows the device tilt and a shake kicks the bodies. */
@@ -61,6 +67,8 @@ type Item = {
   y0: number;
   w: number;
   h: number;
+  /** The angle the body is set at: 0, or half a turn for a flipped one. */
+  rest: number;
 };
 
 export function usePhysicsBodies(
@@ -72,6 +80,7 @@ export function usePhysicsBodies(
     startOn = "mount",
     gravity = 1.2,
     nudge,
+    entrance,
     shake = false,
     tilt = false,
   }: PhysicsOptions = {},
@@ -83,7 +92,7 @@ export function usePhysicsBodies(
       if (!container) return;
 
       const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
+      mm.add(MOTION_OK, (context) => {
         const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Query } = Matter;
 
         const engine = Engine.create({ gravity: { x: 0, y: gravity } });
@@ -101,7 +110,11 @@ export function usePhysicsBodies(
           const y0 = r.top - box.top + r.height / 2;
           const radius =
             shape === "pill" ? r.height / 2 : Math.min(r.width, r.height) * (shape === "glyph" ? 0.12 : 0.03);
-          const startY = spawn === "above" ? y0 - box.height - gsap.utils.random(0, box.height) : y0;
+          const startY = entrance
+            ? inner.top - r.height / 2 - gsap.utils.random(0, r.height * 0.6)
+            : spawn === "above"
+              ? y0 - box.height - gsap.utils.random(0, box.height)
+              : y0;
           const body = Bodies.rectangle(x0, startY, r.width, shape === "glyph" ? r.height * 0.8 : r.height, {
             restitution: 0.35,
             friction: 0.4,
@@ -112,9 +125,13 @@ export function usePhysicsBodies(
             // Extra rotational inertia keeps labels from landing upside down.
             Body.setInertia(body, body.inertia * 6);
           }
-          Body.setAngle(body, spawn === "above" ? gsap.utils.random(-0.25, 0.25) : 0);
-          Body.setAngularVelocity(body, gsap.utils.random(-0.03, 0.03));
-          return { el, body, x0, y0, w: el.offsetWidth, h: el.offsetHeight };
+          // A set-upside-down element (data-flipped) starts half a turn round and so lands that way.
+          const flip = el.hasAttribute("data-flipped") ? Math.PI : 0;
+          const tilt = entrance ? 0.2 : spawn === "above" ? 0.25 : 0;
+          Body.setAngle(body, flip + gsap.utils.random(-tilt, tilt));
+          // Entering bodies get their spin as they drop.
+          if (!entrance) Body.setAngularVelocity(body, gsap.utils.random(-0.03, 0.03));
+          return { el, body, x0, y0, w: el.offsetWidth, h: el.offsetHeight, rest: flip };
         });
 
         const mouse = Mouse.create(container);
@@ -136,14 +153,45 @@ export function usePhysicsBodies(
           mouse,
           constraint: { stiffness: 0.18, damping: 0.1 },
         });
+        // Entering bodies start above the ceiling's line, so the ceiling waits until they are all inside.
+        let ceilingPending = (shake || tilt) && Boolean(entrance);
+        // While the entrance settles, slow bodies are turned back towards their set angle, so a
+        // random fall still ends in a readable word. Afterwards physics is left alone.
+        let righting = false;
         Composite.add(engine.world, [
           floor,
           left,
           right,
-          ...(shake || tilt ? [ceiling] : []),
+          ...((shake || tilt) && !entrance ? [ceiling] : []),
           drag,
-          ...items.map((i) => i.body),
+          ...(entrance ? [] : items.map((i) => i.body)),
         ]);
+        const stopWaiting = entrance
+          ? whenRevealed(() =>
+              // Created after setup, so add them to the context to have them killed on cleanup.
+              context.add(() => {
+                let at = entrance.delay;
+                for (const { body, h } of gsap.utils.shuffle([...items])) {
+                  gsap.delayedCall(at, () => {
+                    Composite.add(engine.world, body);
+                    // Thrown down rather than dropped from rest, so each one lands with a snap. The spin
+                    // stays small enough that it rocks back onto its foot instead of landing on its side.
+                    // Speeds scale with the letter, so small type lands as gently as large type.
+                    Body.setVelocity(body, {
+                      x: gsap.utils.random(-0.0035, 0.0035) * h,
+                      y: gsap.utils.random(0.045, 0.085) * h,
+                    });
+                    Body.setAngularVelocity(body, gsap.utils.random(-0.015, 0.015));
+                  });
+                  at += entrance.stagger * gsap.utils.random(0.3, 1.9);
+                }
+                righting = true;
+                gsap.delayedCall(at + 1.8, () => {
+                  righting = false;
+                });
+              }),
+            )
+          : () => {};
 
         if (nudge) {
           gsap.delayedCall(nudge.delay, () => {
@@ -240,7 +288,18 @@ export function usePhysicsBodies(
             frame = next;
             if (k) kick(k);
           }
+          if (righting) {
+            for (const { body, rest } of items) {
+              if (Math.hypot(body.velocity.x, body.velocity.y) > 2) continue;
+              const off = Math.atan2(Math.sin(body.angle - rest), Math.cos(body.angle - rest));
+              Body.setAngularVelocity(body, body.angularVelocity * 0.9 - off * 0.02);
+            }
+          }
           Engine.update(engine, Math.min(deltaMs, 1000 / 60));
+          if (ceilingPending && items.every(({ body }) => body.bounds.min.y > inner.top)) {
+            ceilingPending = false;
+            Composite.add(engine.world, ceiling);
+          }
           render();
         };
         gsap.ticker.add(tick);
@@ -281,6 +340,7 @@ export function usePhysicsBodies(
         window.addEventListener("resize", onResize);
 
         return () => {
+          stopWaiting();
           gsap.ticker.remove(tick);
           trigger?.kill();
           window.removeEventListener("resize", onResize);
