@@ -4,15 +4,17 @@ import { EMAIL, mailto, site } from "@/content/site";
 import { Hero } from "./hero";
 
 describe("Hero", () => {
-  it("names Brendon in the page's only h1", () => {
+  it("headlines the role and still names Brendon in the page's only h1", () => {
     render(<Hero />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Brendon\s*Franco/);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1).toHaveAccessibleName("Brendon Franco, Frontend Engineer");
+    expect(h1.querySelector(".sr-only")).toHaveTextContent("Brendon Franco");
   });
 
   it("states the pitch and role", () => {
     render(<Hero />);
     expect(screen.getByText(site.pitch)).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(site.tagline))).toBeInTheDocument();
+    expect(screen.getByText(site.experienceLine)).toBeInTheDocument();
   });
 
   it("makes email the primary action and spells out the address for screen readers", () => {
