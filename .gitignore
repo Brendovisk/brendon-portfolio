@@ -42,3 +42,10 @@ next-env.d.ts
 
 # personal brief and third-party reference screenshots, kept local
 /docs/
+
+# impeccable: keep design.json and surfaces/, ignore per-run artifacts
+/.impeccable/review/
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/decision-payload.json
+/.impeccable/hook.cache.json
