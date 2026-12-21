@@ -167,10 +167,10 @@ Square, always (0px radius, including the physics pile tags, which override the 
 ## Components
 
 ### Proof Sheet (signature)
-*A pulled proof: the unit of emphasis.* Solid Proof Stock with Ink text via `on-stock`, square, padded 20px (40px from md), with eight Lead crop marks sitting 20px (32px from md) outside its corners. Holds the hero name and pitch, and the Experience list. Contents inside use 2px Ink rules.
+*A pulled proof: the unit of emphasis.* Solid Proof Stock with Ink text via `on-stock`, square, padded 20px (40px from md), with eight Lead crop marks sitting 20px (32px from md) outside its corners. Holds the hero name and pitch, and the Experience list. Contents inside use 2px rules in the text colour (Ink, or Proof Stock inside the lens).
 
 ### The Negative Lens
-*Hold a light to the proof.* On the hero proof, a circle under the pointer shows the proof's negative: Ink stock with Proof Stock type, the same words in the same places (an aria-hidden, inert copy clipped to the circle). It opens when the mouse comes in (about a tenth of the proof's width, 80 to 170px), follows with a short lag, widens 2.6x while pressed and closes on leave; on touch it opens where the finger lands and closes when it lifts. Under reduced motion it never opens.
+*Proof Stock is light-sensitive.* Every solid stock surface on the home page (the hero proof, the Experience proof, Selected words) shows its negative in a circle under the pointer: Ink stock with Proof Stock type, the same words in the same places (an aria-hidden, inert copy). Rules inside stock are drawn in `border-current` so they invert with the type. The lens opens when the mouse comes in (about a tenth of the surface's width, 80 to 170px), follows with a short lag, widens 2.6x while pressed and closes on leave; on touch it opens only after a 150ms hold, so scrolling never flashes it, and closes when the finger lifts. It moves and grows by transform alone (a round window with the copy counter-transformed inside), so it never repaints. Under reduced motion it never opens.
 
 ### Proof Frame
 *The same proof, around a picture.* `variant="frame"`: a Stock inset-shadow border (8px, 12px from md) with a transparent centre and the same crop marks, wrapping a 4:3 live effect preview (home Lab section and the lab gallery). The title below is the link and turns Stock on hover; the preview stays outside the link so it can be used.
