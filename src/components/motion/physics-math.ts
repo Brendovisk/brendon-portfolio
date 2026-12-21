@@ -68,3 +68,15 @@ export function shakeKick(ax: number, ay: number, screenAngle = 0, threshold = 3
   const y = -dx * Math.sin(t) + dy * Math.cos(t);
   return { x: clamp(x * strength, MAX_KICK), y: clamp(y * strength, MAX_KICK) };
 }
+
+export type Pose = { x: number; y: number; angle: number };
+
+/** Whether a body moved enough since its last drawn pose to be worth a style write (a resting body jitters by far less). */
+export function poseChanged(last: Pose, next: Pose): boolean {
+  // Written as "not close" so a NaN pose (never drawn) always counts as changed.
+  return !(
+    Math.abs(next.x - last.x) <= 0.05 &&
+    Math.abs(next.y - last.y) <= 0.05 &&
+    Math.abs(next.angle - last.angle) <= 0.0005
+  );
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gravityFromOrientation, shakeKick, windowKick } from "./physics-math";
+import { gravityFromOrientation, poseChanged, shakeKick, windowKick } from "./physics-math";
 
 const frame = (x = 0, y = 0, width = 1000, height = 800) => ({
   x,
@@ -73,5 +73,19 @@ describe("shakeKick", () => {
     const k = shakeKick(10, 0)!;
     expect(k.x).toBeCloseTo(-8);
     expect(k.y).toBeCloseTo(0);
+  });
+});
+
+describe("poseChanged", () => {
+  const at = { x: 10, y: 20, angle: 0.5 };
+  it("ignores the sub-pixel jitter of a resting body", () => {
+    expect(poseChanged(at, { x: 10.02, y: 19.98, angle: 0.5002 })).toBe(false);
+  });
+  it("notices real movement and turning", () => {
+    expect(poseChanged(at, { ...at, x: 10.2 })).toBe(true);
+    expect(poseChanged(at, { ...at, angle: 0.51 })).toBe(true);
+  });
+  it("always draws a body that was never drawn", () => {
+    expect(poseChanged({ x: NaN, y: NaN, angle: NaN }, at)).toBe(true);
   });
 });

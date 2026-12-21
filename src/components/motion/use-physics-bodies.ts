@@ -5,7 +5,15 @@ import Matter from "matter-js";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { FINE_POINTER, MOTION_OK, matches } from "@/lib/media";
 import { whenRevealed } from "@/lib/reveal";
-import { gravityFromOrientation, shakeKick, windowKick, type Vec, type WindowFrame } from "./physics-math";
+import {
+  gravityFromOrientation,
+  poseChanged,
+  shakeKick,
+  windowKick,
+  type Pose,
+  type Vec,
+  type WindowFrame,
+} from "./physics-math";
 
 export type PhysicsOptions = {
   selector?: string;
@@ -69,6 +77,7 @@ type Item = {
   h: number;
   /** The angle the body is set at: 0, or half a turn for a flipped one. */
   rest: number;
+  drawn: Pose;
 };
 
 export function usePhysicsBodies(
@@ -131,7 +140,16 @@ export function usePhysicsBodies(
           Body.setAngle(body, flip + gsap.utils.random(-tilt, tilt));
           // Entering bodies get their spin as they drop.
           if (!entrance) Body.setAngularVelocity(body, gsap.utils.random(-0.03, 0.03));
-          return { el, body, x0, y0, w: el.offsetWidth, h: el.offsetHeight, rest: flip };
+          return {
+            el,
+            body,
+            x0,
+            y0,
+            w: el.offsetWidth,
+            h: el.offsetHeight,
+            rest: flip,
+            drawn: { x: NaN, y: NaN, angle: NaN },
+          };
         });
 
         const mouse = Mouse.create(container);
@@ -253,7 +271,12 @@ export function usePhysicsBodies(
         if (!matches(FINE_POINTER)) container.addEventListener("pointerdown", onTap);
 
         const render = () => {
-          for (const { el, body, x0, y0 } of items) {
+          for (const item of items) {
+            const { el, body, x0, y0 } = item;
+            const pose = { x: body.position.x, y: body.position.y, angle: body.angle };
+            // Resting bodies skip the write, so a settled stick costs no style or layer work.
+            if (!poseChanged(item.drawn, pose)) continue;
+            item.drawn = pose;
             el.style.transform = `translate3d(${body.position.x - x0}px, ${body.position.y - y0}px, 0) rotate(${body.angle}rad)`;
           }
         };
@@ -334,6 +357,7 @@ export function usePhysicsBodies(
             }
             item.x0 = el.offsetLeft + container.clientLeft + w / 2;
             item.y0 = el.offsetTop + container.clientTop + h / 2;
+            item.drawn = { x: NaN, y: NaN, angle: NaN };
           }
           render();
         };
