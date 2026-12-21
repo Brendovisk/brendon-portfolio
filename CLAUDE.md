@@ -22,6 +22,7 @@ Personal portfolio with an artistic, Awwwards-level feel. Brief, copy and visual
 - **Comments only when they carry a real purpose**: a non-obvious why, a workaround, a browser or library quirk. No comments that restate the code, narrate steps, or label sections.
 - Build `className`s with `cn()` from `@/lib/cn` (clsx + tailwind-merge) whenever classes are conditional or a `className` prop is merged in. Later classes win on conflicts.
 - Import `gsap` and its plugins from `@/lib/gsap`, never from `"gsap"` directly, so plugins are registered.
+  Exception: `src/lab/effects/*.tsx` are copied by visitors as standalone files, so they import only public packages (`gsap`, `@gsap/react`, `matter-js`, `react`), register their own plugins and use inline styles. Raw WebGL2 there, no three.js.
 - In components, use `useGSAP` with a `scope`. Callbacks that create tweens after setup go through `contextSafe`.
 - Every motion effect has a reduced-motion path. Gate effects with `gsap.matchMedia()` and the queries in `@/lib/media`.
 - Never call `Math.random()`, `Date.now()` or other unstable values during render: `cacheComponents` prerendering rejects them. Use them inside effects.
@@ -41,6 +42,8 @@ Personal portfolio with an artistic, Awwwards-level feel. Brief, copy and visual
 - `src/components/transition`: intro loader and page transitions. Use `TransitionLink` for internal links.
 - `src/components/providers`: app-wide providers (smooth scroll).
 - `src/lib`: shared helpers.
+- `src/lab`: the effects collection. `registry.ts` lists every effect; each has `effects/<slug>.tsx` (the demo and the copied source) and `effects/<slug>.md` (a prompt for AI agents). `/lab/[slug]` opens as an overlay from the gallery (`@modal/(.)[slug]`) and as a full page on direct visits.
+- `src/components/lab`: gallery card, overlay, tabs view and copy button.
 
 ## Tests
 

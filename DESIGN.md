@@ -132,7 +132,7 @@ Five materials from a composing room, used as materials: no tints, no gradients,
 **Display Font:** Bricolage Grotesque (variable, opsz and wdth axes), sans-serif fallback, set condensed via `font-condensed` ("wdth" 75, "opsz" 96) at weight 800, uppercase.
 **Body Font:** Bricolage Grotesque, upright default width, tabular numerals site-wide.
 
-One family does all the work. The display cut reads as wood and metal poster type; the text cut stays humane and plain. JetBrains Mono is loaded in the root layout but is not part of this system.
+One family does all the work. The display cut reads as wood and metal poster type; the text cut stays humane and plain. JetBrains Mono is used only for source code in the lab's Code and Prompt views, never for labels.
 
 ### Hierarchy
 - **Display** (800, clamp(4.25rem, 15vw, 14rem), 0.82, -0.02em, condensed uppercase): The name on the hero proof, the "Let's talk" footer line, and the loader counter (at viewport scale). One per view.
@@ -151,7 +151,7 @@ Edge-to-edge sections on a single page gutter (20px, 40px from md). Sections bre
 
 ## Elevation & Depth
 
-Flat. There are no drop shadows. Depth is material: the slug on each sort (an Ink 70% bar 3% of the em above the sort's foot), the thick L of the composing stick, and the Lab images that live on a fixed WebGL canvas behind the page.
+Flat. There are no drop shadows. Depth is material: the slug on each sort (an Ink 70% bar 3% of the em above the sort's foot), the thick L of the composing stick, and the ink trail that lives on a fixed WebGL canvas behind the page.
 
 **Shadow Vocabulary**
 - `inset 0 0 0 8px var(--stock)` (12px from md): the proof frame. An inset shadow paints the stock border over a transparent centre so the WebGL image drawn behind the page shows through; a real border or background would cover it.
@@ -173,7 +173,7 @@ Square, always (0px radius, including the physics pile tags, which override the 
 *A pulled proof: the unit of emphasis.* Solid Proof Stock with Ink text via `on-stock`, square, padded 20px (40px from md), with eight Lead crop marks sitting 20px (32px from md) outside its corners. Holds the hero name and pitch, and the Experience list. Contents inside use 2px Ink rules.
 
 ### Proof Frame
-*The same proof, around a picture.* `variant="frame"`: a Stock inset-shadow border (8px, 12px from md) with a transparent centre and the same crop marks, wrapping a 4:3 WebGL-distorted image. Hover on the whole card turns its title Stock.
+*The same proof, around a picture.* `variant="frame"`: a Stock inset-shadow border (8px, 12px from md) with a transparent centre and the same crop marks, wrapping a 4:3 live effect preview (home Lab section and the lab gallery). The title below is the link and turns Stock on hover; the preview stays outside the link so it can be used.
 
 ### Sorts and the Composing Stick (signature)
 *Type you can pick up.* Seven Matter.js bodies spelling BRENDON, each a Type Metal block with a Lead face letter in condensed 800, the nick drawn as an Ink 70% hairline near the foot. One loose sort (index 2) hops once after load and, under reduced motion, rests tilted (-7deg, lifted 18%). The stick is a Lead L-rule (bottom and left). The sorts respond to dragging, window movement and resizing (desktop) and device tilt (phones). A Lead hint with a drawn SVG (window or phone) names the gesture and shakes periodically; it is hidden under reduced motion.
