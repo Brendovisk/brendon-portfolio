@@ -1,23 +1,25 @@
-import { TransitionLink } from "@/components/transition/transition-link";
+import { Experience } from "@/components/home/experience";
+import { Hero } from "@/components/home/hero";
+import { LabProofs } from "@/components/home/lab-proofs";
+import { SiteFooter } from "@/components/home/site-footer";
+import { SiteHeader } from "@/components/home/site-header";
+import { Statement } from "@/components/home/statement";
+import { Testimonials } from "@/components/home/testimonials";
+import { WhatIDo } from "@/components/home/what-i-do";
 
 export default function Home() {
   return (
-    <main className="flex min-h-dvh flex-col justify-between px-6 py-10 md:px-10">
-      <p className="font-mono text-xs tracking-widest text-muted uppercase">
-        Frontend Engineer
-      </p>
-      <h1 className="font-display text-[14vw] leading-[0.85] font-extrabold tracking-tight">
-        Brendon
-        <br />
-        Franco
-      </h1>
-      <TransitionLink
-        href="/lab"
-        transitionLabel="Motion lab"
-        className="font-mono text-xs tracking-widest uppercase underline-offset-4 hover:text-accent hover:underline"
-      >
-        Motion lab →
-      </TransitionLink>
-    </main>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Statement />
+        <WhatIDo />
+        <Experience />
+        <LabProofs />
+        <Testimonials />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

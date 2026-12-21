@@ -1,0 +1,47 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { EMAIL, mailto, site } from "@/content/site";
+import { Hero } from "./hero";
+
+describe("Hero", () => {
+  it("names Brendon in the page's only h1", () => {
+    render(<Hero />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Brendon\s*Franco/);
+  });
+
+  it("states the pitch and role", () => {
+    render(<Hero />);
+    expect(screen.getByText(site.pitch)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(site.tagline))).toBeInTheDocument();
+  });
+
+  it("makes email the primary action and spells out the address for screen readers", () => {
+    render(<Hero />);
+    const link = screen.getByRole("link", {
+      name: new RegExp(`Email Brendon.*${EMAIL}`),
+    });
+    expect(link).toHaveAttribute("href", mailto);
+  });
+
+  it("hides the decorative physics letters from assistive tech", () => {
+    const { container } = render(<Hero />);
+    const letters = container.querySelectorAll("[data-body]");
+    expect(letters).toHaveLength(7);
+    expect(letters[0].closest("[aria-hidden='true']")).not.toBeNull();
+  });
+});
+
+describe("Hero sorts", () => {
+  it("leaves the E loose so the stick reads as grabbable", () => {
+    const { container } = render(<Hero />);
+    const loose = container.querySelector("[data-loose]");
+    expect(loose).toHaveTextContent("E");
+    expect(loose).toHaveClass("cursor-grab");
+  });
+
+  it("sets the name on a proof sheet with crop marks", () => {
+    const { container } = render(<Hero />);
+    expect(screen.getByRole("heading", { level: 1 }).closest(".on-stock")).not.toBeNull();
+    expect(container.querySelectorAll("[data-crop-mark]")).toHaveLength(8);
+  });
+});
