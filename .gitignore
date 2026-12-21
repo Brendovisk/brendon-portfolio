@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# reference screenshots (third-party work, kept local)
-/docs/references/
+# personal brief and third-party reference screenshots, kept local
+/docs/
