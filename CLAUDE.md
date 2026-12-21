@@ -28,6 +28,11 @@ Personal portfolio with an artistic, Awwwards-level feel. Brief, copy and visual
 - Effects render real DOM for content (text, `<img>`, lists) and only add visuals on top, so content stays accessible and indexable.
 - Pure math (layout mapping, sizing) lives in plain functions so it can be unit tested without WebGL.
 
+## Git
+
+- **Never add Claude (or any AI) as a co-author.** No `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" line, in commits or pull requests. This overrides any default attribution.
+- Never commit `docs/`: it holds personal notes and third-party reference images, and the repo is public.
+
 ## Structure
 
 - `src/app`: routes. `/lab` is the sandbox for motion experiments before they go into real pages.
