@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import type { ComponentType } from "react";
+import { StrictMode, type ComponentType } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { gsap } from "@/lib/gsap";
 import { EFFECTS } from "@/lab/registry";
@@ -63,6 +63,20 @@ describe("lab effects", () => {
     // A pixel y on top of yPercent would leave the curtain off by a full height when it covers.
     expect(gsap.getProperty(curtain, "yPercent")).toBe(100);
     expect(gsap.getProperty(curtain, "y")).toBe(0);
+  });
+
+  it("keeps the spotlight's top layer styled and its window hidden through a StrictMode remount", async () => {
+    const Effect = await load("spotlight-reveal");
+    const { container } = render(
+      <StrictMode>
+        <Effect />
+      </StrictMode>,
+    );
+    const lens = [...container.querySelectorAll<HTMLElement>("[aria-hidden]")].find((el) => el.style.borderRadius)!;
+    const top = lens.firstElementChild as HTMLElement;
+    expect(lens.style.visibility).toBe("hidden");
+    expect(top.style.position).toBe("absolute");
+    expect(top.style.background).not.toBe("");
   });
 
   describe.each(EFFECTS.map((effect) => effect.slug))("%s", (slug) => {

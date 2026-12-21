@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
+const GROW = 2.6;
+
 type Props = {
   text?: string;
   hidden?: string;
@@ -17,7 +19,10 @@ type Props = {
   revealText?: string;
 };
 
-/** Two stacked layers; a circular mask under the pointer uncovers the top one. Press to widen it. */
+/**
+ * Two stacked layers; a round window under the pointer uncovers the top one. Press to widen it.
+ * The window moves and grows by transform, with the layer counter-moved inside it, so it never repaints.
+ */
 export default function SpotlightReveal({
   text = "Made to\nlook\nsimple",
   hidden = "Hard to\nmake\nsimple",
@@ -28,21 +33,33 @@ export default function SpotlightReveal({
   revealText = "#141210",
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const windowRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const root = rootRef.current;
+      const lens = windowRef.current;
       const top = topRef.current;
-      if (!root || !top) return;
+      if (!root || !lens || !top) return;
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const spot = { x: -999, y: -999, r: radius };
+        const max = radius * GROW;
+        const fit = () => {
+          top.style.width = `${root.clientWidth}px`;
+          top.style.height = `${root.clientHeight}px`;
+        };
+        fit();
+        const ro = new ResizeObserver(fit);
+        ro.observe(root);
         const paint = () => {
-          top.style.setProperty("--x", `${spot.x}px`);
-          top.style.setProperty("--y", `${spot.y}px`);
-          top.style.setProperty("--r", `${spot.r}px`);
+          // The window is scaled about its centre; the layer inside undoes that so it stays put.
+          const s = Math.max(spot.r, 0.01) / max;
+          lens.style.transform = `translate(${spot.x - max}px, ${spot.y - max}px) scale(${s})`;
+          top.style.transform = `translate(${max - spot.x / s}px, ${max - spot.y / s}px) scale(${1 / s})`;
+          lens.style.visibility = spot.x < -900 ? "hidden" : "visible";
         };
         const toX = gsap.quickTo(spot, "x", { duration: 0.5, ease: "power3.out", onUpdate: paint });
         const toY = gsap.quickTo(spot, "y", { duration: 0.5, ease: "power3.out", onUpdate: paint });
@@ -61,7 +78,7 @@ export default function SpotlightReveal({
           const r = root.getBoundingClientRect();
           move(e.clientX - r.left, e.clientY - r.top);
         };
-        const grow = () => gsap.to(spot, { r: radius * 2.6, duration: 0.6, ease: "expo.out", onUpdate: paint });
+        const grow = () => gsap.to(spot, { r: max, duration: 0.6, ease: "expo.out", onUpdate: paint });
         const shrink = () => gsap.to(spot, { r: radius, duration: 0.8, ease: "expo.out", onUpdate: paint });
         root.addEventListener("pointermove", onMove);
         root.addEventListener("pointerdown", grow);
@@ -83,9 +100,10 @@ export default function SpotlightReveal({
           root.removeEventListener("pointerdown", grow);
           window.removeEventListener("pointerup", shrink);
           gsap.ticker.remove(pilot);
-          top.style.removeProperty("--x");
-          top.style.removeProperty("--y");
-          top.style.removeProperty("--r");
+          ro.disconnect();
+          lens.style.transform = "";
+          lens.style.visibility = "hidden";
+          for (const prop of ["width", "height", "transform"]) top.style.removeProperty(prop);
         };
       });
       return () => mm.revert();
@@ -123,20 +141,36 @@ export default function SpotlightReveal({
     >
       <p style={{ ...layer, background: base, color: baseText }}>{text}</p>
       <div
-        ref={topRef}
+        ref={windowRef}
         aria-hidden
         style={{
-          ...layer,
-          background: reveal,
-          color: revealText,
-          // Without motion the mask variables are never set, so the whole top layer stays hidden.
-          maskImage:
-            "radial-gradient(circle var(--r, 0px) at var(--x, -999px) var(--y, -999px), #000 98%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(circle var(--r, 0px) at var(--x, -999px) var(--y, -999px), #000 98%, transparent 100%)",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: radius * GROW * 2,
+          height: radius * GROW * 2,
+          borderRadius: "50%",
+          overflow: "hidden",
+          willChange: "transform",
+          // Without motion the window is never placed, so the top layer stays hidden.
+          visibility: "hidden",
         }}
       >
-        {hidden}
+        <div
+          ref={topRef}
+          style={{
+            ...layer,
+            inset: "auto",
+            top: 0,
+            left: 0,
+            transformOrigin: "0 0",
+            willChange: "transform",
+            background: reveal,
+            color: revealText,
+          }}
+        >
+          {hidden}
+        </div>
       </div>
       <p style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{hidden}</p>
     </div>

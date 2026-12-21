@@ -47,7 +47,7 @@ describe("Hero sorts", () => {
     const { container } = render(<Hero />);
     const lens = container.querySelector("[data-lens]")!;
     expect(lens).toHaveAttribute("aria-hidden", "true");
-    expect(lens).toHaveClass("bg-ink", "text-stock");
+    expect(lens.firstElementChild).toHaveClass("bg-ink", "text-stock");
     expect(lens).toHaveTextContent(/Frontend\s*Engineer/);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(container.querySelectorAll("#hero-name")).toHaveLength(1);
