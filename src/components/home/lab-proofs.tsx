@@ -4,10 +4,10 @@ import { cn } from "@/lib/cn";
 import { getEffect } from "@/lab/registry";
 import { ProofSheet } from "./proof-sheet";
 
-// Effects the visitor doesn't already meet on this page (sorts, ink trail, curtain), one per technique.
+// Effects the visitor doesn't already meet on this page (sorts, spotlight, ink trail, curtain), one per technique.
 const PROOFS = [
   { slug: "ascii-field", place: "md:col-span-7" },
-  { slug: "spotlight-reveal", place: "md:col-span-4 md:col-start-9 md:mt-48" },
+  { slug: "velocity-marquee", place: "md:col-span-4 md:col-start-9 md:mt-48" },
   { slug: "image-trail", place: "md:col-span-5 md:col-start-6 md:mt-24" },
 ].map(({ slug, place }) => ({ effect: getEffect(slug)!, place }));
 
