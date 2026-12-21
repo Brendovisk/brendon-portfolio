@@ -4,8 +4,16 @@ import { media } from "@/test/media";
 import { WebGLStage } from "./webgl-stage";
 
 vi.mock("@react-three/fiber", () => ({
-  Canvas: ({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) => (
-    <div data-testid="webgl-stage" style={style}>
+  Canvas: ({
+    children,
+    style,
+    frameloop,
+  }: {
+    children: React.ReactNode;
+    style?: React.CSSProperties;
+    frameloop?: string;
+  }) => (
+    <div data-testid="webgl-stage" data-frameloop={frameloop} style={style}>
       {children}
     </div>
   ),
@@ -21,6 +29,11 @@ describe("WebGLStage", () => {
       zIndex: "-1",
       pointerEvents: "none",
     });
+  });
+
+  it("draws only when an effect asks for a frame, so an idle page costs nothing", () => {
+    render(<WebGLStage />);
+    expect(screen.getByTestId("webgl-stage")).toHaveAttribute("data-frameloop", "demand");
   });
 
   it("runs the ink trail and image planes on desktop pointers", () => {

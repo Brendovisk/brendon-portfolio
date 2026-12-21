@@ -19,9 +19,11 @@ export function WebGLStage() {
       aria-hidden
       orthographic
       flat
-      dpr={[1, 2]}
+      // Effects ask for frames (invalidate) only while something moves, so an idle page draws nothing.
+      frameloop="demand"
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0, 500], zoom: 1, near: 0.1, far: 1000 }}
-      gl={{ alpha: true, antialias: true }}
+      gl={{ alpha: true, antialias: false }}
       style={{ position: "fixed", inset: 0, zIndex: -1, pointerEvents: "none" }}
     >
       {finePointer && <InkTrail />}

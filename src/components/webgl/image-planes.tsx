@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Mesh, NoColorSpace, ShaderMaterial, TextureLoader, Vector2, type Texture } from "three";
 import { scrollState } from "@/lib/scroll-state";
 import { coverScale, isInViewport, rectToPlane } from "./geometry";
@@ -71,12 +71,7 @@ function ImagePlane({ image, bend }: { image: TrackedImage; bend: RefObject<numb
   return (
     <mesh ref={mesh} visible={false}>
       <planeGeometry args={[1, 1, 32, 32]} />
-      <shaderMaterial
-        ref={material}
-        vertexShader={imageVertex}
-        fragmentShader={imageFragment}
-        uniforms={uniforms}
-      />
+      <shaderMaterial ref={material} vertexShader={imageVertex} fragmentShader={imageFragment} uniforms={uniforms} />
     </mesh>
   );
 }
@@ -89,7 +84,14 @@ export function ImagePlanes() {
     imageRegistry.getServerSnapshot,
   );
 
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    if (images.length) invalidate();
+  }, [images, invalidate]);
+
   useFrame(() => {
+    // Planes follow their images through scroll and hover, so they draw every frame while any exist.
+    if (images.length) invalidate();
     const target = Math.max(-MAX_BEND, Math.min(MAX_BEND, -scrollState.velocity * BEND_PER_VELOCITY));
     bend.current += (target - bend.current) * 0.1;
   });

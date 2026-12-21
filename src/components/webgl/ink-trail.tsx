@@ -18,6 +18,12 @@ import {
 import { fullscreenVertex, inkDisplayFragment, inkSimFragment } from "./shaders";
 
 const SIM_SCALE = 0.35;
+/** Ink fades by 4% a frame, so 2.5s after the pointer stops (0.96^150) nothing is left to draw. */
+export const INK_LIFETIME_MS = 2500;
+
+export function inkAlive(msSinceMove: number): boolean {
+  return msSinceMove < INK_LIFETIME_MS;
+}
 const FALLBACK_ACCENT = "#e8412e";
 
 type Simulation = {
@@ -56,6 +62,8 @@ const createDisplayUniforms = () => ({
 export function InkTrail() {
   const gl = useThree((s) => s.gl);
   const size = useThree((s) => s.size);
+  const invalidate = useThree((s) => s.invalidate);
+  const lastMove = useRef(-Infinity);
 
   const sim = useRef<Simulation | null>(null);
   const display = useRef<ShaderMaterial>(null);
@@ -72,6 +80,8 @@ export function InkTrail() {
 
     const onMove = (e: PointerEvent) => {
       pointer.current.current.set(e.clientX / window.innerWidth, 1 - e.clientY / window.innerHeight);
+      lastMove.current = performance.now();
+      invalidate();
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
@@ -82,7 +92,7 @@ export function InkTrail() {
       simulation.material.dispose();
       sim.current = null;
     };
-  }, []);
+  }, [invalidate]);
 
   useEffect(() => {
     const simulation = sim.current;
@@ -118,6 +128,7 @@ export function InkTrail() {
     [simulation.read, simulation.write] = [simulation.write, simulation.read];
 
     mat.uniforms.uInk.value = simulation.read.texture;
+    if (inkAlive(performance.now() - lastMove.current)) invalidate();
   });
 
   return (
