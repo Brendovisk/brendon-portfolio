@@ -4,11 +4,11 @@ import { gsap } from "@/lib/gsap";
 import { media } from "@/test/media";
 import { TransitionProvider, labelFromHref, useTransitionRouter } from "./transition-provider";
 
-const router = vi.hoisted(() => ({ push: vi.fn(), pathname: "/" }));
+const router = vi.hoisted(() => ({ push: vi.fn(), prefetch: vi.fn(), pathname: "/" }));
 const lenis = vi.hoisted(() => ({ stop: vi.fn(), start: vi.fn(), scrollTo: vi.fn() }));
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: router.push }),
+  useRouter: () => ({ push: router.push, prefetch: router.prefetch }),
   usePathname: () => router.pathname,
 }));
 vi.mock("lenis/react", () => ({ useLenis: () => lenis }));
@@ -29,6 +29,7 @@ afterAll(() => {
 });
 beforeEach(() => {
   router.push.mockClear();
+  router.prefetch.mockClear();
   router.pathname = "/";
   Object.values(lenis).forEach((fn) => fn.mockClear());
 });
@@ -99,6 +100,8 @@ describe("TransitionProvider", () => {
       expect(navigate("/lab", "Motion lab")).toBe(true);
     });
     expect(loader()).toHaveTextContent("Motion lab");
+    expect(router.prefetch).toHaveBeenCalledWith("/lab");
+    expect(router.push).not.toHaveBeenCalled();
 
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/lab", { scroll: false }));
     expect(lenis.scrollTo).toHaveBeenCalledWith(0, { immediate: true, force: true });

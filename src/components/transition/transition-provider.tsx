@@ -27,6 +27,9 @@ export function labelFromHref(href: string): string {
 const pathOf = (href: string) => href.split(/[?#]/)[0] || "/";
 
 const EASE = "expo.inOut";
+// An in-out ease barely moves for its first third, which reads as a dead click; the cover starts at full speed.
+const COVER_EASE = "power3.out";
+const REVEAL_EASE = "power3.inOut";
 
 export function TransitionProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -102,7 +105,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
             ScrollTrigger.refresh();
           },
         })
-        .to(overlay, reduced ? { autoAlpha: 0, duration: 0.2 } : { yPercent: -100, duration: 0.9, ease: EASE }),
+        .to(overlay, reduced ? { autoAlpha: 0, duration: 0.2 } : { yPercent: -100, duration: 0.8, ease: REVEAL_EASE }),
     );
     reveal();
   }, [pathname, contextSafe]);
@@ -115,6 +118,8 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       busy.current = true;
       setLabel(nextLabel ?? labelFromHref(href));
       lenisRef.current?.stop();
+      // Fetch the next page while the curtain covers, not after.
+      router.prefetch(href);
 
       const reduced = matches(REDUCED_MOTION);
       const cover = contextSafe(() =>
@@ -127,7 +132,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
             },
           })
           .set(overlay, reduced ? { yPercent: 0, autoAlpha: 0 } : { yPercent: 100, autoAlpha: 1 })
-          .to(overlay, reduced ? { autoAlpha: 1, duration: 0.2 } : { yPercent: 0, duration: 0.8, ease: EASE }),
+          .to(overlay, reduced ? { autoAlpha: 1, duration: 0.2 } : { yPercent: 0, duration: 0.6, ease: COVER_EASE }),
       );
       cover();
       return true;
