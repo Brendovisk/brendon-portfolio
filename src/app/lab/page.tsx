@@ -1,89 +1,62 @@
 import type { Metadata } from "next";
-import { PhysicsLetters } from "@/components/motion/physics-letters";
-import { PhysicsPile } from "@/components/motion/physics-pile";
-import { TransitionLink } from "@/components/transition/transition-link";
-import { DistortedImage } from "@/components/webgl/distorted-image";
+import { SiteFooter } from "@/components/home/site-footer";
+import { SiteHeader } from "@/components/home/site-header";
+import { EffectCard } from "@/components/lab/effect-card";
+import { cn } from "@/lib/cn";
+import { effectsByCategory } from "@/lab/registry";
+import { getEffectPrompt, getEffectSource } from "@/lab/source";
 
 export const metadata: Metadata = {
   title: "Lab — Brendon Franco",
-  robots: { index: false },
+  description:
+    "A working collection of motion and WebGL effects: live demos, standalone React source and prompts for AI agents.",
 };
-
-const PROJECTS = ["01", "02", "03"];
-
-const STACK = [
-  "Next.js",
-  "TypeScript",
-  "React",
-  "Node.js",
-  "Tailwind",
-  "MongoDB",
-  "AWS",
-  "Linux",
-  "Jest",
-  "GitHub",
-  "GSAP",
-  "WebGL",
-];
-
-function SectionLabel({ index, title }: { index: string; title: string }) {
-  return (
-    <header className="flex items-baseline justify-between border-t border-foreground/15 pt-4 font-mono text-xs tracking-widest text-muted uppercase">
-      <span>{index}</span>
-      <span>{title}</span>
-    </header>
-  );
-}
 
 export default function LabPage() {
   return (
-    <main className="flex flex-col gap-24 px-6 py-10 md:px-10">
-      <nav className="flex justify-between font-mono text-xs tracking-widest uppercase">
-        <TransitionLink href="/" className="hover:text-accent">
-          ← Home
-        </TransitionLink>
-        <span className="text-muted">Lab</span>
-      </nav>
+    <>
+      <SiteHeader />
+      <main className="px-5 pt-16 pb-12 md:px-10 md:pt-24">
+        <header className="grid gap-8 md:grid-cols-[1fr_minmax(18rem,26rem)] md:items-end md:gap-10">
+          <h1 className="font-condensed text-[clamp(4.25rem,15vw,14rem)] leading-[0.82] font-extrabold uppercase">
+            Lab
+          </h1>
+          <p className="text-xl leading-snug text-lead">
+            A working collection of the motion I build. Every piece runs live, opens full size, and comes with its
+            source file and a prompt you can hand to an AI agent.
+          </p>
+        </header>
 
-      <section className="flex flex-col gap-6">
-        <SectionLabel index="01" title="Physics letters — drag & throw" />
-        <PhysicsLetters
-          text="BRENDON"
-          className="h-[80dvh] font-display text-[18vw] leading-none font-extrabold"
-        />
-      </section>
-
-      <section className="flex flex-col gap-6">
-        <SectionLabel index="02" title="Image distortion — hover & scroll" />
-        <div className="grid gap-6 md:grid-cols-3">
-          {PROJECTS.map((n) => (
-            <figure key={n} className="flex flex-col gap-3">
-              <DistortedImage
-                src={`/lab/project-${n}.svg`}
-                alt={`Placeholder project ${n}`}
-                width={1200}
-                height={1500}
-                className="aspect-[4/5] w-full object-cover"
-              />
-              <figcaption className="font-mono text-xs tracking-widest text-muted uppercase">
-                Project {n}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-6">
-        <SectionLabel index="03" title="Ink cursor — move the mouse anywhere" />
-        <p className="max-w-xl text-2xl text-muted">
-          The ink trail runs on the shared WebGL stage behind every page. Desktop pointers only.
-        </p>
-      </section>
-
-      <footer className="flex flex-col gap-6">
-        <SectionLabel index="04" title="Physics footer — the stack drops in" />
-        <PhysicsPile items={STACK} label="Stack" className="h-[60dvh] text-lg md:text-2xl" />
-      </footer>
-    </main>
+        {effectsByCategory().map(({ category, effects }) => (
+          <section
+            key={category}
+            aria-labelledby={`category-${category}`}
+            className="mt-24 border-t-[10px] border-lead pt-8 md:mt-40 md:border-t-[14px] md:pt-12"
+          >
+            <h2
+              id={`category-${category}`}
+              className="font-condensed text-[clamp(3rem,8vw,7.5rem)] leading-[0.85] font-extrabold uppercase"
+            >
+              {category}
+            </h2>
+            <ul className="mt-14 grid gap-20 md:mt-20 md:grid-cols-12 md:gap-x-16 md:gap-y-28">
+              {effects.map((effect, i) => (
+                <li
+                  key={effect.slug}
+                  className={cn("md:col-span-6", i % 2 === 1 && "md:col-span-5 md:col-start-8 md:mt-32")}
+                >
+                  <EffectCard
+                    effect={effect}
+                    source={getEffectSource(effect.slug)}
+                    prompt={getEffectPrompt(effect.slug)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </main>
+      <SiteFooter />
+    </>
   );
 }
