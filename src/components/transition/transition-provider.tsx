@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { REDUCED_MOTION, matches } from "@/lib/media";
+import { markCovered, markRevealed } from "@/lib/reveal";
 
 type TransitionContextValue = {
   /** Returns false when the link should navigate normally (same page). */
@@ -73,6 +74,8 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         reduced ? { autoAlpha: 0, duration: 0.3 } : { yPercent: -100, duration: 1.1, ease: EASE },
         reduced ? ">" : "+=0.15",
       );
+      // The top of the page clears last; announce it slightly early so entrances start as it shows.
+      tl.call(markRevealed, undefined, reduced ? ">" : "-=0.35");
       tl.set(counter, { autoAlpha: 0 });
       tl.call(() => {
         busy.current = false;
@@ -105,7 +108,8 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
             ScrollTrigger.refresh();
           },
         })
-        .to(overlay, reduced ? { autoAlpha: 0, duration: 0.2 } : { yPercent: -100, duration: 0.8, ease: REVEAL_EASE }),
+        .to(overlay, reduced ? { autoAlpha: 0, duration: 0.2 } : { yPercent: -100, duration: 0.8, ease: REVEAL_EASE })
+        .call(markRevealed, undefined, reduced ? ">" : "-=0.3"),
     );
     reveal();
   }, [pathname, contextSafe]);
@@ -116,6 +120,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       if (pathOf(href) === pathname) return false;
       if (!overlay || busy.current) return true;
       busy.current = true;
+      markCovered();
       setLabel(nextLabel ?? labelFromHref(href));
       lenisRef.current?.stop();
       // Fetch the next page while the curtain covers, not after.
