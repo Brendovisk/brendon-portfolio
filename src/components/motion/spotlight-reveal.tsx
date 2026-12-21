@@ -12,6 +12,7 @@ export function spotRadius(width: number): number {
 
 /** How far the lens can open, as a multiple of its resting radius (while pressed). */
 export const MAX_SCALE = 2.6;
+export const TOUCH_DELAY = 0.15;
 
 /**
  * Transforms for a round window of radius `max` showing a lens of radius `r` at (x, y), and for
@@ -101,16 +102,21 @@ export function SpotlightReveal({ children, reveal, className, revealClassName }
         const onLeave = (e: PointerEvent) => {
           if (e.pointerType === "mouse") size(0, 0.5);
         };
+        let touchOpen: gsap.core.Tween | null = null;
         const onDown = (e: PointerEvent) => {
           if (e.pointerType === "mouse") {
             size(MAX_SCALE, 0.6);
             return;
           }
-          measure();
-          jump(e);
-          size(1.4, 0.5);
+          // A scroll gesture starts as a touch too; the browser cancels it within this delay, so only a press opens the lens.
+          touchOpen = gsap.delayedCall(TOUCH_DELAY, () => {
+            measure();
+            jump(e);
+            size(1.4, 0.5);
+          });
         };
         const onUp = (e: PointerEvent) => {
+          touchOpen?.kill();
           if (e.pointerType !== "mouse") size(0, 0.6);
           else if (spot.r > 0) size(root.matches(":hover") ? 1 : 0, 0.8);
         };
@@ -129,6 +135,7 @@ export function SpotlightReveal({ children, reveal, className, revealClassName }
           root.removeEventListener("pointerdown", onDown);
           window.removeEventListener("pointerup", onUp);
           window.removeEventListener("pointercancel", onUp);
+          touchOpen?.kill();
           gsap.killTweensOf(spot);
           for (const el of [lens, content]) {
             for (const prop of ["width", "height", "transform", "visibility"]) el.style.removeProperty(prop);

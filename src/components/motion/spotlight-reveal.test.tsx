@@ -109,12 +109,22 @@ describe("SpotlightReveal", () => {
     expect(lens.style.visibility).toBe("hidden");
   });
 
-  it("opens where a finger lands", () => {
+  it("opens where a finger presses, after a short hold", () => {
     const { root, lens } = renderSpot();
     fireEvent.pointerDown(root, { pointerType: "touch", clientX: 12, clientY: 18 });
+    expect(lens.style.visibility).toBe("");
+    finishTweens();
     finishTweens();
     expect(lens.style.visibility).toBe("visible");
     expect(parse(lens.style.transform).tx).toBeCloseTo(12 - spotRadius(0) * MAX_SCALE);
+  });
+
+  it("stays closed when a touch turns into a scroll before the hold ends", () => {
+    const { root, lens } = renderSpot();
+    fireEvent.pointerDown(root, { pointerType: "touch", clientX: 12, clientY: 18 });
+    fireEvent.pointerCancel(window, { pointerType: "touch" });
+    finishTweens();
+    expect(lens.style.visibility).not.toBe("visible");
   });
 
   it("stays closed with reduced motion", () => {
