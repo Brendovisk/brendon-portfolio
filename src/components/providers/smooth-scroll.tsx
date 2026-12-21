@@ -38,7 +38,11 @@ function GsapDriver() {
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reducedMotion = useMediaQuery(REDUCED_MOTION);
-  const options = useMemo(() => ({ autoRaf: false, lerp: 0.1, smoothWheel: !reducedMotion }), [reducedMotion]);
+  // allowNestedScroll hands wheel and touch to any scrollable element under the pointer (code panels, overlays).
+  const options = useMemo(
+    () => ({ autoRaf: false, lerp: 0.1, smoothWheel: !reducedMotion, allowNestedScroll: true }),
+    [reducedMotion],
+  );
 
   return (
     <ReactLenis root options={options}>
