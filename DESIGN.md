@@ -1,0 +1,209 @@
+---
+name: Brendon Franco
+description: Frontend Engineer portfolio set as a composing room, heavy metal type on ink with proofs pulled on red stock.
+colors:
+  ink: "#141210"
+  metal: "#3a3631"
+  lead: "#8b877f"
+  stock: "#e8412e"
+  paper: "#ecebe7"
+typography:
+  display:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(4.25rem, 15vw, 14rem)"
+    fontWeight: 800
+    lineHeight: 0.82
+    letterSpacing: "-0.02em"
+    fontVariation: "\"wdth\" 75, \"opsz\" 96"
+  headline:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(3rem, 8vw, 7.5rem)"
+    fontWeight: 800
+    lineHeight: 0.85
+    fontVariation: "\"wdth\" 75, \"opsz\" 96"
+  statement:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(2rem, 4.6vw, 4.25rem)"
+    fontWeight: 600
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(1.5rem, 2.6vw, 2.4rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.375
+    fontFeature: "\"tnum\""
+  body-sm:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.375
+  label:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  none: "0px"
+spacing:
+  gutter: "20px"
+  gutter-md: "40px"
+  crop-offset: "20px"
+  crop-offset-md: "32px"
+components:
+  proof-sheet:
+    backgroundColor: "{colors.stock}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "40px"
+  proof-frame:
+    textColor: "{colors.stock}"
+    rounded: "{rounded.none}"
+    padding: "12px"
+  sort:
+    backgroundColor: "{colors.metal}"
+    textColor: "{colors.lead}"
+    typography: "{typography.display}"
+    rounded: "{rounded.none}"
+    height: "0.98em"
+  link-email:
+    textColor: "{colors.stock}"
+    typography: "{typography.title}"
+  link-email-on-stock:
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+  nav-link:
+    textColor: "{colors.paper}"
+    typography: "{typography.label}"
+  galley-item:
+    textColor: "{colors.paper}"
+    typography: "{typography.title}"
+    padding: "28px 32px"
+  pile-sort:
+    backgroundColor: "{colors.metal}"
+    textColor: "{colors.lead}"
+    rounded: "{rounded.none}"
+    padding: "8px 16px"
+---
+
+# Design System: Brendon Franco
+
+## Overview
+
+**Creative North Star: "The Composing Room"**
+
+The site is a print shop at night. The ground is ink, the name is set by hand from heavy sorts of type metal that the visitor can pick up and throw, and every claim worth making is pulled as a proof on vermilion stock in black ink. Type is the work: there are no screenshots of projects because there are none to show, so the letters themselves carry the craft, and the physics, the shaders and the transitions are how that craft is inspected.
+
+Surfaces are flat and square. Depth comes from material, not from light: the slug of a sort, the thick lead rule of a composing stick, a hairline crop mark outside a proof's corner. Everything is set in one family, Bricolage Grotesque, pushed narrow and heavy for display and left upright and plain for reading. The world rejects the dark developer-portfolio template (gradient hero, skills grid, timeline dots), white paper, mirrored letters, monospace labels and decorative eyebrows.
+
+**Key Characteristics:**
+- Ink ground, warm paper text, one vermilion stock that always carries black ink.
+- One typeface on two variable axes: condensed heavy display (wdth 75, opsz 96) and upright text.
+- Square corners everywhere; rules are thick lead bars or 2px ink lines, never soft borders.
+- Proofs with crop marks are the unit of emphasis; sorts in a stick are the unit of play.
+- Every motion effect has a still, readable reduced-motion state.
+
+## Colors
+
+Five materials from a composing room, used as materials: no tints, no gradients, no opacity ramps beyond one shadow line on the sorts.
+
+### Primary
+- **Proof Stock** (#e8412e): The red sheet proofs are pulled on. Full-bleed surface for the hero proof, the Experience proof, the testimonials band, the loader and the page curtain; also the color of the Email link, the focus ring and text selection on ink. Lightened from #e1382a so ink on it holds AA.
+
+### Neutral
+- **Ink** (#141210): Page ground, and the only text color permitted on Proof Stock. Also the 2px rules inside proofs.
+- **Paper** (#ecebe7): Primary text on ink. Warm, never pure white.
+- **Type Metal** (#3a3631): Bodies of the sorts in the stick and the stack pile, 6px separators in the galley list, scrollbar thumb.
+- **Lead** (#8b877f): Faces of the sorts, the thick stick and galley rules, crop marks, and secondary text on ink (5.22:1).
+
+### Named Rules
+**The Black Ink Rule.** Anything set on Proof Stock is Ink: text, rules, focus outline and selection invert to Ink through the `on-stock` utility (Ink on Stock 4.65:1). Paper or Lead never touch Stock.
+
+**The One Stock Rule.** Stock is the only chromatic color. It marks proofs, the email action and focus; it is not used for decoration, hover fills or illustration.
+
+## Typography
+
+**Display Font:** Bricolage Grotesque (variable, opsz and wdth axes), sans-serif fallback, set condensed via `font-condensed` ("wdth" 75, "opsz" 96) at weight 800, uppercase.
+**Body Font:** Bricolage Grotesque, upright default width, tabular numerals site-wide.
+
+One family does all the work. The display cut reads as wood and metal poster type; the text cut stays humane and plain. JetBrains Mono is loaded in the root layout but is not part of this system.
+
+### Hierarchy
+- **Display** (800, clamp(4.25rem, 15vw, 14rem), 0.82, -0.02em, condensed uppercase): The name on the hero proof, the "Let's talk" footer line, and the loader counter (at viewport scale). One per view.
+- **Headline** (800, clamp(3rem, 8vw, 7.5rem), 0.85, condensed uppercase): Section titles (What I do, Lab, Selected words). Experience runs larger (up to 9.5rem) as the head of its own proof.
+- **Statement** (600, clamp(2rem, 4.6vw, 4.25rem), 1.02, -0.02em, max 22ch, balanced): The about lead.
+- **Title** (600 to 700, clamp(1.5rem, 2.6vw, 2.4rem), 1.08 to 1.1, -0.01em): Galley items, testimonial quotes, job roles (bold, up to 2.75rem, with the company in condensed uppercase beneath).
+- **Body** (400, 1.25rem, snug, 28 to 36ch): Supporting paragraphs, usually in Lead on ink. **Body small** (1.125rem) for job summaries and captions, 46ch max.
+- **Label** (400 to 600, 1rem to 1.125rem): Header name and nav, footer colophon. Sentence case, no tracking, no mono.
+
+### Named Rules
+**The No Kicker Rule.** Sections open on their headline. No eyebrows, section numbers, small-caps tags or mono labels above or beside titles.
+
+## Layout
+
+Edge-to-edge sections on a single page gutter (20px, 40px from md). Sections breathe in large vertical steps (roughly 80 to 176px), denser inside proofs. Grids are asymmetric and set per section rather than from a global column system: the hero proof splits into a fluid name column and an 18 to 26rem pitch column; What I do runs 4fr headline to 8fr list; Experience rows run 5fr / 4fr / 3fr; the about text offsets its supporting columns by a third; the Lab proofs scatter across a 12-column grid with staggered top offsets. One breakpoint does the work (Tailwind md, 768px). The hero fills the first viewport on desktop (100dvh minus the header).
+
+## Elevation & Depth
+
+Flat. There are no drop shadows. Depth is material: the slug on each sort (an Ink 70% bar 3% of the em above the sort's foot), the thick L of the composing stick, and the Lab images that live on a fixed WebGL canvas behind the page.
+
+**Shadow Vocabulary**
+- `inset 0 0 0 8px var(--stock)` (12px from md): the proof frame. An inset shadow paints the stock border over a transparent centre so the WebGL image drawn behind the page shows through; a real border or background would cover it.
+
+**The Hole In The Page Rule.** Anything that frames a WebGL image keeps its centre transparent. Never put a background on a distorted image's container.
+
+## Shapes
+
+Square, always (0px radius, including the physics pile tags, which override the pile's default rounding). Form language comes from rules and marks:
+- **Lead rule** (10px, 14px from md): the composing stick (bottom and left), the galley frame, the floor of the stack pile.
+- **Metal separator** (6px): between galley items.
+- **Ink line** (2px): rows and figures inside proofs.
+- **Underline** (3px, current color) on primary links; 2px on nav and secondary links, offset 0.3em.
+- **Crop marks** (1px Lead, 12px long, 20px from md): eight hairlines just outside a proof's corners.
+
+## Components
+
+### Proof Sheet (signature)
+*A pulled proof: the unit of emphasis.* Solid Proof Stock with Ink text via `on-stock`, square, padded 20px (40px from md), with eight Lead crop marks sitting 20px (32px from md) outside its corners. Holds the hero name and pitch, and the Experience list. Contents inside use 2px Ink rules.
+
+### Proof Frame
+*The same proof, around a picture.* `variant="frame"`: a Stock inset-shadow border (8px, 12px from md) with a transparent centre and the same crop marks, wrapping a 4:3 WebGL-distorted image. Hover on the whole card turns its title Stock.
+
+### Sorts and the Composing Stick (signature)
+*Type you can pick up.* Seven Matter.js bodies spelling BRENDON, each a Type Metal block with a Lead face letter in condensed 800, the nick drawn as an Ink 70% hairline near the foot. One loose sort (index 2) hops once after load and, under reduced motion, rests tilted (-7deg, lifted 18%). The stick is a Lead L-rule (bottom and left). The sorts respond to dragging, window movement and resizing (desktop) and device tilt (phones). A Lead hint with a drawn SVG (window or phone) names the gesture and shakes periodically; it is hidden under reduced motion.
+
+### Galley List
+*Copy set in a galley.* A Lead-framed list (10px, 14px from md), items in Title type on ink separated by 6px Type Metal rules, 20px padding (32px by 28px from md).
+
+### Links
+- **Email (primary action):** bold, 3px underline in current color that disappears on hover, followed by a square-capped SVG arrow (2.5 stroke). Stock on ink, Ink on stock. The address is in screen-reader text when the label is not the address.
+- **Nav and secondary:** Label type, 2px underline revealed on hover; the header Email item is Stock. Focus everywhere is a 3px Stock outline offset 4px (Ink on stock).
+
+### Stack Pile
+*Sorts swept into a pile.* Stack names as Type Metal tags with Lead condensed 800 uppercase text, square, 8px by 16px, falling onto a Lead floor rule in the footer.
+
+### Loader and Curtain
+A full-screen Proof Stock sheet with an Ink counter (000 to 100) at viewport display scale and the name in Label; it lifts away (expo.inOut) and returns as the curtain between pages, carrying the destination label.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** set every element on Proof Stock (#e8412e) in Ink (#141210) through `on-stock`.
+- **Do** use Lead (#8b877f) for secondary text on ink; it holds 5.22:1.
+- **Do** open sections on a condensed 800 uppercase headline with nothing above it.
+- **Do** keep corners square (0px) and draw structure with lead rules (10px/14px), metal separators (6px) and 2px ink lines.
+- **Do** frame WebGL images with the inset-shadow proof frame so the canvas shows through.
+- **Do** give every motion effect a still, readable reduced-motion state.
+
+### Don't:
+- **Don't** put Paper or Lead text on Proof Stock, or use any second accent color.
+- **Don't** add eyebrows, kickers, section numbers or monospace labels.
+- **Don't** use rounded corners, drop shadows, gradients or white paper backgrounds.
+- **Don't** mirror letters on sorts or proofs; type reads right way round.
+- **Don't** give a distorted image's container a background or a real border.
