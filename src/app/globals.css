@@ -1,38 +1,75 @@
 @import "tailwindcss";
 
-/*
- * Placeholder tokens. The real palette and type scale come from the
- * design-direction pass (see docs/brainstorm.md).
- */
 :root {
-  --background: #0d0d0c;
-  --foreground: #ecebe6;
-  --muted: #8a8984;
-  --accent: #ff2e1f;
+  --ink: #141210;
+  --metal: #3a3631;
+  --lead: #8b877f;
+  --stock: #e8412e;
+  --paper: #ecebe7;
+
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --muted: var(--lead);
+  --accent: var(--stock);
 }
 
 @theme inline {
+  --color-ink: var(--ink);
+  --color-metal: var(--metal);
+  --color-lead: var(--lead);
+  --color-stock: var(--stock);
+  --color-paper: var(--paper);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --font-sans: var(--font-bricolage);
-  /* Swap for the display face (e.g. Extenda) once its license is confirmed. */
   --font-display: var(--font-bricolage);
   --font-mono: var(--font-jetbrains-mono);
 }
 
-html {
-  background: var(--background);
-  color: var(--foreground);
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    scrollbar-color: var(--metal) var(--ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--stock);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--stock);
+    outline-offset: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  min-height: 100dvh;
+@utility font-condensed {
+  font-variation-settings: "wdth" 75, "opsz" 96;
 }
 
-::selection {
-  background: var(--accent);
-  color: var(--background);
+@utility on-stock {
+  background: var(--stock);
+  color: var(--ink);
+
+  & ::selection {
+    background: var(--ink);
+    color: var(--stock);
+  }
+
+  & :focus-visible {
+    outline-color: var(--ink);
+  }
 }

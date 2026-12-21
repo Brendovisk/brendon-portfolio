@@ -18,7 +18,7 @@ import {
 import { fullscreenVertex, inkDisplayFragment, inkSimFragment } from "./shaders";
 
 const SIM_SCALE = 0.35;
-const FALLBACK_ACCENT = "#ff2e1f";
+const FALLBACK_ACCENT = "#e8412e";
 
 type Simulation = {
   read: WebGLRenderTarget;

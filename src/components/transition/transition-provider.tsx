@@ -142,9 +142,9 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         ref={overlayRef}
         data-loader
         aria-hidden
-        className="fixed inset-0 z-50 flex items-end justify-between bg-foreground p-6 font-mono text-xs tracking-widest text-background uppercase md:p-10"
+        className="on-stock fixed inset-0 z-50 flex items-end justify-between p-5 text-lg font-semibold md:p-10"
       >
-        <span className="font-display text-[22vw] leading-none font-extrabold tracking-tight md:text-[16vw]">
+        <span className="font-condensed text-[34vw] leading-[0.8] font-extrabold uppercase md:text-[22vw]">
           <span ref={counterRef}>000</span>
           {label && <span className="block text-[0.35em] leading-tight">{label}</span>}
         </span>
