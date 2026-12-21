@@ -66,12 +66,9 @@ components:
     textColor: "{colors.stock}"
     rounded: "{rounded.none}"
     padding: "12px"
-  sort:
-    backgroundColor: "{colors.metal}"
-    textColor: "{colors.lead}"
+  stick-letter:
+    textColor: "{colors.paper}"
     typography: "{typography.display}"
-    rounded: "{rounded.none}"
-    height: "0.98em"
   link-email:
     textColor: "{colors.stock}"
     typography: "{typography.title}"
@@ -98,20 +95,20 @@ components:
 
 **Creative North Star: "The Composing Room"**
 
-The site is a print shop at night. The ground is ink, the name is set by hand from heavy sorts of type metal that the visitor can pick up and throw, and every claim worth making is pulled as a proof on vermilion stock in black ink. Type is the work: there are no screenshots of projects because there are none to show, so the letters themselves carry the craft, and the physics, the shaders and the transitions are how that craft is inspected.
+The site is a print shop at night. The ground is ink, the name is set by hand in a composing stick, letter by letter, and the visitor can pick the letters up and throw them, and every claim worth making is pulled as a proof on vermilion stock in black ink. Type is the work: there are no screenshots of projects because there are none to show, so the letters themselves carry the craft, and the physics, the shaders and the transitions are how that craft is inspected.
 
-Surfaces are flat and square. Depth comes from material, not from light: the slug of a sort, the thick lead rule of a composing stick, a hairline crop mark outside a proof's corner. Everything is set in one family, Bricolage Grotesque, pushed narrow and heavy for display and left upright and plain for reading. The world rejects the dark developer-portfolio template (gradient hero, skills grid, timeline dots), white paper, mirrored letters, monospace labels and decorative eyebrows.
+Surfaces are flat and square. Depth comes from material, not from light: the thick lead rule of a composing stick, a hairline crop mark outside a proof's corner. Everything is set in one family, Bricolage Grotesque, pushed narrow and heavy for display and left upright and plain for reading. The world rejects the dark developer-portfolio template (gradient hero, skills grid, timeline dots), white paper, mirrored letters, monospace labels and decorative eyebrows.
 
 **Key Characteristics:**
 - Ink ground, warm paper text, one vermilion stock that always carries black ink.
 - One typeface on two variable axes: condensed heavy display (wdth 75, opsz 96) and upright text.
 - Square corners everywhere; rules are thick lead bars or 2px ink lines, never soft borders.
-- Proofs with crop marks are the unit of emphasis; sorts in a stick are the unit of play.
+- Proofs with crop marks are the unit of emphasis; letters in a stick are the unit of play.
 - Every motion effect has a still, readable reduced-motion state.
 
 ## Colors
 
-Five materials from a composing room, used as materials: no tints, no gradients, no opacity ramps beyond one shadow line on the sorts.
+Five materials from a composing room, used as materials: no tints, no gradients, no opacity ramps.
 
 ### Primary
 - **Proof Stock** (#e8412e): The red sheet proofs are pulled on. Full-bleed surface for the hero proof, the Experience proof, the testimonials band, the loader and the page curtain; also the color of the Email link, the focus ring and text selection on ink. Lightened from #e1382a so ink on it holds AA.
@@ -119,8 +116,8 @@ Five materials from a composing room, used as materials: no tints, no gradients,
 ### Neutral
 - **Ink** (#141210): Page ground, and the only text color permitted on Proof Stock. Also the 2px rules inside proofs.
 - **Paper** (#ecebe7): Primary text on ink. Warm, never pure white.
-- **Type Metal** (#3a3631): Bodies of the sorts in the stick and the stack pile, 6px separators in the galley list, scrollbar thumb.
-- **Lead** (#8b877f): Faces of the sorts, the thick stick and galley rules, crop marks, and secondary text on ink (5.22:1).
+- **Type Metal** (#3a3631): Bodies of the stack pile tags, 6px separators in the galley list, scrollbar thumb.
+- **Lead** (#8b877f): Stack pile text, the thick stick and galley rules, crop marks, and secondary text on ink (5.22:1).
 
 ### Named Rules
 **The Black Ink Rule.** Anything set on Proof Stock is Ink: text, rules, focus outline and selection invert to Ink through the `on-stock` utility (Ink on Stock 4.65:1). Paper or Lead never touch Stock.
@@ -135,7 +132,7 @@ Five materials from a composing room, used as materials: no tints, no gradients,
 One family does all the work. The display cut reads as wood and metal poster type; the text cut stays humane and plain. JetBrains Mono is used only for source code in the lab's Code and Prompt views, never for labels.
 
 ### Hierarchy
-- **Display** (800, clamp(4.25rem, 15vw, 14rem), 0.82, -0.02em, condensed uppercase): The name on the hero proof, the "Let's talk" footer line, and the loader counter (at viewport scale). One per view.
+- **Display** (800, clamp(4.25rem, 15vw, 14rem), 0.82, -0.02em, condensed uppercase): The role on the hero proof and the name in the stick above it, the "Let's talk" footer line, and the loader counter (at viewport scale).
 - **Headline** (800, clamp(3rem, 8vw, 7.5rem), 0.85, condensed uppercase): Section titles (What I do, Lab, Selected words). Experience runs larger (up to 9.5rem) as the head of its own proof.
 - **Statement** (600, clamp(2rem, 4.6vw, 4.25rem), 1.02, -0.02em, max 22ch, balanced): The about lead.
 - **Title** (600 to 700, clamp(1.5rem, 2.6vw, 2.4rem), 1.08 to 1.1, -0.01em): Galley items, testimonial quotes, job roles (bold, up to 2.75rem, with the company in condensed uppercase beneath).
@@ -151,7 +148,7 @@ Edge-to-edge sections on a single page gutter (20px, 40px from md). Sections bre
 
 ## Elevation & Depth
 
-Flat. There are no drop shadows. Depth is material: the slug on each sort (an Ink 70% bar 3% of the em above the sort's foot), the thick L of the composing stick, and the ink trail that lives on a fixed WebGL canvas behind the page.
+Flat. There are no drop shadows. Depth is material: the thick L of the composing stick, and the ink trail that lives on a fixed WebGL canvas behind the page.
 
 **Shadow Vocabulary**
 - `inset 0 0 0 8px var(--stock)` (12px from md): the proof frame. An inset shadow paints the stock border over a transparent centre so the WebGL image drawn behind the page shows through; a real border or background would cover it.
@@ -175,8 +172,8 @@ Square, always (0px radius, including the physics pile tags, which override the 
 ### Proof Frame
 *The same proof, around a picture.* `variant="frame"`: a Stock inset-shadow border (8px, 12px from md) with a transparent centre and the same crop marks, wrapping a 4:3 live effect preview (home Lab section and the lab gallery). The title below is the link and turns Stock on hover; the preview stays outside the link so it can be used.
 
-### Sorts and the Composing Stick (signature)
-*Type you can pick up.* Seven Matter.js bodies spelling BRENDON, each a Type Metal block with a Lead face letter in condensed 800, the nick drawn as an Ink 70% hairline near the foot. One loose sort (index 2) hops once after load and, under reduced motion, rests tilted (-7deg, lifted 18%). The stick is a Lead L-rule (bottom and left). The sorts respond to dragging, window movement and resizing (desktop) and device tilt (phones). A Lead hint with a drawn SVG (window or phone) names the gesture and shakes periodically; it is hidden under reduced motion.
+### The Composing Stick (signature)
+*Type you can pick up.* BRENDON in Paper condensed 800 at viewport scale (19vw, 21vw from md up to 25rem), each letter its own Matter.js body trimmed to the cap height (`text-box: trim-both cap alphabetic`) and set 0.06em apart. The E is set upside down, so it reads reversed. When the loader or page curtain lifts, the letters drop into the stick in random order and rhythm (about 100ms apart), from uneven heights with a little tilt, drift and spin; for 1.8s after the last drop, slow letters are eased back toward their set angle so the word always lands readable. Under reduced motion they simply stand in place, the E turned by CSS. The stick is a Lead L-rule (bottom and left). The letters respond to dragging, window movement and resizing (desktop) and device tilt (phones). A Lead hint with a drawn SVG (window or phone) names the gesture and shakes periodically; it is hidden under reduced motion.
 
 ### Galley List
 *Copy set in a galley.* A Lead-framed list (10px, 14px from md), items in Title type on ink separated by 6px Type Metal rules, 20px padding (32px by 28px from md).
@@ -205,5 +202,5 @@ A full-screen Proof Stock sheet with an Ink counter (000 to 100) at viewport dis
 - **Don't** put Paper or Lead text on Proof Stock, or use any second accent color.
 - **Don't** add eyebrows, kickers, section numbers or monospace labels.
 - **Don't** use rounded corners, drop shadows, gradients or white paper backgrounds.
-- **Don't** mirror letters on sorts or proofs; type reads right way round.
+- **Don't** mirror letters on proofs. In the stick, only the E is set reversed (turned upside down); the rest stand right way up.
 - **Don't** give a distorted image's container a background or a real border.
