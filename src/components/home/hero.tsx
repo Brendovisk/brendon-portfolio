@@ -4,13 +4,12 @@ import { Arrow } from "./arrow";
 import { ProofSheet } from "./proof-sheet";
 import { StickHint } from "./stick-hint";
 
-const SORT = [
-  "relative mr-[0.1em] flex h-[0.98em] w-[0.72em] flex-none items-center justify-center bg-metal pb-[0.04em] last:mr-0 md:w-auto md:flex-1",
-  // A dark edge keeps neighbouring sorts from merging into one slab when they touch.
-  "shadow-[inset_0_0_0_2px_var(--ink)] md:shadow-[inset_0_0_0_3px_var(--ink)]",
-  "font-condensed leading-none font-extrabold text-lead",
-  "after:absolute after:inset-x-0 after:bottom-[6%] after:h-[0.03em] after:bg-ink/70",
-  "motion-reduce:data-loose:-translate-y-[18%] motion-reduce:data-loose:-rotate-[7deg]",
+const LETTER = [
+  "mr-[0.06em] font-condensed leading-none font-extrabold text-paper last:mr-0",
+  // Trim the line box to the caps so each body is the letter's own size and rests on its baseline.
+  "[text-box:trim-both_cap_alphabetic]",
+  // Physics turns the flipped letter through its body; without motion, CSS does.
+  "motion-reduce:data-flipped:rotate-180",
 ].join(" ");
 
 export function Hero() {
@@ -27,11 +26,13 @@ export function Hero() {
         <PhysicsLetters
           text="BRENDON"
           shape="box"
-          loose={2}
+          // The name is set in front of the visitor as the loader or curtain lifts.
+          entrance={{ delay: 0, stagger: 0.1 }}
+          flipped={2}
           shake
           tilt
-          className="h-[2.3em] px-[0.1em] text-[clamp(3.1rem,12.6vw,11.5rem)] md:h-[1.6em]"
-          letterClassName={SORT}
+          className="h-[1.55em] px-[0.05em] text-[19vw] md:h-[1.02em] md:text-[min(21vw,25rem)]"
+          letterClassName={LETTER}
         />
       </div>
 

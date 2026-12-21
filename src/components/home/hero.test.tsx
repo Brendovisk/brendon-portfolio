@@ -34,11 +34,20 @@ describe("Hero", () => {
 });
 
 describe("Hero sorts", () => {
-  it("leaves the E loose so the stick reads as grabbable", () => {
+  it("sets the name as grabbable letters, with no loose sort", () => {
     const { container } = render(<Hero />);
-    const loose = container.querySelector("[data-loose]");
-    expect(loose).toHaveTextContent("E");
-    expect(loose).toHaveClass("cursor-grab");
+    const letters = [...container.querySelectorAll("[data-body]")];
+    expect(letters.map((letter) => letter.textContent).join("")).toBe("BRENDON");
+    letters.forEach((letter) => expect(letter).toHaveClass("cursor-grab", "text-paper"));
+    expect(container.querySelector("[data-loose]")).toBeNull();
+  });
+
+  it("sets the E upside down, through CSS when motion is reduced", () => {
+    const { container } = render(<Hero />);
+    const flipped = container.querySelectorAll("[data-flipped]");
+    expect(flipped).toHaveLength(1);
+    expect(flipped[0]).toHaveTextContent("E");
+    expect(flipped[0]).toHaveClass("motion-reduce:data-flipped:rotate-180");
   });
 
   it("sets the name on a proof sheet with crop marks", () => {
