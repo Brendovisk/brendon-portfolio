@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import Matter from "matter-js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { gsap } from "@/lib/gsap";
 import { media } from "@/test/media";
 import { mockElementRects } from "@/test/rects";
@@ -59,5 +60,151 @@ describe("PhysicsLetters className", () => {
     const root = container.firstElementChild!;
     expect(root).toHaveClass("relative", "select-none", "overflow-visible", "text-2xl");
     expect(root).not.toHaveClass("overflow-hidden");
+  });
+});
+
+describe("PhysicsLetters letters", () => {
+  let rects: ReturnType<typeof mockElementRects>;
+  beforeEach(() => {
+    rects = mockElementRects();
+  });
+  afterEach(() => rects.mockRestore());
+
+  it("merges letterClassName into every letter, overriding the cursor", () => {
+    const { container } = render(<PhysicsLetters text="AB" letterClassName="cursor-pointer bg-metal" />);
+    letters(container).forEach((span) => {
+      expect(span).toHaveClass("inline-block", "bg-metal", "cursor-pointer");
+      expect(span).not.toHaveClass("cursor-grab");
+    });
+  });
+
+  it("simulates solid blocks with shape box", () => {
+    const { container } = render(<PhysicsLetters text="AB" shape="box" />);
+    gsap.ticker.tick();
+    letters(container).forEach((span) => expect(span.style.transform).toMatch(/^translate3d/));
+  });
+});
+
+describe("PhysicsLetters loose letter", () => {
+  let rects: ReturnType<typeof mockElementRects>;
+  beforeEach(() => {
+    rects = mockElementRects();
+  });
+  afterEach(() => rects.mockRestore());
+
+  it("marks only the loose letter with data-loose", () => {
+    const { container } = render(<PhysicsLetters text="ABC" loose={1} />);
+    expect(letters(container).map((span) => span.hasAttribute("data-loose"))).toEqual([false, true, false]);
+  });
+
+  it("marks no letter without a loose index", () => {
+    const { container } = render(<PhysicsLetters text="ABC" />);
+    letters(container).forEach((span) => expect(span).not.toHaveAttribute("data-loose"));
+  });
+});
+
+describe("PhysicsLetters window and device motion", () => {
+  let rects: ReturnType<typeof mockElementRects>;
+  const width = window.innerWidth;
+  beforeEach(() => {
+    rects = mockElementRects();
+  });
+  afterEach(() => {
+    rects.mockRestore();
+    vi.restoreAllMocks();
+    Object.defineProperty(window, "innerWidth", {
+      value: width,
+      configurable: true,
+    });
+  });
+
+  const growWindow = (by: number) =>
+    Object.defineProperty(window, "innerWidth", {
+      value: window.innerWidth + by,
+      configurable: true,
+    });
+
+  it("kicks the letters when the window is resized, with shake on", () => {
+    const setVelocity = vi.spyOn(Matter.Body, "setVelocity");
+    render(<PhysicsLetters text="AB" shake />);
+    gsap.ticker.tick();
+    setVelocity.mockClear();
+
+    growWindow(100);
+    gsap.ticker.tick();
+
+    expect(setVelocity).toHaveBeenCalledTimes(2);
+    expect(setVelocity.mock.calls[0][1].x).toBeGreaterThan(0);
+  });
+
+  it("ignores the window without shake", () => {
+    const setVelocity = vi.spyOn(Matter.Body, "setVelocity");
+    render(<PhysicsLetters text="AB" />);
+    gsap.ticker.tick();
+    setVelocity.mockClear();
+
+    growWindow(100);
+    gsap.ticker.tick();
+
+    expect(setVelocity).not.toHaveBeenCalled();
+  });
+
+  it("follows the device tilt with tilt on, and stops listening on unmount", () => {
+    const create = vi.spyOn(Matter.Engine, "create");
+    const { unmount } = render(<PhysicsLetters text="AB" tilt />);
+    const engine = create.mock.results[0].value as Matter.Engine;
+
+    window.dispatchEvent(Object.assign(new Event("deviceorientation"), { beta: 60, gamma: 30 }));
+    expect(engine.gravity.x).toBeCloseTo(0.25 * 1.2 * 2);
+    expect(engine.gravity.y).toBeCloseTo((Math.sqrt(3) / 2) * 1.2);
+
+    unmount();
+    window.dispatchEvent(Object.assign(new Event("deviceorientation"), { beta: 90, gamma: 0 }));
+    expect(engine.gravity.x).toBeCloseTo(0.25 * 1.2 * 2);
+  });
+
+  it("resizes bodies when fluid type changes size", () => {
+    let size = 80;
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(() => size);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(() => size);
+    const scale = vi.spyOn(Matter.Body, "scale");
+    render(<PhysicsLetters text="A" />);
+
+    size = 120;
+    window.dispatchEvent(new Event("resize"));
+
+    expect(scale).toHaveBeenCalledWith(expect.anything(), 1.5, 1.5);
+  });
+});
+
+describe("PhysicsLetters sensor permission", () => {
+  let rects: ReturnType<typeof mockElementRects>;
+  beforeEach(() => {
+    rects = mockElementRects();
+  });
+  afterEach(() => {
+    rects.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
+  it("asks for motion sensors on the first tap, once", () => {
+    media.finePointer = false;
+    const requestPermission = vi.fn(() => Promise.resolve("granted"));
+    vi.stubGlobal("DeviceOrientationEvent", { requestPermission });
+    const { container } = render(<PhysicsLetters text="AB" tilt />);
+    const stick = container.firstElementChild!;
+
+    const tap = () =>
+      stick.dispatchEvent(
+        Object.assign(new Event("pointerdown"), {
+          pointerType: "touch",
+          clientX: 5,
+          clientY: 5,
+        }),
+      );
+    tap();
+    tap();
+
+    expect(requestPermission).toHaveBeenCalledTimes(1);
   });
 });

@@ -51,3 +51,24 @@ describe("PhysicsPile className", () => {
     expect(root).not.toHaveClass("overflow-hidden");
   });
 });
+
+describe("PhysicsPile items", () => {
+  let rects: ReturnType<typeof mockElementRects>;
+  beforeEach(() => {
+    rects = mockElementRects(120, 40);
+  });
+  afterEach(() => rects.mockRestore());
+
+  it("lets itemClassName override the default pill styling", () => {
+    render(<PhysicsPile items={ITEMS} label="Stack" itemClassName="rounded-none bg-metal" />);
+    screen.getAllByRole("listitem").forEach((li) => {
+      expect(li).toHaveClass("rounded-none", "bg-metal");
+      expect(li).not.toHaveClass("rounded-full");
+    });
+  });
+
+  it("drops box-shaped items from above too", () => {
+    render(<PhysicsPile items={ITEMS} label="Stack" shape="box" />);
+    screen.getAllByRole("listitem").forEach((li) => expect(translateY(li)).toBeLessThan(0));
+  });
+});
