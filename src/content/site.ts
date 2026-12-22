@@ -27,7 +27,7 @@ export const site = {
       period: "Jan 2025 — Present",
       place: "Remote (US)",
       summary:
-        "Building and maintaining scalable frontend applications using Next.js and TypeScript. Working closely with product and design to deliver consistent, high-quality UI.",
+        "Part of a very small team that rebuilt an entire legacy app in Next.js and TypeScript in roughly two months. Now evolving it closely with product and design, keeping the UI consistent and high quality.",
     },
     {
       role: "Fullstack Developer",
@@ -35,7 +35,7 @@ export const site = {
       period: "May 2024 — Jan 2025",
       place: "Remote",
       summary:
-        "Delivered complete web applications—from backend to frontend — focusing on reliability and clean architecture.",
+        "Built web applications on my own, end to end: frontend, backend, architecture and deployment, including setting up and maintaining VPS servers.",
     },
     {
       role: "Frontend Developer",
@@ -43,7 +43,7 @@ export const site = {
       period: "Apr 2021 — Feb 2024",
       place: "Brazil",
       summary:
-        "Worked across both legacy and modern stacks, helping improve frontend structure and development practices.",
+        "Built websites and complete systems used by tens of thousands of people, across legacy and modern stacks, while improving frontend structure and development practices.",
     },
   ],
   testimonials: [
