@@ -34,7 +34,7 @@ export const site = {
     {
       role: "Fullstack Developer",
       company: "Freelancer",
-      period: "May 2024 — Jan 2025",
+      period: "May 2024 — Dec 2024",
       place: "Remote",
       summary:
         "Built web applications on my own, end to end: frontend, backend, architecture and deployment, including setting up and maintaining VPS servers.",
