@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { ConsoleGreeting } from "@/components/providers/console-greeting";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { TransitionProvider } from "@/components/transition/transition-provider";
 import { WebGLStage } from "@/components/webgl/webgl-stage";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll>
           <TransitionProvider>
             <WebGLStage />
+            <ConsoleGreeting />
             {children}
           </TransitionProvider>
         </SmoothScroll>

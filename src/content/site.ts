@@ -7,6 +7,7 @@ export const site = {
   pitch: "I build interfaces that are precise, fast, and reliable.",
   experienceLine: "5+ years turning design into production-ready interfaces.",
   github: "https://github.com/Brendovisk",
+  source: "https://github.com/Brendovisk/brendon-portfolio",
   resume: "/resume.pdf",
   about: [
     "With 5+ years of experience, I specialize in translating design into production-ready applications — working closely with designers and product teams to refine ideas and make them real.",
