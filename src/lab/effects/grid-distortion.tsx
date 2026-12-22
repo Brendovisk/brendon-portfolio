@@ -72,6 +72,9 @@ function poster(label: string) {
   ctx.fillRect(80, 80, 1040, 740);
   ctx.fillStyle = "#141210";
   ctx.font = "800 300px Helvetica, Arial, sans-serif";
+  // Short labels grow to fill the sheet; long ones shrink to fit it.
+  const size = Math.min(560, (300 * 880) / ctx.measureText(label).width);
+  ctx.font = `800 ${size}px Helvetica, Arial, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(label, 600, 470);
