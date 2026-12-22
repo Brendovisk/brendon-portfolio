@@ -80,3 +80,43 @@ export function poseChanged(last: Pose, next: Pose): boolean {
     Math.abs(next.angle - last.angle) <= 0.0005
   );
 }
+
+/** The opening of a hoop: the inner edges of its rim and the height of its top. */
+export type Rim = { left: number; right: number; y: number };
+
+/**
+ * One body's run at the hoop. `armed` once it has been above the rim outside the opening, so a
+ * card pushed up through the hoop from below can't score on the way down. `touched` once it hits
+ * the rim or the board after that.
+ */
+export type Shot = { armed: boolean; touched: boolean };
+
+/**
+ * Steps a body's `shot` from `prev` to `next` (its centre) and returns the points it scores: 3 for a
+ * clean drop through the opening, 2 if it touched the rim or board first, 0 otherwise.
+ */
+export function hoopStep(shot: Shot, prev: Vec, next: Vec, rim: Rim): number {
+  const inside = next.x > rim.left && next.x < rim.right;
+  if (prev.y < rim.y && next.y >= rim.y) {
+    const points = shot.armed && inside ? (shot.touched ? 2 : 3) : 0;
+    shot.armed = false;
+    return points;
+  }
+  if (prev.y >= rim.y && next.y < rim.y) shot.armed = false;
+  else if (next.y < rim.y && !inside && !shot.armed) {
+    shot.armed = true;
+    shot.touched = false;
+  }
+  return 0;
+}
+
+/**
+ * Launch velocity (px per step) that lobs a body from `from` so it drops onto `to`, peaking `lift` px
+ * above the higher of the two, under a gravity of `g` px per step².
+ */
+export function lob(from: Vec, to: Vec, g: number, lift: number): Vec {
+  const apex = Math.min(from.y, to.y) - lift;
+  const rise = Math.sqrt(2 * g * (from.y - apex));
+  const fall = Math.sqrt(2 * g * (to.y - apex));
+  return { x: (to.x - from.x) / ((rise + fall) / g), y: -rise };
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gravityFromOrientation, poseChanged, shakeKick, windowKick } from "./physics-math";
+import { gravityFromOrientation, hoopStep, lob, poseChanged, shakeKick, windowKick, type Shot } from "./physics-math";
 
 const frame = (x = 0, y = 0, width = 1000, height = 800) => ({
   x,
@@ -87,5 +87,77 @@ describe("poseChanged", () => {
   });
   it("always draws a body that was never drawn", () => {
     expect(poseChanged({ x: NaN, y: NaN, angle: NaN }, at)).toBe(true);
+  });
+});
+
+describe("hoopStep", () => {
+  const rim = { left: 100, right: 200, y: 50 };
+  const fresh = (): Shot => ({ armed: false, touched: false });
+  const run = (shot: Shot, ...xy: number[]) => {
+    let sum = 0;
+    for (let i = 2; i < xy.length; i += 2) {
+      sum += hoopStep(shot, { x: xy[i - 2], y: xy[i - 1] }, { x: xy[i], y: xy[i + 1] }, rim);
+    }
+    return sum;
+  };
+
+  it("scores 3 for a clean drop that came from outside the opening", () => {
+    expect(run(fresh(), 40, 10, 60, 10, 150, 20, 150, 60)).toBe(3);
+  });
+
+  it("scores 2 when the shot touched the rim first", () => {
+    const shot = fresh();
+    run(shot, 40, 10, 60, 10, 150, 20);
+    shot.touched = true;
+    expect(run(shot, 150, 20, 150, 60)).toBe(2);
+  });
+
+  it("doesn't score a body pushed up through the hoop and falling back", () => {
+    expect(run(fresh(), 150, 90, 150, 20, 150, 10, 150, 60)).toBe(0);
+  });
+
+  it("doesn't score a drop beside the hoop", () => {
+    expect(run(fresh(), 40, 10, 60, 10, 60, 60)).toBe(0);
+  });
+
+  it("scores each pass only once", () => {
+    const shot = fresh();
+    expect(run(shot, 40, 10, 60, 10, 150, 20, 150, 60)).toBe(3);
+    expect(run(shot, 150, 60, 150, 49, 150, 60)).toBe(0);
+  });
+
+  it("re-arms after the body leaves the opening above the rim", () => {
+    expect(run(fresh(), 40, 10, 60, 10, 150, 20, 150, 60, 250, 60, 250, 10, 260, 5, 150, 10, 150, 60)).toBe(6);
+  });
+});
+
+describe("lob", () => {
+  const fly = (from: { x: number; y: number }, v: { x: number; y: number }, g: number, y: number) => {
+    let p = { ...from };
+    let vel = { ...v };
+    for (let i = 0; i < 1000; i++) {
+      const next = { x: p.x + vel.x, y: p.y + vel.y };
+      vel = { x: vel.x, y: vel.y + g };
+      if (vel.y > 0 && next.y >= y) return next;
+      p = next;
+    }
+    return p;
+  };
+
+  it("throws upward and peaks the given height above the higher point", () => {
+    const v = lob({ x: 0, y: 300 }, { x: 400, y: 100 }, 0.5, 50);
+    expect(v.y).toBeLessThan(0);
+    expect(v.y ** 2 / (2 * 0.5)).toBeCloseTo(250);
+  });
+
+  it("lands near the target", () => {
+    const from = { x: 0, y: 300 };
+    const to = { x: 400, y: 100 };
+    const land = fly(from, lob(from, to, 0.5, 50), 0.5, to.y);
+    expect(Math.abs(land.x - to.x)).toBeLessThan(20);
+  });
+
+  it("throws left at a target to the left", () => {
+    expect(lob({ x: 400, y: 300 }, { x: 0, y: 100 }, 0.5, 50).x).toBeLessThan(0);
   });
 });
