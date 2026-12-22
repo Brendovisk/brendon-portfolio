@@ -158,7 +158,7 @@ Flat. There are no drop shadows. Depth is material: the thick L of the composing
 ## Shapes
 
 Square, always (0px radius, including the physics pile tags, which override the pile's default rounding). Form language comes from rules and marks:
-- **Lead rule** (10px, 14px from md): the composing stick (bottom and left), the galley frame, the floor of the stack pile.
+- **Lead rule** (10px, 14px from md): the composing stick (bottom and left), the galley frame, the floor and right post of the stack pile.
 - **Metal separator** (6px): between galley items.
 - **Ink line** (2px): rows and figures inside proofs.
 - **Underline** (3px, current color) on primary links; 2px on nav and secondary links, offset 0.3em.
@@ -190,6 +190,8 @@ Square, always (0px radius, including the physics pile tags, which override the 
 
 ### Stack Pile
 *Sorts swept into a pile.* Stack names as Type Metal tags with Lead condensed 800 uppercase text, square, 8px by 16px, falling onto a Lead floor rule in the footer.
+
+The floor rule turns up the right side as a post of the same weight, and a hoop hangs from it, drawn in Lead rules sized to the tags' type: a rim 5.5em wide seen slightly from above (a flat ellipse, its back thin and its front thick, whose ends are solid) on a short bracket, and a tapering net of diamond mesh with an open, pointed hem; the post is the board to bank off. A mouse flings a tag through it; a tap lobs the tag at the hoop with a little scatter, so some go in and some bounce off the rim. Only a drop through the opening from above counts, and only once the visitor has touched the pile (the entrance can't score): 3 for a clean swish, 2 if it touched the rim or post. A basket flashes the rim Stock, stretches the net and springs it back, and floats "+2" or "Swish +3" in Stock condensed type beside the rim; a running score sits by the post, and the points are announced politely to screen readers. Under reduced motion the tags lie still, so the hoop is hidden.
 
 ### Loader and Curtain
 A full-screen Proof Stock sheet with an Ink counter (000 to 100) at viewport display scale and the name in Label; it lifts away (expo.inOut) and returns as the curtain between pages, carrying the destination label.

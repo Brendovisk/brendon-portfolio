@@ -23,8 +23,10 @@ export function SiteFooter() {
         items={site.stack}
         label="Stack"
         shape="box"
-        className="mt-12 h-[34dvh] min-h-64 border-b-[10px] border-lead md:mt-24 md:border-b-[14px]"
+        hoop
+        className="mt-12 h-[34dvh] min-h-64 border-r-[10px] border-b-[10px] border-lead md:mt-24 md:border-r-[14px] md:border-b-[14px]"
         itemClassName="rounded-none border-0 bg-metal px-4 py-2 font-condensed text-[clamp(1.5rem,3vw,2.75rem)] leading-none font-extrabold text-lead uppercase"
+        hoopClassName="text-[clamp(1.5rem,3vw,2.75rem)]"
       />
 
       <p className="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-1 text-base text-lead">
