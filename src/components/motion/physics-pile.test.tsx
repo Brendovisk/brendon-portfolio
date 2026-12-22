@@ -72,3 +72,31 @@ describe("PhysicsPile items", () => {
     screen.getAllByRole("listitem").forEach((li) => expect(translateY(li)).toBeLessThan(0));
   });
 });
+
+describe("PhysicsPile hoop", () => {
+  it("has no hoop unless asked", () => {
+    const { container } = render(<PhysicsPile items={ITEMS} label="Stack" />);
+    expect(container.querySelector("[data-hoop-rim]")).toBeNull();
+    expect(container.querySelector("[aria-live]")).toBeNull();
+  });
+
+  it("hangs a decorative hoop, hidden under reduced motion", () => {
+    const { container } = render(<PhysicsPile items={ITEMS} label="Stack" hoop hoopClassName="text-5xl" />);
+    const hoop = container.querySelector("[data-hoop-rim]")!.parentElement!;
+    expect(hoop).toHaveAttribute("aria-hidden", "true");
+    expect(hoop).toHaveClass("motion-reduce:hidden", "text-5xl");
+    expect(hoop).not.toHaveClass("text-2xl");
+  });
+
+  it("announces the score politely and starts silent", () => {
+    const { container } = render(<PhysicsPile items={ITEMS} label="Stack" hoop />);
+    const live = container.querySelector("[aria-live]")!;
+    expect(live).toHaveAttribute("aria-live", "polite");
+    expect(live).toBeEmptyDOMElement();
+  });
+
+  it("keeps the items in the list with a hoop", () => {
+    render(<PhysicsPile items={ITEMS} label="Stack" hoop />);
+    expect(within(screen.getByRole("list", { name: "Stack" })).getAllByRole("listitem")).toHaveLength(3);
+  });
+});
