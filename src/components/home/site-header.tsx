@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { mailto, site } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -15,9 +14,9 @@ export function SiteHeader() {
         <TransitionLink href="/lab" transitionLabel="Lab" className={link}>
           Lab
         </TransitionLink>
-        <Link href="/#experience" className={link}>
-          Experience
-        </Link>
+        <a href={site.resume} target="_blank" rel="noopener" className={link}>
+          Resume
+        </a>
         <a href={mailto} className={cn(link, "text-stock")}>
           Email
         </a>

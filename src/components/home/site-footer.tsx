@@ -14,9 +14,14 @@ export function SiteFooter() {
         >
           {EMAIL}
         </a>
-        <a href={site.github} className="text-xl underline decoration-2 hover:text-stock">
-          GitHub
-        </a>
+        <span className="flex gap-6 text-xl">
+          <a href={site.resume} target="_blank" rel="noopener" className="underline decoration-2 hover:text-stock">
+            Resume
+          </a>
+          <a href={site.github} className="underline decoration-2 hover:text-stock">
+            GitHub
+          </a>
+        </span>
       </div>
 
       <PhysicsPile

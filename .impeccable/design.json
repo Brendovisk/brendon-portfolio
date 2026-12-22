@@ -215,7 +215,7 @@
       "kind": "nav",
       "refersTo": "nav-link",
       "description": "Name left, Lab / Experience / Email right; underline on hover, Email in stock.",
-      "html": "<header class=\"ds-head\"><span class=\"ds-name\">Brendon Franco</span><nav class=\"ds-nav\"><a href=\"#\">Lab</a><a href=\"#\">Experience</a><a href=\"#\" class=\"ds-stock\">Email</a></nav></header>",
+      "html": "<header class=\"ds-head\"><span class=\"ds-name\">Brendon Franco</span><nav class=\"ds-nav\"><a href=\"#\">Lab</a><a href=\"#\">Resume</a><a href=\"#\" class=\"ds-stock\">Email</a></nav></header>",
       "css": ":host{--ink:#141210;--metal:#3a3631;--lead:#8b877f;--stock:#e8412e;--paper:#ecebe7;font-family:'Bricolage Grotesque',sans-serif;} .ds-head{display:flex;justify-content:space-between;align-items:baseline;padding:32px 40px;background:var(--ink);color:var(--paper);font-size:1.125rem} .ds-name{font-weight:600} .ds-nav{display:flex;gap:40px} .ds-nav a{color:inherit;text-decoration:none;text-decoration-thickness:2px;text-underline-offset:.3em} .ds-nav a:hover{text-decoration-line:underline} .ds-nav a:focus-visible{outline:3px solid var(--stock);outline-offset:4px} .ds-nav .ds-stock{color:var(--stock)}"
     },
     {
