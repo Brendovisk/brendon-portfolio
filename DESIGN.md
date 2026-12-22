@@ -193,6 +193,9 @@ Square, always (0px radius, including the physics pile tags, which override the 
 
 The floor rule turns up the right side as a post of the same weight, and a hoop hangs from it, drawn in Lead rules sized to the tags' type: a rim 5.5em wide seen slightly from above (a flat ellipse, its back thin and its front thick, whose ends are solid) on a short bracket, and a tapering net of diamond mesh with an open, pointed hem; the post is the board to bank off. A mouse flings a tag through it; a tap lobs the tag at the hoop with a little scatter, so some go in and some bounce off the rim. Only a drop through the opening from above counts, and only once the visitor has touched the pile (the entrance can't score): 3 for a clean swish, 2 if it touched the rim or post. A basket flashes the rim Stock, stretches the net and springs it back, and floats "+2" or "Swish +3" in Stock condensed type beside the rim; a running score sits by the post, and the points are announced politely to screen readers. Under reduced motion the tags lie still, so the hoop is hidden.
 
+### 404 Poster
+The 404 page shows the Lab's grid distortion as is: a Stock sheet on Ink with "404" set in Ink, 4:3, centred above a Type Metal rule with the line "This page doesn’t exist, or it moved." and two ways back, home and the Lab. The pointer's speed drags the coarse grid with a slight RGB split and it relaxes back; idle, a ghost pointer keeps it moving, and under reduced motion it holds still.
+
 ### Loader and Curtain
 A full-screen Proof Stock sheet with an Ink counter (000 to 100) at viewport display scale and the name in Label; it lifts away (expo.inOut) and returns as the curtain between pages, carrying the destination label.
 
