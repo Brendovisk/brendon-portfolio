@@ -188,25 +188,40 @@ describe("PhysicsLetters sensor permission", () => {
     vi.unstubAllGlobals();
   });
 
-  it("asks for motion sensors on the first tap, once", () => {
+  it("asks for motion sensors when a tap ends, once it gets an answer", async () => {
     media.finePointer = false;
     const requestPermission = vi.fn(() => Promise.resolve("granted"));
+    const motionPermission = vi.fn(() => Promise.resolve("granted"));
+    vi.stubGlobal("DeviceOrientationEvent", { requestPermission });
+    vi.stubGlobal("DeviceMotionEvent", { requestPermission: motionPermission });
+    const { container } = render(<PhysicsLetters text="AB" tilt />);
+    const stick = container.firstElementChild!;
+
+    stick.dispatchEvent(Object.assign(new Event("pointerdown"), { pointerType: "touch", clientX: 5, clientY: 5 }));
+    expect(requestPermission).not.toHaveBeenCalled();
+
+    stick.dispatchEvent(new Event("touchend"));
+    await vi.waitFor(() => expect(motionPermission).toHaveBeenCalledTimes(1));
+    stick.dispatchEvent(new Event("touchend"));
+
+    expect(requestPermission).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks again when a request fails without user activation", async () => {
+    media.finePointer = false;
+    const requestPermission = vi
+      .fn()
+      .mockRejectedValueOnce(new DOMException("No activation", "NotAllowedError"))
+      .mockResolvedValue("granted");
     vi.stubGlobal("DeviceOrientationEvent", { requestPermission });
     const { container } = render(<PhysicsLetters text="AB" tilt />);
     const stick = container.firstElementChild!;
 
-    const tap = () =>
-      stick.dispatchEvent(
-        Object.assign(new Event("pointerdown"), {
-          pointerType: "touch",
-          clientX: 5,
-          clientY: 5,
-        }),
-      );
-    tap();
-    tap();
+    stick.dispatchEvent(new Event("touchend"));
+    await vi.waitFor(() => expect(requestPermission).toHaveBeenCalledTimes(1));
+    stick.dispatchEvent(new Event("touchend"));
 
-    expect(requestPermission).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => expect(requestPermission).toHaveBeenCalledTimes(2));
   });
 });
 

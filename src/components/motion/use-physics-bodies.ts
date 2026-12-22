@@ -309,21 +309,29 @@ export function usePhysicsBodies(
           window.addEventListener("deviceorientation", onOrientation);
           window.addEventListener("devicemotion", onMotion);
         }
-        // iOS (and some Chromium builds) only deliver sensor events after a
-        // permission request from a user gesture; the listeners above stay
-        // silent until then.
-        let asked = false;
-        const askSensors = () => {
-          if (!tilt || asked) return;
-          asked = true;
-          for (const api of [window.DeviceOrientationEvent, window.DeviceMotionEvent]) {
-            (api as OrientationPermission | undefined)?.requestPermission?.().catch(() => undefined);
+        // iOS only delivers sensor events after a permission request made during
+        // user activation, which touchend grants and pointerdown does not. A
+        // request that fails for lack of activation is retried on the next tap.
+        let answered = false;
+        const askSensors = async () => {
+          if (answered) return;
+          const orientation = window.DeviceOrientationEvent as OrientationPermission | undefined;
+          const motion = window.DeviceMotionEvent as OrientationPermission | undefined;
+          if (!orientation?.requestPermission) {
+            answered = true;
+            return;
           }
+          try {
+            const state = await orientation.requestPermission();
+            answered = true;
+            // Both sensors share one permission on iOS, so this resolves without a second prompt.
+            if (state === "granted") await motion?.requestPermission?.();
+          } catch {}
         };
+        if (tilt && !matches(FINE_POINTER)) container.addEventListener("touchend", askSensors);
 
         const onTap = (e: PointerEvent) => {
           if (e.pointerType === "mouse") return;
-          askSensors();
           const b = container.getBoundingClientRect();
           const [hit] = Query.point(
             items.map((i) => i.body),
@@ -468,6 +476,7 @@ export function usePhysicsBodies(
           window.removeEventListener("deviceorientation", onOrientation);
           window.removeEventListener("devicemotion", onMotion);
           container.removeEventListener("pointerdown", onTap);
+          container.removeEventListener("touchend", askSensors);
           container.removeEventListener("pointerdown", startScoring);
           Events.off(engine, "collisionStart", onCollision);
           io.disconnect();
