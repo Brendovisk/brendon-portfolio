@@ -7,10 +7,14 @@ import { FINE_POINTER, MOTION_OK, matches } from "@/lib/media";
 import { whenRevealed } from "@/lib/reveal";
 import {
   gravityFromOrientation,
+  hoopStep,
+  lob,
   poseChanged,
   shakeKick,
   windowKick,
   type Pose,
+  type Rim,
+  type Shot,
   type Vec,
   type WindowFrame,
 } from "./physics-math";
@@ -35,6 +39,12 @@ export type PhysicsOptions = {
   shake?: boolean;
   /** On phones, gravity follows the device tilt and a shake kicks the bodies. */
   tilt?: boolean;
+  /**
+   * A hoop to throw bodies through: a `[data-hoop-rim]` element whose ends are solid, hung from the
+   * right wall, which serves as its board. A tap lobs the body towards it. Scoring starts with the visitor's
+   * first touch, so the entrance can't score.
+   */
+  hoop?: { onScore: (points: number) => void };
 };
 
 type OrientationPermission = {
@@ -56,6 +66,8 @@ const MAX_SPEED = 22;
 const TILT_GAIN = 2;
 
 const WALL = 400;
+const STEP_MS = 1000 / 60;
+const FRICTION_AIR = 0.012;
 
 // Bodies are positioned relative to the border box, but they must rest
 // against the padding box, inside any border the container draws.
@@ -92,6 +104,7 @@ export function usePhysicsBodies(
     entrance,
     shake = false,
     tilt = false,
+    hoop,
   }: PhysicsOptions = {},
   dependencies: unknown[] = [],
 ) {
@@ -102,7 +115,7 @@ export function usePhysicsBodies(
 
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, (context) => {
-        const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Query } = Matter;
+        const { Engine, Events, Bodies, Body, Composite, Mouse, MouseConstraint, Query } = Matter;
 
         const engine = Engine.create({ gravity: { x: 0, y: gravity } });
         const box = container.getBoundingClientRect();
@@ -127,7 +140,7 @@ export function usePhysicsBodies(
           const body = Bodies.rectangle(x0, startY, r.width, shape === "glyph" ? r.height * 0.8 : r.height, {
             restitution: 0.35,
             friction: 0.4,
-            frictionAir: 0.012,
+            frictionAir: FRICTION_AIR,
             chamfer: { radius },
           });
           if (shape === "pill") {
@@ -220,6 +233,52 @@ export function usePhysicsBodies(
           });
         }
 
+        const rimEl = hoop && container.querySelector<HTMLElement>("[data-hoop-rim]");
+        let hoopBodies: Matter.Body[] = [];
+        let rim: Rim | null = null;
+        const placeHoop = () => {
+          if (!rimEl) return;
+          Composite.remove(engine.world, hoopBodies);
+          const b = container.getBoundingClientRect();
+          const r = rimEl.getBoundingClientRect();
+          const radius = r.height / 2;
+          const y = r.top - b.top + radius;
+          hoopBodies = [
+            Bodies.circle(r.left - b.left + radius, y, radius, {
+              isStatic: true,
+            }),
+            Bodies.circle(r.right - b.left - radius, y, radius, {
+              isStatic: true,
+            }),
+          ];
+          Composite.add(engine.world, hoopBodies);
+          rim = {
+            left: r.left - b.left + radius * 2,
+            right: r.right - b.left - radius * 2,
+            y: r.top - b.top,
+          };
+        };
+        placeHoop();
+
+        let scoring = false;
+        const shots = new Map<Matter.Body, Shot & { prev: Vec }>(
+          items.map(({ body }) => [body, { armed: false, touched: false, prev: { ...body.position } }]),
+        );
+        const onCollision = ({ pairs }: Matter.IEventCollision<Matter.Engine>) => {
+          for (const { bodyA, bodyB } of pairs) {
+            // A lobbed body flies without air drag (so it lands where it was aimed) until it hits something.
+            bodyA.frictionAir = bodyB.frictionAir = FRICTION_AIR;
+            const hoopPart = (body: Matter.Body) => body === right || hoopBodies.includes(body);
+            const shot = hoopPart(bodyA) ? shots.get(bodyB) : hoopPart(bodyB) ? shots.get(bodyA) : null;
+            if (shot) shot.touched = true;
+          }
+        };
+        if (rimEl) Events.on(engine, "collisionStart", onCollision);
+        const startScoring = () => {
+          scoring = true;
+        };
+        if (rimEl) container.addEventListener("pointerdown", startScoring);
+
         const kick = ({ x, y }: Vec) => {
           for (const { body } of items) {
             Body.setVelocity(body, {
@@ -266,14 +325,31 @@ export function usePhysicsBodies(
             items.map((i) => i.body),
             { x: e.clientX - b.left, y: e.clientY - b.top },
           );
-          if (hit) Body.setVelocity(hit, { x: gsap.utils.random(-8, 8), y: -18 });
+          if (!hit) return;
+          if (!rim) {
+            Body.setVelocity(hit, { x: gsap.utils.random(-8, 8), y: -18 });
+            return;
+          }
+          const g = engine.gravity.y * engine.gravity.scale * STEP_MS ** 2;
+          const target = { x: (rim.left + rim.right) / 2, y: rim.y };
+          const v = lob(hit.position, target, g, (rim.right - rim.left) * gsap.utils.random(0.5, 0.9));
+          hit.frictionAir = 0;
+          Body.setVelocity(hit, {
+            x: v.x * gsap.utils.random(0.88, 1.12),
+            y: v.y,
+          });
+          Body.setAngularVelocity(hit, gsap.utils.random(-0.05, 0.05));
         };
         if (!matches(FINE_POINTER)) container.addEventListener("pointerdown", onTap);
 
         const render = () => {
           for (const item of items) {
             const { el, body, x0, y0 } = item;
-            const pose = { x: body.position.x, y: body.position.y, angle: body.angle };
+            const pose = {
+              x: body.position.x,
+              y: body.position.y,
+              angle: body.angle,
+            };
             // Resting bodies skip the write, so a settled stick costs no style or layer work.
             if (!poseChanged(item.drawn, pose)) continue;
             item.drawn = pose;
@@ -318,7 +394,14 @@ export function usePhysicsBodies(
               Body.setAngularVelocity(body, body.angularVelocity * 0.9 - off * 0.02);
             }
           }
-          Engine.update(engine, Math.min(deltaMs, 1000 / 60));
+          Engine.update(engine, Math.min(deltaMs, STEP_MS));
+          if (rim) {
+            for (const [body, shot] of shots) {
+              const points = scoring ? hoopStep(shot, shot.prev, body.position, rim) : 0;
+              shot.prev = { ...body.position };
+              if (points) hoop!.onScore(points);
+            }
+          }
           if (ceilingPending && items.every(({ body }) => body.bounds.min.y > inner.top)) {
             ceilingPending = false;
             Composite.add(engine.world, ceiling);
@@ -340,6 +423,7 @@ export function usePhysicsBodies(
           });
           Body.setPosition(left, { x: bounds.left - WALL / 2, y: 0 });
           Body.setPosition(right, { x: bounds.right + WALL / 2, y: 0 });
+          placeHoop();
 
           // Fluid type changes size with the viewport: resize each body to its
           // element and re-read its untransformed layout origin.
@@ -371,6 +455,8 @@ export function usePhysicsBodies(
           window.removeEventListener("deviceorientation", onOrientation);
           window.removeEventListener("devicemotion", onMotion);
           container.removeEventListener("pointerdown", onTap);
+          container.removeEventListener("pointerdown", startScoring);
+          Events.off(engine, "collisionStart", onCollision);
           io.disconnect();
           for (const type of ["mousemove", "mousedown", "mouseup"] as const) {
             container.removeEventListener(type, handlers[type]);
