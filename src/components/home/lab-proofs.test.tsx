@@ -11,7 +11,7 @@ describe("LabProofs", () => {
 
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/lab",
-      "/lab/ascii-field",
+      "/lab/liquid-gradient",
       "/lab/velocity-marquee",
       "/lab/image-trail",
     ]);
@@ -20,7 +20,7 @@ describe("LabProofs", () => {
 
   it("names each effect link by its title", () => {
     render(<LabProofs />);
-    expect(screen.getByRole("link", { name: "ASCII field" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Liquid gradient" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Velocity marquee" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Image trail" })).toBeInTheDocument();
   });
