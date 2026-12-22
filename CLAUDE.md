@@ -42,8 +42,8 @@ Personal portfolio with an artistic, Awwwards-level feel. Brief, copy and visual
 - `src/components/transition`: intro loader and page transitions. Use `TransitionLink` for internal links.
 - `src/components/providers`: app-wide providers (smooth scroll).
 - `src/lib`: shared helpers.
-- `src/lab`: the effects collection. `registry.ts` lists every effect; each has `effects/<slug>.tsx` (the demo and the copied source) and `effects/<slug>.md` (a prompt for AI agents). `/lab/[slug]` opens as an overlay from the gallery (`@modal/(.)[slug]`) and as a full page on direct visits.
-- `src/components/lab`: gallery card, overlay, tabs view and copy button.
+- `src/lab`: the effects collection. `registry.ts` lists every effect; each has `effects/<slug>.tsx` (the demo and the copied source) and `effects/<slug>.md` (a prompt for AI agents). `/lab/[slug]` is a full page, reached from the gallery and the homepage with a page transition.
+- `src/components/lab`: gallery card, tabs view and copy button.
 
 ## Tests
 

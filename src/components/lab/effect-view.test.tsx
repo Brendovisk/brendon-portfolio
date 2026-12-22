@@ -9,13 +9,9 @@ const renderView = (props: Partial<Parameters<typeof EffectView>[0]> = {}) =>
   render(<EffectView effect={effect} source="export default 1;" prompt="# Ink cursor" {...props} />);
 
 describe("EffectView", () => {
-  it("titles the view at the requested level", () => {
-    const { unmount } = renderView();
+  it("titles the page with the effect", () => {
+    renderView();
     expect(screen.getByRole("heading", { level: 1, name: "Ink cursor" })).toBeInTheDocument();
-    unmount();
-
-    renderView({ headingLevel: 2, headingId: "t" });
-    expect(screen.getByRole("heading", { level: 2, name: "Ink cursor" })).toHaveAttribute("id", "t");
   });
 
   it("lists react and the effect's own packages", () => {

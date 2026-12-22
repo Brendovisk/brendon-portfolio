@@ -5,28 +5,18 @@ import { EffectView } from "./effect-view";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  headingLevel?: 1 | 2;
-  headingId?: string;
 };
 
 /**
  * Reads the slug inside its own Suspense boundary, so the route's shell is shared
  * by every effect link and navigations paint at once.
  */
-export async function EffectDetails({ params, headingLevel, headingId }: Props) {
+export async function EffectDetails({ params }: Props) {
   const { slug } = await params;
   const effect = getEffect(slug);
   if (!effect) notFound();
 
-  return (
-    <EffectView
-      effect={effect}
-      source={getEffectSource(slug)}
-      prompt={getEffectPrompt(slug)}
-      headingLevel={headingLevel}
-      headingId={headingId}
-    />
-  );
+  return <EffectView effect={effect} source={getEffectSource(slug)} prompt={getEffectPrompt(slug)} />;
 }
 
 /** Holds the space of the title, tab bar and preview while the effect streams in. */

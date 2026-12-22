@@ -10,9 +10,6 @@ type Props = {
   effect: EffectMeta;
   source: string;
   prompt: string;
-  /** h1 on the effect's own page, h2 inside the overlay. */
-  headingLevel?: 1 | 2;
-  headingId?: string;
 };
 
 const TABS = ["Preview", "Code", "Prompt"] as const;
@@ -20,11 +17,10 @@ type Tab = (typeof TABS)[number];
 
 const action = "text-base font-semibold decoration-2 underline-offset-[0.3em] hover:underline md:text-lg";
 
-export function EffectView({ effect, source, prompt, headingLevel = 1, headingId }: Props) {
+export function EffectView({ effect, source, prompt }: Props) {
   const [tab, setTab] = useState<Tab>("Preview");
   const id = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const Heading = headingLevel === 1 ? "h1" : "h2";
   const deps = ["react", ...effect.deps].join(", ");
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -48,12 +44,9 @@ export function EffectView({ effect, source, prompt, headingLevel = 1, headingId
   return (
     <div className="flex flex-col">
       <header className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end md:gap-10">
-        <Heading
-          id={headingId}
-          className="font-condensed text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.85] font-extrabold uppercase"
-        >
+        <h1 className="font-condensed text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.85] font-extrabold uppercase">
           {effect.title}
-        </Heading>
+        </h1>
         <div className="max-w-[40ch] text-lg leading-snug">
           <p>{effect.summary}</p>
           <p className="mt-2 text-lead">Uses {deps}</p>

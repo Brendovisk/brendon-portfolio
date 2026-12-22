@@ -1,4 +1,5 @@
 import "@/test/lab-components-mock";
+import "@/test/transition-link-mock";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { getEffect } from "@/lab/registry";
