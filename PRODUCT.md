@@ -40,7 +40,7 @@ Brendon is an engineer who cares about how things look and feel, not a designer.
 
 - Experience: Software Engineer at Resquared (Jan 2025 to present, remote US); Fullstack Developer, freelance (May 2024 to Jan 2025); Frontend Developer at Pride Innovations (Apr 2021 to Feb 2024, Brazil). 5+ years.
 - Stack list: Next.js, TypeScript, React, Node.js, Tailwind, MongoDB, AWS, Linux, Jest, GitHub.
-- Two real testimonials: William Spada (Software Developer @Codeminer42) and Rafael Krueger (Software Engineer @Pride Global), exact quotes in `docs/brainstorm.md`.
+- Two real testimonials: William Spada (Software Developer @Codeminer42) and Rafael Krueger (Software Engineer @Google), exact quotes in `docs/brainstorm.md`.
 - No shareable projects or case studies. Do not invent projects, clients, screenshots, metrics or outcomes. The placeholder posters in `public/lab/` are not real work.
 
 ## Product Principles

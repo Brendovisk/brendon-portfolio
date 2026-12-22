@@ -57,7 +57,7 @@ export const site = {
       quote:
         "A highly dedicated professional with strong frontend expertise, always willing to share knowledge and improve the team’s workflow.",
       name: "Rafael Krueger",
-      title: "Software Engineer @Pride Global",
+      title: "Software Engineer @Google",
     },
   ],
 } as const;
