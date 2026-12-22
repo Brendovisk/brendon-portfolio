@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/lab/[slug]">): Pr
   return {
     title: `${effect.title} — Lab — Brendon Franco`,
     description: `${effect.summary} Live demo, standalone React source and an AI-agent prompt.`,
+    alternates: { canonical: `/lab/${effect.slug}` },
   };
 }
 

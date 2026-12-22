@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Lab — Brendon Franco",
   description:
     "A working collection of motion and WebGL effects: live demos, standalone React source and prompts for AI agents.",
+  alternates: { canonical: "/lab" },
 };
 
 export default function LabPage() {
