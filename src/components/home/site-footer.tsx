@@ -21,7 +21,7 @@ export function SiteFooter() {
           <a href={site.linkedin} target="_blank" rel="noopener" className="underline decoration-2 hover:text-stock">
             LinkedIn
           </a>
-          <a href={site.github} className="underline decoration-2 hover:text-stock">
+          <a href={site.github} target="_blank" rel="noopener" className="underline decoration-2 hover:text-stock">
             GitHub
           </a>
         </span>

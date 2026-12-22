@@ -16,6 +16,7 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", site.linkedin);
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("target", "_blank");
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", site.github);
+    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("target", "_blank");
   });
 
   it("lists the whole stack as the physics pile", () => {
