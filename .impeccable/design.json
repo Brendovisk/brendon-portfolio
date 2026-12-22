@@ -199,7 +199,7 @@
       "kind": "button",
       "refersTo": "link-email",
       "description": "The single conversion: bold, 3px underline that clears on hover, square-capped arrow. Stock on ink.",
-      "html": "<div class=\"ds-wrap\"><a class=\"ds-email\" href=\"#\">Email Brendon <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\" style=\"width:.8em;height:.8em\"><path d=\"M3 12h17M13 5l7 7-7 7\"/></svg></a></div>",
+      "html": "<div class=\"ds-wrap\"><a class=\"ds-email\" href=\"#\">Email me <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\" style=\"width:.8em;height:.8em\"><path d=\"M3 12h17M13 5l7 7-7 7\"/></svg></a></div>",
       "css": ":host{--ink:#141210;--metal:#3a3631;--lead:#8b877f;--stock:#e8412e;--paper:#ecebe7;font-family:'Bricolage Grotesque',sans-serif;} .ds-wrap{background:var(--ink);padding:40px} .ds-email{display:inline-flex;align-items:center;gap:12px;color:var(--stock);font-size:1.875rem;font-weight:700;text-decoration:none;border-bottom:3px solid currentColor} .ds-email:hover{border-color:transparent} .ds-email:focus-visible{outline:3px solid var(--stock);outline-offset:4px} .ds-email:active{opacity:.85}"
     },
     {
@@ -207,7 +207,7 @@
       "kind": "button",
       "refersTo": "link-email-on-stock",
       "description": "The same action inside a proof, in ink with an ink focus ring.",
-      "html": "<div class=\"ds-wrap\"><a class=\"ds-email\" href=\"#\">Email Brendon <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\" style=\"width:.8em;height:.8em\"><path d=\"M3 12h17M13 5l7 7-7 7\"/></svg></a></div>",
+      "html": "<div class=\"ds-wrap\"><a class=\"ds-email\" href=\"#\">Email me <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\" style=\"width:.8em;height:.8em\"><path d=\"M3 12h17M13 5l7 7-7 7\"/></svg></a></div>",
       "css": ":host{--ink:#141210;--metal:#3a3631;--lead:#8b877f;--stock:#e8412e;--paper:#ecebe7;font-family:'Bricolage Grotesque',sans-serif;} .ds-wrap{background:var(--stock);padding:40px} .ds-email{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:1.875rem;font-weight:700;text-decoration:none;border-bottom:3px solid currentColor} .ds-email:hover{border-color:transparent} .ds-email:focus-visible{outline:3px solid var(--ink);outline-offset:4px} .ds-email:active{opacity:.85}"
     },
     {

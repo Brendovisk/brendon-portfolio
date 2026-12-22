@@ -21,7 +21,7 @@ describe("Hero", () => {
   it("makes email the primary action and spells out the address for screen readers", () => {
     render(<Hero />);
     const link = screen.getByRole("link", {
-      name: new RegExp(`Email Brendon.*${EMAIL}`),
+      name: new RegExp(`Email me.*${EMAIL}`),
     });
     expect(link).toHaveAttribute("href", mailto);
   });
@@ -52,7 +52,7 @@ describe("Hero sorts", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(container.querySelectorAll("#hero-name")).toHaveLength(1);
     expect(lens.querySelector("a[href]")).toBeNull();
-    expect(screen.getAllByRole("link", { name: /Email Brendon/ })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: /Email me/ })).toHaveLength(1);
   });
 
   it("sets the E upside down, through CSS when motion is reduced", () => {

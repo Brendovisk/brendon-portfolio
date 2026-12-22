@@ -72,7 +72,7 @@ function HeroCopy({ lens = false }: { lens?: boolean }) {
             "[[data-spotlight]:has(a[href]:hover)_&]:border-transparent",
           )}
         >
-          Email Brendon
+          Email me
           <Arrow />
           {!lens && <span className="sr-only"> ({EMAIL})</span>}
         </a>
