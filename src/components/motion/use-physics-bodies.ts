@@ -18,6 +18,7 @@ import {
   type Vec,
   type WindowFrame,
 } from "./physics-math";
+import { gravityFactor, registerPile } from "./physics-controls";
 
 export type PhysicsOptions = {
   selector?: string;
@@ -67,6 +68,8 @@ const TILT_GAIN = 2;
 
 const WALL = 400;
 const STEP_MS = 1000 / 60;
+// Matter's own default, scaled by the console's gravity factor.
+const GRAVITY_SCALE = 0.001;
 const FRICTION_AIR = 0.012;
 
 // Bodies are positioned relative to the border box, but they must rest
@@ -186,6 +189,7 @@ export function usePhysicsBodies(
         });
         // Entering bodies start above the ceiling's line, so the ceiling waits until they are all inside.
         let ceilingPending = (shake || tilt) && Boolean(entrance);
+        let ceilingIn = (shake || tilt) && !entrance;
         // While the entrance settles, slow bodies are turned back towards their set angle, so a
         // random fall still ends in a readable word. Afterwards physics is left alone.
         let righting = false;
@@ -326,11 +330,11 @@ export function usePhysicsBodies(
             { x: e.clientX - b.left, y: e.clientY - b.top },
           );
           if (!hit) return;
-          if (!rim) {
+          const g = engine.gravity.y * engine.gravity.scale * STEP_MS ** 2;
+          if (!rim || g <= 0) {
             Body.setVelocity(hit, { x: gsap.utils.random(-8, 8), y: -18 });
             return;
           }
-          const g = engine.gravity.y * engine.gravity.scale * STEP_MS ** 2;
           const target = { x: (rim.left + rim.right) / 2, y: rim.y };
           const v = lob(hit.position, target, g, (rim.right - rim.left) * gsap.utils.random(0.5, 0.9));
           hit.frictionAir = 0;
@@ -394,6 +398,12 @@ export function usePhysicsBodies(
               Body.setAngularVelocity(body, body.angularVelocity * 0.9 - off * 0.02);
             }
           }
+          engine.gravity.scale = GRAVITY_SCALE * gravityFactor();
+          // Gravity turned upward would carry the bodies out of a pile with no ceiling.
+          if (gravityFactor() < 0 && !ceilingIn && !ceilingPending) {
+            ceilingIn = true;
+            Composite.add(engine.world, ceiling);
+          }
           Engine.update(engine, Math.min(deltaMs, STEP_MS));
           if (rim) {
             for (const [body, shot] of shots) {
@@ -404,11 +414,13 @@ export function usePhysicsBodies(
           }
           if (ceilingPending && items.every(({ body }) => body.bounds.min.y > inner.top)) {
             ceilingPending = false;
+            ceilingIn = true;
             Composite.add(engine.world, ceiling);
           }
           render();
         };
         gsap.ticker.add(tick);
+        const unregister = registerPile({ kick });
 
         const onResize = () => {
           const b = container.getBoundingClientRect();
@@ -449,6 +461,7 @@ export function usePhysicsBodies(
 
         return () => {
           stopWaiting();
+          unregister();
           gsap.ticker.remove(tick);
           trigger?.kill();
           window.removeEventListener("resize", onResize);
