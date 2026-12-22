@@ -58,7 +58,7 @@ function HeroCopy({ lens = false }: { lens?: boolean }) {
         id={lens ? undefined : "hero-name"}
         className="self-end font-condensed text-[clamp(4rem,12vw,12rem)] leading-[0.82] font-extrabold tracking-[-0.02em] uppercase"
       >
-        {!lens && <span className="sr-only">{site.name},</span>} Frontend <br />
+        {!lens && <span className="sr-only">{site.name},</span>} Software <br />
         Engineer
       </h1>
       <div className="flex flex-col justify-between gap-8">

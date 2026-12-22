@@ -2,8 +2,8 @@ export const EMAIL = "contact@brends.me";
 
 export const site = {
   name: "Brendon Franco",
-  role: "Frontend Engineer",
-  tagline: "Frontend Engineer focused on building high-quality interfaces",
+  role: "Software Engineer",
+  tagline: "Software Engineer focused on building high-quality interfaces",
   pitch: "I build interfaces that are precise, fast, and reliable.",
   experienceLine: "5+ years turning design into production-ready interfaces.",
   github: "https://github.com/Brendovisk",

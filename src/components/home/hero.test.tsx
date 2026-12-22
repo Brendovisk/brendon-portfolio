@@ -7,7 +7,7 @@ describe("Hero", () => {
   it("headlines the role and still names Brendon in the page's only h1", () => {
     render(<Hero />);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1).toHaveAccessibleName("Brendon Franco, Frontend Engineer");
+    expect(h1).toHaveAccessibleName("Brendon Franco, Software Engineer");
     expect(h1.querySelector(".sr-only")).toHaveTextContent("Brendon Franco");
   });
 
@@ -48,7 +48,7 @@ describe("Hero sorts", () => {
     const lens = container.querySelector("[data-lens]")!;
     expect(lens).toHaveAttribute("aria-hidden", "true");
     expect(lens.firstElementChild).toHaveClass("bg-ink", "text-stock");
-    expect(lens).toHaveTextContent(/Frontend\s*Engineer/);
+    expect(lens).toHaveTextContent(/Software\s*Engineer/);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(container.querySelectorAll("#hero-name")).toHaveLength(1);
     expect(lens.querySelector("a[href]")).toBeNull();

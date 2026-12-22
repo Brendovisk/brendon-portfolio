@@ -19,9 +19,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Brendon Franco — Frontend Engineer",
+  title: "Brendon Franco — Software Engineer",
   description:
-    "Frontend Engineer focused on building high-quality interfaces. Precise, fast, and reliable.",
+    "Software Engineer focused on building high-quality interfaces. Precise, fast, and reliable.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

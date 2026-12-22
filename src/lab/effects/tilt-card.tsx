@@ -19,7 +19,7 @@ type Props = {
 /** A card that turns toward the pointer, with layers at different depths and a glare that follows. */
 export default function TiltCard({
   title = "Brendon Franco",
-  subtitle = "Frontend Engineer",
+  subtitle = "Software Engineer",
   maxTilt = 16,
   card = "#e8412e",
   ink = "#141210",

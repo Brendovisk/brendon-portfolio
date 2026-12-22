@@ -12,7 +12,7 @@ Recruiters and engineering managers at product companies hiring for full-time, r
 
 ## Product Purpose
 
-The personal portfolio of Brendon Franco, Frontend Engineer. It exists to get Brendon interviews. Success: a hiring manager leaves convinced he can turn designs into precise, fast, production-grade interfaces, and emails him.
+The personal portfolio of Brendon Franco, Software Engineer. It exists to get Brendon interviews. Success: a hiring manager leaves convinced he can turn designs into precise, fast, production-grade interfaces, and emails him.
 
 ## Positioning
 
@@ -32,7 +32,7 @@ Brendon is an engineer who cares about how things look and feel, not a designer.
 
 ## Brand Commitments
 
-- Name: Brendon Franco. Title: Frontend Engineer.
+- Name: Brendon Franco. Title: Software Engineer, focused on frontend.
 - Copy (voice is plain, confident, unboastful): "I build interfaces that are precise, fast, and reliable." "I'm not a designer, but I care deeply about how things look and feel." Full copy lives in `docs/brainstorm.md` (local only, not committed).
 - Typeface the owner chose: Bricolage Grotesque. Extenda is liked but its license is unconfirmed.
 

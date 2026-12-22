@@ -1,6 +1,6 @@
 ---
 name: Brendon Franco
-description: Frontend Engineer portfolio set as a composing room, heavy metal type on ink with proofs pulled on red stock.
+description: Software Engineer portfolio set as a composing room, heavy metal type on ink with proofs pulled on red stock.
 colors:
   ink: "#141210"
   metal: "#3a3631"
