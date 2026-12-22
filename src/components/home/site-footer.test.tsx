@@ -10,9 +10,11 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: EMAIL })).toHaveAttribute("href", mailto);
   });
 
-  it("links to the resume and GitHub", () => {
+  it("links to the resume, LinkedIn and GitHub", () => {
     render(<SiteFooter />);
     expect(screen.getByRole("link", { name: "Resume" })).toHaveAttribute("href", site.resume);
+    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", site.linkedin);
+    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("target", "_blank");
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", site.github);
   });
 
