@@ -4,6 +4,7 @@ import { ConsoleGreeting } from "@/components/providers/console-greeting";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { TransitionProvider } from "@/components/transition/transition-provider";
 import { WebGLStage } from "@/components/webgl/webgl-stage";
+import { site } from "@/content/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -19,17 +20,20 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Brendon Franco — Software Engineer",
-  description:
-    "Software Engineer focused on building high-quality interfaces. Precise, fast, and reliable.",
+  metadataBase: new URL(site.url),
+  title: `${site.name} — ${site.role}`,
+  description: `${site.tagline}. Precise, fast, and reliable.`,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${bricolage.variable} ${mono.variable} antialiased`}
-    >
+    <html lang="en" className={`${bricolage.variable} ${mono.variable} antialiased`}>
       <head>
         <noscript>
           <style>{"[data-loader]{display:none}"}</style>
