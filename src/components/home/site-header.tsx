@@ -14,7 +14,7 @@ export function SiteHeader() {
         <TransitionLink href="/lab" transitionLabel="Lab" className={link}>
           Lab
         </TransitionLink>
-        <a href={site.resume} target="_blank" rel="noopener" className={link}>
+        <a href={site.resume} target="_blank" rel="noopener" className={cn(link, "text-stock")}>
           Resume
         </a>
         <a href={mailto} className={cn(link, "text-stock")}>
