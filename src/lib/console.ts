@@ -1,6 +1,8 @@
 import { setGravityFactor, shakePiles } from "@/components/motion/physics-controls";
+import { DEFAULT_PORTRAIT, PORTRAITS, portraitFor, SEASONS } from "@/content/portraits";
 import { EMAIL, mailto, site } from "@/content/site";
 import { matches, REDUCED_MOTION } from "@/lib/media";
+import { setPortraitPreview } from "@/lib/portrait-preview";
 
 // Devtools render the console outside the page, so its web fonts aren't there: name condensed system faces.
 const BANNER =
@@ -14,6 +16,7 @@ const STILL = "Motion is reduced on this device, so the type stays put.";
 const COMMANDS = [
   ["brendon.gravity(-1)", "type falls up (0 floats it, 1 puts it back)"],
   ["brendon.shake()", "throws every pile on the page into the air"],
+  ["brendon.portrait()", "lists my seasonal portraits"],
   ["brendon.hire()", "starts an email to me"],
   ["brendon.resume()", "opens my resume"],
   ["brendon.source()", "opens the code for this site"],
@@ -28,6 +31,24 @@ const openUrl: Open = (url, newTab) => {
 
 function say(message: string) {
   console.log(`%c${message}`, TEXT);
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = ([month, date]: readonly [number, number]) => `${MONTHS[month - 1]} ${date}`;
+
+/** Every portrait with the days it shows this year, in calendar order, the everyday one last. */
+function portraitCalendar(today: Date) {
+  const live = portraitFor(today).id;
+  const seasons = SEASONS.map((season) => ({ id: season.id, range: season.dates(today.getFullYear()) }))
+    .sort((a, b) => a.range[0][0] * 100 + a.range[0][1] - (b.range[0][0] * 100 + b.range[0][1]))
+    .map(({ id, range: [from, to] }) => ({
+      id,
+      when: from[0] === to[0] && from[1] === to[1] ? day(from) : `${day(from)} – ${day(to)}`,
+    }));
+  return [...seasons, { id: DEFAULT_PORTRAIT.id, when: "every other day" }].map((row) => ({
+    ...row,
+    live: row.id === live,
+  }));
 }
 
 export function greet() {
@@ -69,6 +90,32 @@ export function createConsoleApi(open: Open = openUrl) {
       if (matches(REDUCED_MOTION)) return say(STILL);
       const count = shakePiles();
       say(count ? "Whoosh." : "Nothing to shake on this page. The home page has plenty.");
+    },
+    portrait(id?: string) {
+      if (id === undefined) {
+        const rows = portraitCalendar(new Date());
+        const width = Math.max(...rows.map((row) => row.id.length)) + 5;
+        console.log(
+          [
+            ...rows.map((row) => `%c${`"${row.id}"`.padEnd(width)}%c${row.when}${row.live ? "  ← today" : ""}`),
+            '%cTry brendon.portrait("halloween").',
+          ].join("\n"),
+          ...rows.flatMap(() => [CODE, TEXT]),
+          MUTED,
+        );
+        return;
+      }
+      const portrait = PORTRAITS.find((p) => p.id === id);
+      if (!portrait) {
+        const names = PORTRAITS.map((p) => `"${p.id}"`).join(", ");
+        return say(`No "${id}" portrait. Try one of ${names}.`);
+      }
+      setPortraitPreview(id);
+      say(
+        portrait.edition
+          ? `${portrait.edition}, coming up. It's beside the About statement on the home page.`
+          : "Back to the everyday portrait.",
+      );
     },
     hire() {
       say(`Opening an email to ${EMAIL}. Talk soon.`);
