@@ -54,15 +54,15 @@ export function cellLevels(rgba: Uint8ClampedArray, cols: number, rows: number):
 }
 
 /**
- * Where a `srcW` × `srcH` cutout sits in a `boxW` × `boxH` box: as tall as the box times `zoom`, anchored
- * to the top and centred across, so the head stays on the box's top edge and the framing is the same at
- * any width. What overflows is cut (the bottom, the shoulders of a narrow box); a wide box just leaves
+ * Where a `srcW` × `srcH` cutout sits in a `boxW` × `boxH` box: as tall as the box times `zoom`, its top
+ * `crop` (a fraction of its height) above the box's top edge, and centred across, so the framing is the same
+ * at any width. What overflows is cut (the bottom, the shoulders of a narrow box); a wide box just leaves
  * transparent space at the sides.
  */
-export function placePortrait(srcW: number, srcH: number, boxW: number, boxH: number, zoom = 1) {
+export function placePortrait(srcW: number, srcH: number, boxW: number, boxH: number, zoom = 1, crop = 0) {
   const h = boxH * zoom;
   const w = (srcW / srcH) * h;
-  return { x: (boxW - w) / 2, y: 0, w, h };
+  return { x: (boxW - w) / 2, y: 0 - crop * h, w, h };
 }
 
 /** Glyph cell size in CSS px for a portrait `width` px wide: about 80 columns, never under 5px. */

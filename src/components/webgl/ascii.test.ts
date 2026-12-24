@@ -82,6 +82,10 @@ describe("placePortrait", () => {
   it("zooms from the top, so the head stays on the top edge and the bottom overflows", () => {
     expect(placePortrait(800, 1000, 400, 500, 1.2)).toEqual({ x: -40, y: 0, w: 480, h: 600 });
   });
+
+  it("cuts a fraction of the top off when cropped", () => {
+    expect(placePortrait(800, 1000, 400, 500, 1.2, 0.25)).toEqual({ x: -40, y: -150, w: 480, h: 600 });
+  });
 });
 
 describe("portrait sizing", () => {

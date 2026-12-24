@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
@@ -105,6 +105,7 @@ type Props = {
   className?: string;
   /** Classes for the fallback `<img>`, e.g. to fit it to a box the figure is stretched to. */
   imageClassName?: string;
+  children?: ReactNode;
 };
 
 /**
@@ -112,9 +113,10 @@ type Props = {
  * scrolls in, and parting around the cursor, easing back when it leaves. The photo stays in the page as an
  * `<img>`, hidden once the type is drawn and shown as is when WebGL is unavailable. If the figure is sized to
  * a box of another shape, the photo fits its height, anchored to the top and centred across; a
- * `--portrait-zoom` custom property on the figure enlarges it from the top.
+ * `--portrait-zoom` custom property on the figure enlarges it from the top, and `--portrait-crop` cuts that
+ * fraction of its height off the top.
  */
-export function AsciiPortrait({ src, alt, sizes, className, imageClassName }: Props) {
+export function AsciiPortrait({ src, alt, sizes, className, imageClassName, children }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -218,8 +220,17 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName }: Pr
         sample.height = rows;
         const ctx = sample.getContext("2d", { willReadFrequently: true })!;
         ctx.imageSmoothingQuality = "high";
-        const zoom = parseFloat(getComputedStyle(root).getPropertyValue("--portrait-zoom")) || 1;
-        const { x, y, w, h } = placePortrait(img.naturalWidth, img.naturalHeight, canvas.width, canvas.height, zoom);
+        const style = getComputedStyle(root);
+        const zoom = parseFloat(style.getPropertyValue("--portrait-zoom")) || 1;
+        const crop = parseFloat(style.getPropertyValue("--portrait-crop")) || 0;
+        const { x, y, w, h } = placePortrait(
+          img.naturalWidth,
+          img.naturalHeight,
+          canvas.width,
+          canvas.height,
+          zoom,
+          crop,
+        );
         ctx.drawImage(img, x / cell, y / cell, w / cell, h / cell);
         const topDown = cellLevels(ctx.getImageData(0, 0, cols, rows).data, cols, rows);
         const bottomUp = new Uint8Array(topDown.length);
@@ -383,6 +394,7 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName }: Pr
         className={cn("h-auto w-full group-data-ready:opacity-0", imageClassName)}
       />
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+      {children}
     </figure>
   );
 }
