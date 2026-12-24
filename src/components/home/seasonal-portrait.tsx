@@ -1,0 +1,35 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { AsciiPortrait } from "@/components/webgl/ascii-portrait";
+import { DEFAULT_PORTRAIT, PORTRAITS, portraitFor } from "@/content/portraits";
+import { site } from "@/content/site";
+import { portraitPreview, subscribePortraitPreview } from "@/lib/portrait-preview";
+
+const byId = (id: string) => PORTRAITS.find((portrait) => portrait.id === id) ?? DEFAULT_PORTRAIT;
+const today = () => portraitFor(new Date(), portraitPreview()).id;
+// The season follows the visitor's own date, so the server renders the default and the browser picks.
+const server = () => DEFAULT_PORTRAIT.id;
+
+export function SeasonalPortrait() {
+  const portrait = byId(useSyncExternalStore(subscribePortraitPreview, today, server));
+
+  return (
+    <AsciiPortrait
+      key={portrait.id}
+      src={portrait.image}
+      alt={`Portrait of ${site.name}`}
+      sizes="(min-width: 768px) 30vw, 100vw"
+      // Frames the photo from just above the head (16% down) to the chest (80%), so it's enlarged 1 / 0.64. Phones get a 10:11 box, a little narrower than the frame, so the face spans the screen.
+      // Zero height with a min-height over 100%: the portrait spans past its two rows without adding to their height, lifted a seventh of its height to centre on them.
+      className="aspect-[10/11] overflow-hidden [--portrait-crop:0.16] [--portrait-zoom:1.5625] md:col-span-4 md:col-start-9 md:row-span-2 md:-ml-[62%] md:aspect-auto md:h-0 md:min-h-[140%] md:-translate-y-[calc(100%/7)]"
+      imageClassName="absolute top-0 left-1/2 h-full w-auto max-w-none origin-top -translate-x-1/2 translate-y-[calc(var(--portrait-crop)*var(--portrait-zoom)*-100%)] scale-(--portrait-zoom)"
+    >
+      {portrait.edition && (
+        <figcaption className="pointer-events-none absolute top-[6%] right-0 bg-stock px-1.5 py-4 text-xs font-semibold tracking-[0.2em] text-ink uppercase [writing-mode:vertical-rl] md:top-[14%]">
+          {portrait.edition}
+        </figcaption>
+      )}
+    </AsciiPortrait>
+  );
+}

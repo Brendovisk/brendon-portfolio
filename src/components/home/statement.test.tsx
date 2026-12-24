@@ -1,10 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { site } from "@/content/site";
 import { Statement } from "./statement";
-
-// Next imports images with their size; Vitest imports a bare URL.
-vi.mock("@/assets/portrait.png", () => ({ default: { src: "/portrait.png", width: 983, height: 1200 } }));
 
 describe("Statement", () => {
   it("renders every about paragraph in order", () => {
