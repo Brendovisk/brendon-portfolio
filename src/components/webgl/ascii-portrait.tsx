@@ -105,6 +105,8 @@ type Props = {
   className?: string;
   /** Classes for the fallback `<img>`, e.g. to fit it to a box the figure is stretched to. */
   imageClassName?: string;
+  /** Classes for the canvas, e.g. to draw past the figure's sides. */
+  canvasClassName?: string;
   children?: ReactNode;
 };
 
@@ -116,7 +118,7 @@ type Props = {
  * `--portrait-zoom` custom property on the figure enlarges it from the top, and `--portrait-crop` cuts that
  * fraction of its height off the top.
  */
-export function AsciiPortrait({ src, alt, sizes, className, imageClassName, children }: Props) {
+export function AsciiPortrait({ src, alt, sizes, className, imageClassName, canvasClassName, children }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -148,14 +150,14 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName, chil
           fieldMax = stepField(
             field,
             cols,
-            cellSize(canvas.clientWidth) * dpr,
+            cellSize(root.clientWidth) * dpr,
             {
               x: pointer.x,
               y: pointer.y,
               dx: pointer.x - pointer.px,
               dy: pointer.y - pointer.py,
               strength: state.strength,
-              radius: pushRadius(canvas.clientWidth) * dpr,
+              radius: pushRadius(root.clientWidth) * dpr,
             },
             dt,
           );
@@ -214,7 +216,7 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName, chil
         upload(2, fieldTexture, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG32F, cols, rows, 0, gl.RG, gl.FLOAT, field));
       const uploadLevels = () => {
         if (!decoded) return;
-        const cell = cellSize(canvas.clientWidth) * dpr;
+        const cell = cellSize(root.clientWidth) * dpr;
         const sample = document.createElement("canvas");
         sample.width = cols;
         sample.height = rows;
@@ -248,7 +250,7 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName, chil
         canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
         canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
         gl.viewport(0, 0, canvas.width, canvas.height);
-        const cell = cellSize(canvas.clientWidth) * dpr;
+        const cell = cellSize(root.clientWidth) * dpr;
         cols = Math.ceil(canvas.width / cell);
         rows = Math.ceil(canvas.height / cell);
         field = new Float32Array(cols * rows * 2);
@@ -263,7 +265,7 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName, chil
 
       draw = () => {
         if (!decoded) return;
-        gl.uniform1f(u("uCell"), cellSize(canvas.clientWidth) * dpr);
+        gl.uniform1f(u("uCell"), cellSize(root.clientWidth) * dpr);
         gl.uniform1f(u("uProgress"), state.progress);
         gl.uniform1f(u("uTime"), performance.now() / 1000);
         gl.clearColor(0, 0, 0, 0);
@@ -393,7 +395,7 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName, chil
         sizes={sizes}
         className={cn("h-auto w-full group-data-ready:opacity-0", imageClassName)}
       />
-      <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+      <canvas ref={canvasRef} aria-hidden className={cn("absolute inset-0 h-full w-full", canvasClassName)} />
       {children}
     </figure>
   );
