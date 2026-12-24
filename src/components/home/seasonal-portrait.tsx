@@ -19,14 +19,14 @@ export function SeasonalPortrait() {
       key={portrait.id}
       src={portrait.image}
       alt={`Portrait of ${site.name}`}
-      sizes="(min-width: 768px) 30vw, 100vw"
+      sizes="(min-width: 1024px) 30vw, 100vw"
       // Frames the photo from just above the head (16% down) to the chest (80%), so it's enlarged 1 / 0.64. Phones get a 10:11 box, a little narrower than the frame, so the face spans the screen.
       // Zero height with a min-height over 100%: the portrait spans past its two rows without adding to their height, lifted a seventh of its height to centre on them.
-      className="aspect-[10/11] overflow-hidden [--portrait-crop:0.16] [--portrait-zoom:1.5625] md:col-span-4 md:col-start-9 md:row-span-2 md:-ml-[62%] md:aspect-auto md:h-0 md:min-h-[140%] md:-translate-y-[calc(100%/7)]"
+      className="aspect-[10/11] overflow-hidden [--portrait-crop:0.16] [--portrait-zoom:1.5625] md:w-3/4 md:justify-self-end lg:w-auto lg:justify-self-auto lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:-ml-[62%] lg:aspect-auto lg:h-0 lg:min-h-[140%] lg:-translate-y-[calc(100%/7)]"
       imageClassName="absolute top-0 left-1/2 h-full w-auto max-w-none origin-top -translate-x-1/2 translate-y-[calc(var(--portrait-crop)*var(--portrait-zoom)*-100%)] scale-(--portrait-zoom)"
     >
       {portrait.edition && (
-        <figcaption className="pointer-events-none absolute top-[6%] right-0 bg-stock px-1.5 py-4 text-xs font-semibold tracking-[0.2em] text-ink uppercase [writing-mode:vertical-rl] md:top-[14%]">
+        <figcaption className="pointer-events-none absolute top-[6%] right-0 bg-stock px-1.5 py-4 text-xs font-semibold tracking-[0.2em] text-ink uppercase [writing-mode:vertical-rl] lg:top-[14%]">
           {portrait.edition}
         </figcaption>
       )}
