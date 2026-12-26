@@ -274,8 +274,15 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName, canv
       };
 
       const mm = gsap.matchMedia();
-      img
-        .decode()
+      const loading = new AbortController();
+      // Firefox rejects decode() on a lazy image that hasn't started loading, instead of waiting for it.
+      const loaded = new Promise<void>((resolve) => {
+        if (img.complete) return resolve();
+        img.addEventListener("load", () => resolve(), { once: true, signal: loading.signal });
+        img.addEventListener("error", () => resolve(), { once: true, signal: loading.signal });
+      });
+      loaded
+        .then(() => img.decode())
         .catch(() => undefined)
         .then(() => {
           if (disposed || !img.naturalWidth) return;
@@ -371,6 +378,7 @@ export function AsciiPortrait({ src, alt, sizes, className, imageClassName, canv
 
       return () => {
         disposed = true;
+        loading.abort();
         mm.revert();
         cancelAnimationFrame(frame);
         ro.disconnect();
