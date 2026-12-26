@@ -1,18 +1,20 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
-// Next imports an image as its URL and size; Vite would give a bare URL.
-const staticImages = {
-  name: "static-images",
+// As Next does: an image imports as its URL and size, a model as its URL.
+const staticAssets = {
+  name: "static-assets",
   enforce: "pre" as const,
   load(id: string) {
     const file = id.match(/[^/]+\.(png|jpe?g|webp)$/)?.[0];
     if (file) return `export default { src: "/${file}", width: 800, height: 1200 };`;
+    const model = id.match(/[^/]+\.glb$/)?.[0];
+    if (model) return `export default "/${model}";`;
   },
 };
 
 export default defineConfig({
-  plugins: [react(), staticImages],
+  plugins: [react(), staticAssets],
   resolve: { tsconfigPaths: true },
   test: {
     environment: "jsdom",

@@ -1,3 +1,4 @@
+import { ClimbThePage } from "@/components/climb/climb-the-page";
 import { PhysicsPile } from "@/components/motion/physics-pile";
 import { EMAIL, mailto, site } from "@/content/site";
 
@@ -39,7 +40,10 @@ export function SiteFooter() {
 
       <p className="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-1 text-base text-lead">
         <span>© 2026 {site.name}</span>
-        <span>Set by hand in Next.js</span>
+        <span className="flex gap-6">
+          <ClimbThePage />
+          <span>Set by hand in Next.js</span>
+        </span>
       </p>
     </footer>
   );

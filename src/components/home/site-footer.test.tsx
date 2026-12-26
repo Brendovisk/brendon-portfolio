@@ -19,6 +19,14 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("target", "_blank");
   });
 
+  it("offers the climb in the last line, before the colophon", () => {
+    render(<SiteFooter />);
+    const climb = screen.getByRole("button", { name: "Climb" });
+    const colophon = screen.getByText("Set by hand in Next.js");
+    expect(climb.parentElement).toBe(colophon.parentElement);
+    expect(climb.compareDocumentPosition(colophon)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("lists the whole stack as the physics pile", () => {
     render(<SiteFooter />);
     const items = within(screen.getByRole("list", { name: "Stack" })).getAllByRole("listitem");
