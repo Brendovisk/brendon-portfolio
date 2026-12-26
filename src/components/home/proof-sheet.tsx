@@ -12,6 +12,13 @@ const MARKS = [
   "-bottom-5 right-0 h-3 w-px md:-bottom-8 md:h-5",
 ];
 
+/** Crop marks just outside the corners of the nearest positioned box. */
+export function CropMarks() {
+  return MARKS.map((mark) => (
+    <span key={mark} data-crop-mark aria-hidden className={cn("pointer-events-none absolute bg-lead", mark)} />
+  ));
+}
+
 type Props = {
   children: ReactNode;
   /**
@@ -34,9 +41,7 @@ export function ProofSheet({ children, variant = "sheet", className }: Props) {
         className,
       )}
     >
-      {MARKS.map((mark) => (
-        <span key={mark} data-crop-mark aria-hidden className={cn("pointer-events-none absolute bg-lead", mark)} />
-      ))}
+      <CropMarks />
       {children}
     </div>
   );

@@ -12,4 +12,11 @@ describe("WhatIDo", () => {
       .map((li) => li.textContent);
     expect(items).toEqual(site.whatIDo);
   });
+
+  it("marks the box's corners and each row's divider with decorative crop marks", () => {
+    const { container } = render(<WhatIDo />);
+    const marks = container.querySelectorAll("[data-crop-mark]");
+    expect(marks).toHaveLength(8 + (site.whatIDo.length - 1) * 2);
+    marks.forEach((mark) => expect(mark).toHaveAttribute("aria-hidden", "true"));
+  });
 });
