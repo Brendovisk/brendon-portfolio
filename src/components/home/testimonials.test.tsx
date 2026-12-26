@@ -16,6 +16,17 @@ describe("Testimonials", () => {
     });
   });
 
+  it("leads with the recommendation, quoted in full and in order", () => {
+    const { container } = render(<Testimonials />);
+    const { quote, closing, name, title } = site.recommendation;
+    const lead = container.querySelector("section > div > figure")!;
+    expect(lead.querySelector("blockquote")!.textContent).toBe(`“${[...quote, closing].join("")}”`);
+    expect(lead.querySelector("figcaption")).toHaveTextContent(`${name}${title}`);
+    expect(lead.compareDocumentPosition(screen.getByText(site.testimonials[0].name, { ignore: "[data-lens] *" }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
   it("shows its negative through a lens hidden from assistive tech, without repeating the heading id", () => {
     const { container } = render(<Testimonials />);
     const lens = container.querySelector("[data-lens]")!;

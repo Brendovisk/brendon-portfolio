@@ -50,6 +50,16 @@ export const site = {
         "Built websites and complete systems used by tens of thousands of people, across legacy and modern stacks, while improving frontend structure and development practices.",
     },
   ],
+  recommendation: {
+    quote: [
+      "I hired Brendon at Resquared and worked with him through 2025. What stood out from his first weeks was his attention to detail. He’d test our redesign across browsers on his own initiative and make sure it looked right everywhere.",
+      "When we decided to rebuild the frontend from scratch, he was one of the two engineers I trusted to start it. He’s thoughtful and proactive, and he cares about what he’s building and who it’s for, not just the code.",
+      "He’s also extremely good to work with. He always brought good vibes to the team.",
+    ],
+    closing: "I’d hire him again in a heartbeat.",
+    name: "Paulo André",
+    title: "Former CTO @Resquared",
+  },
   testimonials: [
     {
       quote:
