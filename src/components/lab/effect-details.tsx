@@ -22,7 +22,7 @@ export async function EffectDetails({ params }: Props) {
     <EffectView
       effect={effect}
       source={source}
-      code={<HighlightedCode lines={await highlightSource(source)} />}
+      highlightedSource={<HighlightedCode lines={await highlightSource(source)} />}
       prompt={getEffectPrompt(slug)}
     />
   );

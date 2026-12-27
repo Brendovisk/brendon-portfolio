@@ -208,7 +208,6 @@ export default function InkCursor({
 
       frame = requestAnimationFrame(loop);
     };
-    // Only simulate while on screen.
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !running) {
         running = true;

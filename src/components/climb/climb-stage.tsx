@@ -32,7 +32,6 @@ const SETTLE_MS = 1200;
 const SLOW_MS = 1500;
 const SETTLE_MAX_MS = 5000;
 
-// The climb starts in the footer's stack pile.
 const startArea = () => document.querySelector("footer ul[aria-label='Stack']")?.parentElement;
 
 // The climb ends by hitting the hero's name with the hammer: the box the big letters stand in, from below.
@@ -109,7 +108,6 @@ export default function ClimbStage({ onQuit }: Props) {
   const [won, setWon] = useState<string | null>(null);
   const [settled, setSettled] = useState(false);
   const [playing, setPlaying] = useState(false);
-  // There's no climber to draw until the 3D one has loaded.
   const ready = settled && loaded;
   // Most of the time the climber is ready at once; only a slow wait is worth a word on screen.
   const [slow, setSlow] = useState(false);

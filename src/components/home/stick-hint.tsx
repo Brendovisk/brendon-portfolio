@@ -6,7 +6,6 @@ import { FINE_POINTER, MOTION_OK, REDUCED_MOTION } from "@/lib/media";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/cn";
 
-/** Tells visitors the composing stick reacts to the window (desktop) or to tilting (phones). */
 export function StickHint({ className }: { className?: string }) {
   const rootRef = useRef<HTMLParagraphElement>(null);
   const reducedMotion = useMediaQuery(REDUCED_MOTION);

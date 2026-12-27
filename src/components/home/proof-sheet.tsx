@@ -29,7 +29,6 @@ type Props = {
   className?: string;
 };
 
-/** A pulled proof with crop marks just outside its corners. */
 export function ProofSheet({ children, variant = "sheet", className }: Props) {
   return (
     <div

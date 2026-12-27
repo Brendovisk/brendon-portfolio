@@ -426,10 +426,7 @@ function Climber({ pose, onRender }: Props) {
   );
 }
 
-/**
- * The climber in 3D, posed every frame from the 2D physics, and the climbing holds the game adds. It draws only
- * when the game loop asks, on a transparent canvas under the game's own.
- */
+/** Posed from the 2D physics, it draws only when the game loop asks, on a transparent canvas under the game's own. */
 export default function Climber3D({ pose, onRender }: Props) {
   return (
     <Canvas

@@ -209,7 +209,6 @@ export default function GridDistortion({
       draw();
       frame = requestAnimationFrame(loop);
     };
-    // Only animate while on screen.
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !running) {
         running = true;

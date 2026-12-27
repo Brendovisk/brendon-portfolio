@@ -14,8 +14,7 @@ type Props = {
 };
 
 /**
- * A real <img> that the WebGL stage mirrors with a distortion shader. The
- * stage hides the <img> once its texture is ready; until then, and with
+ * The WebGL stage mirrors the <img> with a distortion shader once its texture is ready; until then, and under
  * reduced motion, the plain image shows.
  */
 export function DistortedImage({ src, alt, width, height, className }: Props) {

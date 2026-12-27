@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 import { codeTheme } from "./src/lib/code-theme";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

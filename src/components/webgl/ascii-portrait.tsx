@@ -111,12 +111,10 @@ type Props = {
 };
 
 /**
- * A photo set in type: a shader draws it as glyphs picked by brightness, settling out of noise as it
- * scrolls in, and parting around the cursor, easing back when it leaves. The photo stays in the page as an
- * `<img>`, hidden once the type is drawn and shown as is when WebGL is unavailable. If the figure is sized to
- * a box of another shape, the photo fits its height, anchored to the top and centred across; a
- * `--portrait-zoom` custom property on the figure enlarges it from the top, and `--portrait-crop` cuts that
- * fraction of its height off the top.
+ * The photo stays in the page as an `<img>`, hidden once the type is drawn and shown as is when WebGL is
+ * unavailable. If the figure is sized to a box of another shape, the photo fits its height, anchored to the top
+ * and centred across; a `--portrait-zoom` custom property on the figure enlarges it from the top, and
+ * `--portrait-crop` cuts that fraction of its height off the top.
  */
 export function AsciiPortrait({ src, alt, sizes, className, imageClassName, canvasClassName, children }: Props) {
   const rootRef = useRef<HTMLElement>(null);

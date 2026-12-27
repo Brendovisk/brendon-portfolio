@@ -163,7 +163,6 @@ export default function AsciiField({ glyphs = " .:-=+*#%@", cell = 12, backgroun
       draw(now / 1000);
       frame = requestAnimationFrame(loop);
     };
-    // Only animate while on screen.
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !running) {
         running = true;

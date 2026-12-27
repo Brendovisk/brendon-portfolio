@@ -5,7 +5,6 @@ import { useEffect, useRef } from "react";
 type Props = {
   /** Four colours from darkest to brightest, as [r, g, b] in 0–1. */
   palette?: [number, number, number][];
-  /** Animation speed multiplier. */
   speed?: number;
 };
 
@@ -148,7 +147,6 @@ export default function LiquidGradient({ palette = PALETTE, speed = 1 }: Props) 
       draw(now / 1000);
       frame = requestAnimationFrame(loop);
     };
-    // Only animate while on screen.
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !running) {
         running = true;

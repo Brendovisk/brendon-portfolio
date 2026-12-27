@@ -168,7 +168,6 @@ export default function ImageDistortion({ src, label = "PROOF", background = "#1
       draw(t);
       frame = requestAnimationFrame(loop);
     };
-    // Only animate while on screen.
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !running) {
         running = true;

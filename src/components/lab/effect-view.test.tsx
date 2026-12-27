@@ -10,7 +10,7 @@ const renderView = (props: Partial<Parameters<typeof EffectView>[0]> = {}) =>
     <EffectView
       effect={effect}
       source="export default 1;"
-      code={
+      highlightedSource={
         <code>
           <span style={{ color: "#e8412e" }}>export</span> default 1;
         </code>

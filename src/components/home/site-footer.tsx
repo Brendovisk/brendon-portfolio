@@ -6,7 +6,6 @@ import { cn } from "@/lib/cn";
 type Props = {
   /** Leave it off where a Stock band already closes the page. */
   rule?: boolean;
-  /** Offers Climb the page; only the home page does. */
   climb?: boolean;
 };
 

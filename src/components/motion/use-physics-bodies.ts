@@ -150,7 +150,6 @@ export function usePhysicsBodies(
             // Extra rotational inertia keeps labels from landing upside down.
             Body.setInertia(body, body.inertia * 6);
           }
-          // A set-upside-down element (data-flipped) starts half a turn round and so lands that way.
           const flip = el.hasAttribute("data-flipped") ? Math.PI : 0;
           const tilt = entrance ? 0.2 : spawn === "above" ? 0.25 : 0;
           Body.setAngle(body, flip + gsap.utils.random(-tilt, tilt));
