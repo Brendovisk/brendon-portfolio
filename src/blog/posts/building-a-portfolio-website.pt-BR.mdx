@@ -96,6 +96,20 @@ Todos os componentes têm testes unitários, feitos com o Vitest.
 
 O projeto em si não foi feito a partir de um único prompt — longe disso, bem longe disso. A partir do prompt inicial, foi gerada uma versão alfa, com algumas seções bem definidas e a base estabelecida, mas muito do resultado final veio de tentativas, variações, testes, erros e acertos. Eu incluía algum efeito, via que era exagerado ou deixava tudo confuso, e removia. Removia um efeito, fazia outras alterações pontuais e colocava o mesmo efeito de novo. Teste. Teste. Teste.
 
+## A stack
+
+Definir as ferramentas e bibliotecas a serem usadas no desenvolvimento de qualquer projeto é fundamental: elas garantem a facilidade no desenvolvimento, agilidade na implementação das _features_ e definem a estrutura de código a ser seguida pelo sistema. Eu escolhi uma stack moderna e com a qual tenho bastante familiaridade: Next.js, React e TypeScript.
+
+A stack do projeto ficou assim:
+
+- **Linguagem:** TypeScript
+- **Framework:** Next.js (16.5.3)
+- **CMS:** @next/mdx\*
+- **Libs de animação:** GSAP e Matter.js
+- **Testes unitários:** Vitest
+
+\*Com o MDX, eu consigo converter arquivos Markdown em páginas. Eu faço o versionamento desses arquivos no GitHub e mantenho tudo por lá. Como eu cuido do repositório, para mim é mais prático usar essa ferramenta. Se eu fosse implementar um blog para alguma outra pessoa, certamente usaria um headless CMS, provavelmente o [Sanity CMS](https://www.sanity.io/).
+
 ## Um grande problema
 
 Apesar de estar há alguns bons anos na área e ter um vasto background de sites, eu tinha dois grandes problemas:

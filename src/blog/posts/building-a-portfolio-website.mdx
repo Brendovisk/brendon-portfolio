@@ -96,6 +96,20 @@ Every component has unit tests, written with Vitest.
 
 The project wasn't built from a single prompt — far from it, really far from it. The first prompt produced an alpha version with a few well-defined sections and the foundations in place, but most of the final result came from attempts, variations, tests, mistakes and wins. I'd add an effect, realize it was too much or made everything confusing, and remove it. I'd remove an effect, make a few small changes, and put the same effect back. Test. Test. Test.
 
+## The stack
+
+Choosing the tools and libraries for any project is essential: they make development easier, speed up building features and set the code structure the system will follow. I picked a modern stack I'm very familiar with: Next.js, React and TypeScript.
+
+The project's stack ended up like this:
+
+- **Language:** TypeScript
+- **Framework:** Next.js (16.5.3)
+- **CMS:** @next/mdx\*
+- **Animation libraries:** GSAP and Matter.js
+- **Unit tests:** Vitest
+
+\*With MDX, I can turn Markdown files into pages. I version those files on GitHub and keep everything there. Since I'm the one looking after the repository, this tool is the most practical for me. If I were building a blog for someone else, I'd definitely use a headless CMS, probably [Sanity CMS](https://www.sanity.io/).
+
 ## A big problem
 
 Despite a good few years in the field and a long list of websites, I had two big problems:
