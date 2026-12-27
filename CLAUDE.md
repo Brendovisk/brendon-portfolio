@@ -19,7 +19,7 @@ Personal portfolio with an artistic, Awwwards-level feel. Brief, copy and visual
 
 ## Code rules
 
-- **Comments only when they carry a real purpose**: a non-obvious why, a workaround, a browser or library quirk. No comments that restate the code, narrate steps, or label sections.
+- **Add a comment only when it's really necessary**: a non-obvious why, a workaround, a browser or library quirk. If a good name or a type can say it, or the code already reads clearly, leave the comment out. No comments that restate the code, describe what a component does, narrate steps, or label sections. Keep the ones that earn their place to a line where possible.
 - Build `className`s with `cn()` from `@/lib/cn` (clsx + tailwind-merge) whenever classes are conditional or a `className` prop is merged in. Later classes win on conflicts.
 - Import `gsap` and its plugins from `@/lib/gsap`, never from `"gsap"` directly, so plugins are registered.
   Exception: `src/lab/effects/*.tsx` are copied by visitors as standalone files, so they import only public packages (`gsap`, `@gsap/react`, `matter-js`, `react`), register their own plugins and use inline styles. Raw WebGL2 there, no three.js.
