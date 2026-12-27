@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Experience } from "@/components/home/experience";
 import { Hero } from "@/components/home/hero";
 import { LabProofs } from "@/components/home/lab-proofs";
+import { LatestPosts } from "@/components/home/latest-posts";
 import { SiteFooter } from "@/components/home/site-footer";
 import { SiteHeader } from "@/components/home/site-header";
 import { Statement } from "@/components/home/statement";
@@ -22,6 +23,7 @@ export default function Home() {
         <WhatIDo />
         <Experience />
         <LabProofs />
+        <LatestPosts />
         <Testimonials />
       </main>
       <SiteFooter />

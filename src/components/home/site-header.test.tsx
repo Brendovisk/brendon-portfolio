@@ -5,12 +5,13 @@ import { mailto, site } from "@/content/site";
 import { SiteHeader } from "./site-header";
 
 describe("SiteHeader", () => {
-  it("shows the name and a primary nav with Lab, Resume and Email", () => {
+  it("shows the name and a primary nav with Lab, Blog, Resume and Email", () => {
     render(<SiteHeader />);
     expect(screen.getByRole("link", { name: "Brendon Franco" })).toHaveAttribute("href", "/");
 
     const nav = within(screen.getByRole("navigation", { name: "Primary" }));
     expect(nav.getByRole("link", { name: "Lab" })).toHaveAttribute("href", "/lab");
+    expect(nav.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
     expect(nav.getByRole("link", { name: "Resume" })).toHaveAttribute("href", site.resume);
     expect(nav.getByRole("link", { name: "Resume" })).toHaveAttribute("target", "_blank");
     expect(nav.getByRole("link", { name: "Email" })).toHaveAttribute("href", mailto);
