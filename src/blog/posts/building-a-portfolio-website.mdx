@@ -1,0 +1,183 @@
+import asciiField from "./building-a-portfolio-website/ascii-field.webp";
+import climb from "./building-a-portfolio-website/climb.webp";
+import hero from "./building-a-portfolio-website/hero.webp";
+import hoop from "./building-a-portfolio-website/hoop.webp";
+import lab from "./building-a-portfolio-website/lab.webp";
+import portraits from "./building-a-portfolio-website/portraits.webp";
+import sketches from "./building-a-portfolio-website/sketches.webp";
+
+## A little bit about me
+
+Ever since I started in this field, back in 2021, I've wanted a website of my own: something that represented me, something animated, fun, that told a bit about who I am and, above all, that was different. Before I get into the nitty-gritty of how it came to be, I'll tell you a bit about myself, so set some time aside, make yourself a coffee ☕ and come along for the ride.
+
+I grew up surrounded by technology. Not programming anything directly, and certainly not building robots or anything complex, but testing everything I could get my hands on, curious enough to explore every menu, option and setting, trying to improve whatever I could (and quite often breaking something haha).
+
+I like to think that curiosity is what turned me into a programmer. Let me explain. Driven by it, I pushed every device I had as far as it would go, whether that was customizing Windows in every possible way (and later switching to Linux, where the options grew _ad infinitum_) or tinkering with my Android phone at the time, rooting it and installing alternative operating systems like _LineageOS_. Whenever _software_ was involved, there was a pattern: I wanted to optimize it, to make the experience and the visuals better (even though I had no idea what UX/UI was).
+
+Time went by, a lot of software got tweaked and customized by me, I finished high school and it was time to pick a college: the cruel dilemma! Anyone who's been through it knows exactly what I mean. At first I had no idea what to study, and the courses I liked weren't offered where I lived. After weighing every option, I decided to give Systems Analysis and Development a shot, something I had at least a little aptitude for, thanks to the background I just described (or so I thought).
+
+I took the course, met amazing classmates I now call friends, had the honor of learning from excellent teachers who helped me a lot along the way, and through it I landed my first job as a _frontend_ developer. It was love at first sight, I have to admit. The idea of turning a design into something real, interactive, animated and beautiful brought me genuine joy; every new project, with its challenges, nuances and quirks, was a rough sea, but one I loved sailing.
+
+I have a huge list of websites behind me: business systems, e-commerce stores, informational, institutional, artistic and conceptual sites, and so on, and so on, and so on. The list is long, believe me.
+
+From each one I kept a reference, something that caught my eye, and I'd think: "hey, I could do this on my site". Or, whenever I suggested something (usually an animation or an effect) and the idea got turned down, the thought would come: "on my site, it would be like this". Basically, I built a _mental library_ of beautiful things I had either made or come across.
+
+On top of that "mental library", I discovered [Awwwards](https://www.awwwards.com/). LOVE AT FIRST SIGHT. I was absolutely enchanted by the sites there. Every well-crafted animation, every disruptive idea, all that creativity: it fascinated me. Visiting it became a habit, at least a few times a week: scrolling for a few minutes, trying out some sites (and being amazed all over again) and growing that "mental library" day after day.
+
+Time went by, and plenty of it — almost 6 years in the field now — and still no website. I didn't know where to start. I wanted a site that was animated, fun, interactive, and that gave me the same great experience as those incredible pieces of art they call _Site of the Day_. So I went back to basics: I opened Awwwards and started digging for good references. I visited dozens of portfolios, from developers to designers, and picked the ones that made my eyes light up the most. I created a page in Notion, brainstormed, and poured that whole _mental library_ into it. I felt lighter, like I was one step away from — finally — having my own portfolio. Months went by and nothing. Until I made up my mind: I'm going to turn these references into something, even if the first result is bad.
+
+**Disclaimer:** I need to address something here: AI. Yes, I used AI. Yes, I use AI. Yes, I'll keep using AI. Artificial intelligence is a tool, and today it has an immense power to help us developers write better, more organized code, in unbeatable time. If AI disappeared overnight, I'd definitely have a hard time going back to "the glorious days of typing code", but it would still be possible, because I have the fundamentals, which in my view are what matter most; syntax can be learned again.
+
+With that out of the way, let's move on. I took the Notion page with my whole brainstorm, handed it to Claude and used two design skills: impeccable and frontend-design; for the animations, since I wanted to use GSAP, I used gsap-skills. On the code side, I had a couple of requirements: Next.js 16, and GSAP for the animations.
+
+## Development
+
+It all started with a prompt. Mine was something like:
+
+> "I want to build a personal portfolio in a very artistic, awwwards-like way. I want you to install the frontend-design, impeccable and greensock/gsap-skills. My idea is to build the website with Next.js and GSAP. I have build a portfolio document brainstorm that I putted all the references that I liked here: [Notion link]"
+
+From there, impeccable asked me a few questions:
+
+### Round 1
+
+1. _Who is the portfolio mainly for: who lands on it, and what should they decide?_
+   - Options: Hiring teams / Studios & agencies / Both equally / Peers & community
+   - Answer: **Hiring teams**
+2. _What real work can the site show? Your brief has no Work/Projects section yet._
+   - Options: Public projects / NDA client work / Side projects / Lab is the proof
+   - Answer: **Lab is the proof**
+3. _What's the one action a convinced visitor should take?_
+   - Options: Email / Book a call / LinkedIn / Download CV
+   - Answer: **Email**
+
+### Round 2
+
+4. _When a hiring manager opens the site, what should lead the first screen?_
+   - Options: Name as the toy / Statement first / Lab as the work
+   - Answer: **Name as the toy**
+5. _What would make a polished result still feel wrong to you?_
+   - Options: Gimmicky / slow / Generic dev site / Claims design / Cold / corporate
+   - Answer: **Generic dev site, Cold / corporate**
+
+### Round 3: the visual choice
+
+impeccable drew a style at random from its collection (it calls this a "roll") and opened a page in my browser with three HTML sketches of the first screen:
+
+1. **Fridge door:** the style it drew. My name in fridge-magnet letters on a cobalt-blue door.
+2. **Type case:** impeccable's own pick. My name as metal letterpress type in a composing stick, on a dark background, with a red proof strip below it.
+3. **The usual:** a clean, dark developer portfolio, shown just for comparison.
+
+<Figure
+  src={sketches}
+  wide
+  alt="Three sketches of the first screen side by side: BRENDON FRANCO in colorful magnet letters on a blue door; BRENDON as mirrored grey letterpress type above a white strip with the name in red; and a plain dark developer portfolio."
+  caption="The three sketches impeccable showed me."
+/>
+
+I picked **Type case** and left this note: "I dindt liked the write color nor the reversed name letters" (meaning: no white paper, and no mirrored letters).
+
+### Round 4
+
+6. _The white proof strip goes. What should the printed part (your big red name, pitch, and email) sit on instead?_
+   - Options: Red stock, black ink / Ink only, no paper / Blue stock, red ink / Pink stock, black ink
+   - Answer: **Red stock, black ink**
+
+From there, a DESIGN.md file was generated, and it became the reference for the whole project and everything that would be built after it.
+
+<Figure
+  src={hero}
+  alt="The home page: BRENDON in big white letters standing on a grey rule, some of them knocked out of line, above a red block reading SOFTWARE ENGINEER with the pitch and an Email me link."
+  caption="The first screen today. The letters are physics bodies: grab one, or shake the window."
+/>
+
+I didn't need to define an architecture for the project itself, since it was something small, without many elements or pages, so I let the model choose the structure: something basic.
+
+Every component has unit tests, written with Vitest.
+
+The project wasn't built from a single prompt — far from it, really far from it. The first prompt produced an alpha version with a few well-defined sections and the foundations in place, but most of the final result came from attempts, variations, tests, mistakes and wins. I'd add an effect, realize it was too much or made everything confusing, and remove it. I'd remove an effect, make a few small changes, and put the same effect back. Test. Test. Test.
+
+## A big problem
+
+Despite a good few years in the field and a long list of websites, I had two big problems:
+
+1. For most of those sites, I have no formal record, not even a screenshot.
+2. None of those sites (or at least the vast majority) had that striking look, that unique quality of the Awwwards sites that enchanted me so much.
+
+With that in mind, and after brainstorming with my friend _Claude_, we landed on a different and pretty bold idea: the [Lab](/lab) section. Instead of a portfolio of projects I've done, I listed animations I know and can build. That way I get a set of well-crafted, artistic animations, and they show what I'm capable of (and, as a bonus, each one comes with its .tsx code and a prompt, in case someone, or future me, wants to use it in a project 😁). In the end, I turned my own website into the portfolio haha.
+
+<Figure
+  src={lab}
+  alt="Two Lab cards in red frames: Type you can throw, with letters spelling MOTION piled at the bottom, and Falling tags, with tech labels in a heap. Each has Expand, Copy .tsx and Copy prompt links."
+  caption="Two of the Lab's pieces, each with its source file and a prompt to copy."
+/>
+
+## Easter eggs
+
+This is where the fun was guaranteed. I thought of tons of things, references and interactions for the site. I wanted to put some of my personality into it, make it my "little corner", a reflection of the things I like; in the end, for it to be **my** site.
+
+### My portrait in ASCII
+
+I wanted a photo of myself on the site to make it feel more authentic, but in the same style as the rest of it. I was thinking about that while browsing the other pages, until I came across the "ASCII field" effect, and then it clicked: my picture, monochrome, in ASCII.
+
+<Figure
+  src={asciiField}
+  alt="The ASCII field effect in the Lab: a field of characters bulging around the cursor, with red @ signs at its center."
+  caption="The Lab's ASCII field, where the idea came from."
+/>
+
+I really liked the result, but I felt something was missing… until I thought: why not change my picture with the holidays throughout the year? So I took my base photo and made a few variations: the everyday one, May the 4th (Star Wars), Festa Junina (I'm Brazilian, I wanted some reference to home haha), Programmers' Day, Halloween, Christmas and New Year's.
+
+<Figure
+  src={portraits}
+  wide
+  alt="Four versions of my portrait drawn in ASCII characters: the everyday one, in a Jedi hood for May the 4th, in a straw hat for Festa Junina, and as a plague doctor for Halloween."
+  caption="Everyday, May the 4th, Festa Junina and Halloween."
+/>
+
+### Shooting hoops with my skills in the footer
+
+I built an effect where the skills I master fall into a pile when you reach the footer. I really liked it; it came out smooth and fun. Every time I got to the bottom of the page, I caught myself playing with those cards, throwing them from side to side. That's when I had an _insight_: "why not add a basketball hoop, so people can shoot those skills and score?" No sooner said than done! I built it and loved it (a friend even scored over 200 points on his phone hahaha).
+
+<Figure
+  src={hoop}
+  alt="The footer: LET'S TALK and my email above a pile of skill tags, such as Next.js, TypeScript, React and Tailwind, with a basketball hoop at the right edge."
+  caption="The footer, with the pile and the hoop."
+/>
+
+### A custom console.log
+
+When you open the console, you're greeted with a message and a "new" JavaScript method: `brendon.help()`. Running it lists a set of other functions that play with the site: change the gravity and shake the letters in the hero; see and swap my ASCII portrait for its variations (no need to wait for the date haha); send me an email; see my resume and the site's source code. All of it through a terminal interface. Cool, right?!
+
+```text
+BRENDON FRANCO
+
+Hey, curious one. This site is set by hand in Next.js, GSAP, Matter.js and raw WebGL.
+The source is open: https://github.com/Brendovisk/brendon-portfolio
+Hiring? contact@brends.me
+
+Type brendon.help() for a few toys.
+
+> brendon.help()
+brendon.gravity(-1)   type falls up (0 floats it, 1 puts it back)
+brendon.shake()       throws every pile on the page into the air
+brendon.portrait()    lists my seasonal portraits
+brendon.hire()        starts an email to me
+brendon.resume()      opens my resume
+brendon.source()      opens the code for this site
+```
+
+### Climb the page
+
+This is my best reference/tribute. At the bottom of the home page there's an option called "Climb" that opens a dialog. Once you confirm, the whole home page turns into a climbing wall, and to get up you control a character sitting in a cauldron, armed with nothing but a sledgehammer (and a lot of willpower). A clear nod to a game I love (and am very good at, by the way): _Getting Over It_! If you like challenging games, give it a shot. This topic alone would make a good post; maybe I'll write about how I built it one day.
+
+<Figure
+  src={climb}
+  alt="The climbing game in the footer: a small figure in a black cauldron holding a long hammer, among the skill tags, with Height, Time and Grab the hammer at the top of the screen."
+  caption="Climb the page, right at the start: 0% high and three seconds in."
+/>
+
+I hope I've covered a bit of how the site was built. My idea here was to talk a little about everything: me, my experience, the idea behind the portfolio, the creative process and the final result. I truly hope you enjoyed it. And if you made it this far and actually read everything I wrote: wow! Not even I expected that haha. Anyway, if you want to start your own portfolio and don't know where to begin, my advice is: just start! Look for references, collect effects, pick fonts, think about the copy for each section. Start!
+
+Want help building your own site? Get in touch at [contact@brends.me](mailto:contact@brends.me)!
+
+See ya!
