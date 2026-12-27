@@ -25,6 +25,9 @@ describe("SeasonalPortrait", () => {
     const tag = screen.getByText("Christmas edition");
     expect(tag.tagName).toBe("FIGCAPTION");
     expect(tag.closest("figure")).toContainElement(image());
+    expect(tag).toHaveClass("isolate", "bg-stock");
+    expect(tag.querySelector("[data-grain]")).toHaveAttribute("aria-hidden", "true");
+    expect(tag).toHaveTextContent(/^Christmas edition$/);
   });
 
   it("switches when a preview is set", () => {

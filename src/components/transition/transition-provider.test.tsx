@@ -60,6 +60,16 @@ describe("TransitionProvider", () => {
     expect(loader()).toHaveTextContent("000");
   });
 
+  it("prints the loader on grained stock, like the proof sheets", () => {
+    render(
+      <TransitionProvider>
+        <p>page</p>
+      </TransitionProvider>,
+    );
+    expect(loader()).toHaveClass("on-stock", "isolate");
+    expect(loader().querySelector("[data-grain]")).not.toBeNull();
+  });
+
   it("locks scrolling during the intro, then counts to 100 and lifts the loader", async () => {
     renderProvider();
     expect(lenis.stop).toHaveBeenCalled();

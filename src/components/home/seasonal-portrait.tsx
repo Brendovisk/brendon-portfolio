@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Grain } from "@/components/home/proof-sheet";
 import { AsciiPortrait } from "@/components/webgl/ascii-portrait";
 import { DEFAULT_PORTRAIT, PORTRAITS, portraitFor } from "@/content/portraits";
 import { site } from "@/content/site";
@@ -28,8 +29,9 @@ export function SeasonalPortrait() {
       imageClassName="absolute top-0 left-1/2 h-full w-auto max-w-none origin-top -translate-x-1/2 translate-y-[calc(var(--portrait-crop)*var(--portrait-zoom)*-100%)] scale-(--portrait-zoom)"
     >
       {portrait.edition && (
-        <figcaption className="pointer-events-none absolute top-[6%] right-0 bg-stock px-1.5 py-4 text-xs font-semibold tracking-[0.2em] text-ink uppercase [writing-mode:vertical-rl] lg:top-[14%]">
+        <figcaption className="pointer-events-none absolute top-[6%] right-0 isolate bg-stock px-1.5 py-4 text-xs font-semibold tracking-[0.2em] text-ink uppercase [writing-mode:vertical-rl] lg:top-[14%]">
           {portrait.edition}
+          <Grain />
         </figcaption>
       )}
     </AsciiPortrait>
