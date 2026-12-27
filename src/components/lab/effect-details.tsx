@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getEffect } from "@/lab/registry";
-import { getEffectPrompt, getEffectSource } from "@/lab/source";
+import { getEffectPrompt, getEffectSource, highlightSource } from "@/lab/source";
 import { EffectView } from "./effect-view";
+import { HighlightedCode } from "./highlighted-code";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -16,7 +17,15 @@ export async function EffectDetails({ params }: Props) {
   const effect = getEffect(slug);
   if (!effect) notFound();
 
-  return <EffectView effect={effect} source={getEffectSource(slug)} prompt={getEffectPrompt(slug)} />;
+  const source = getEffectSource(slug);
+  return (
+    <EffectView
+      effect={effect}
+      source={source}
+      code={<HighlightedCode lines={await highlightSource(source)} />}
+      prompt={getEffectPrompt(slug)}
+    />
+  );
 }
 
 /** Holds the space of the title, tab bar and preview while the effect streams in. */

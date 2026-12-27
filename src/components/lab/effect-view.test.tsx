@@ -6,7 +6,19 @@ import { EffectView } from "./effect-view";
 
 const effect = getEffect("ink-cursor")!;
 const renderView = (props: Partial<Parameters<typeof EffectView>[0]> = {}) =>
-  render(<EffectView effect={effect} source="export default 1;" prompt="# Ink cursor" {...props} />);
+  render(
+    <EffectView
+      effect={effect}
+      source="export default 1;"
+      code={
+        <code>
+          <span style={{ color: "#e8412e" }}>export</span> default 1;
+        </code>
+      }
+      prompt="# Ink cursor"
+      {...props}
+    />,
+  );
 
 describe("EffectView", () => {
   it("titles the page with the effect", () => {
@@ -29,7 +41,9 @@ describe("EffectView", () => {
   it("shows the source and the prompt in their tabs, unmounting the preview", () => {
     renderView();
     fireEvent.click(screen.getByRole("tab", { name: "Code" }));
-    expect(screen.getByRole("tabpanel", { name: "Code" })).toHaveTextContent("export default 1;");
+    const code = screen.getByRole("tabpanel", { name: "Code" });
+    expect(code).toHaveTextContent("export default 1;");
+    expect(code.querySelector("span")).toHaveStyle({ color: "#e8412e" });
     expect(screen.queryByTestId("effect")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "Prompt" }));

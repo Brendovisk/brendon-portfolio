@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { EffectMeta } from "@/lab/registry";
 import { cn } from "@/lib/cn";
 import { CopyButton } from "./copy-button";
@@ -9,6 +9,8 @@ import { LivePreview } from "./live-preview";
 type Props = {
   effect: EffectMeta;
   source: string;
+  /** The highlighted source, rendered on the server. */
+  code: ReactNode;
   prompt: string;
 };
 
@@ -17,7 +19,7 @@ type Tab = (typeof TABS)[number];
 
 const action = "text-base font-semibold decoration-2 underline-offset-[0.3em] hover:underline md:text-lg";
 
-export function EffectView({ effect, source, prompt }: Props) {
+export function EffectView({ effect, source, code, prompt }: Props) {
   const [tab, setTab] = useState<Tab>("Preview");
   const id = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -107,7 +109,7 @@ export function EffectView({ effect, source, prompt }: Props) {
               aria-label={name === "Code" ? `${effect.slug}.tsx` : `${effect.slug}.md`}
               className="h-[56dvh] min-h-72 md:h-[min(68dvh,760px)] md:min-h-80 overflow-auto p-5 font-mono text-sm leading-relaxed text-paper shadow-[inset_0_0_0_2px_var(--metal)] md:p-8"
             >
-              <code>{name === "Code" ? source : prompt}</code>
+              {name === "Code" ? code : <code>{prompt}</code>}
             </pre>
           )}
         </div>
