@@ -195,7 +195,7 @@ Images in a post sit in a 2px Type Metal border with a Lead caption below; wide 
 
 ### Links
 - **Email (primary action):** bold, 3px underline in current color that disappears on hover, followed by a square-capped SVG arrow (2.5 stroke). Stock on ink, Ink on stock. The address is in screen-reader text when the label is not the address.
-- **Nav and secondary:** Label type, 2px underline revealed on hover; the header Email item is Stock. Focus everywhere is a 3px Stock outline offset 4px (Ink on stock).
+- **Nav and secondary:** Label type, 2px underline revealed on hover; the header Email item is Stock and shows from md up only, since phones meet the hero's Email me and the footer's address. Focus everywhere is a 3px Stock outline offset 4px (Ink on stock).
 
 ### Stack Pile
 *Sorts swept into a pile.* Stack names as Type Metal tags with Lead condensed 800 uppercase text, square, 8px by 16px, falling onto a Lead floor rule in the footer.

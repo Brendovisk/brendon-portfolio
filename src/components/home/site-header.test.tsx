@@ -5,7 +5,7 @@ import { mailto, site } from "@/content/site";
 import { SiteHeader } from "./site-header";
 
 describe("SiteHeader", () => {
-  it("shows the name and a primary nav with Lab, Blog, Resume and Email", () => {
+  it("shows the name and a primary nav with Lab, Blog, Resume and, from md up, Email", () => {
     render(<SiteHeader />);
     expect(screen.getByRole("link", { name: "Brendon Franco" })).toHaveAttribute("href", "/");
 
@@ -15,5 +15,6 @@ describe("SiteHeader", () => {
     expect(nav.getByRole("link", { name: "Resume" })).toHaveAttribute("href", site.resume);
     expect(nav.getByRole("link", { name: "Resume" })).toHaveAttribute("target", "_blank");
     expect(nav.getByRole("link", { name: "Email" })).toHaveAttribute("href", mailto);
+    expect(nav.getByRole("link", { name: "Email" })).toHaveClass("hidden", "md:inline");
   });
 });

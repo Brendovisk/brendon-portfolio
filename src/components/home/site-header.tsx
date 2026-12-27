@@ -20,7 +20,7 @@ export function SiteHeader() {
         <a href={site.resume} target="_blank" rel="noopener" className={cn(link, "text-stock")}>
           Resume
         </a>
-        <a href={mailto} className={cn(link, "text-stock")}>
+        <a href={mailto} className={cn(link, "hidden text-stock md:inline")}>
           Email
         </a>
       </nav>
