@@ -15,6 +15,14 @@ describe("ProofSheet", () => {
     expect(marks).toHaveLength(8);
     marks.forEach((mark) => expect(mark).toHaveAttribute("aria-hidden", "true"));
   });
+
+  it("lays print grain over the whole sheet, decorative and letting clicks through", () => {
+    const { container } = render(<ProofSheet>x</ProofSheet>);
+    const grain = container.querySelector("[data-grain]");
+    expect(grain).toHaveAttribute("aria-hidden", "true");
+    expect(grain).toHaveClass("grain", "mix-blend-soft-light", "pointer-events-none", "absolute", "inset-0");
+    expect(container.firstElementChild).toHaveClass("isolate");
+  });
 });
 
 describe("ProofSheet frame", () => {
@@ -23,5 +31,6 @@ describe("ProofSheet frame", () => {
     const frame = screen.getByText("Framed");
     expect(frame).not.toHaveClass("on-stock");
     expect(frame).toHaveClass("shadow-[inset_0_0_0_8px_var(--stock)]");
+    expect(frame.querySelector("[data-grain]")).toBeNull();
   });
 });

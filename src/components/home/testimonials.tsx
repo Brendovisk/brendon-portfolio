@@ -1,9 +1,10 @@
+import { Grain } from "@/components/home/proof-sheet";
 import { SpotlightReveal } from "@/components/motion/spotlight-reveal";
 import { site } from "@/content/site";
 
 export function Testimonials() {
   return (
-    <section aria-labelledby="words-title" className="on-stock">
+    <section aria-labelledby="words-title" className="relative isolate on-stock">
       <SpotlightReveal
         className="px-5 py-24 md:px-10 md:py-36"
         revealClassName="bg-ink text-stock"
@@ -11,6 +12,7 @@ export function Testimonials() {
       >
         <Words />
       </SpotlightReveal>
+      <Grain />
     </section>
   );
 }

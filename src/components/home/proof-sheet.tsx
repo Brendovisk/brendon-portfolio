@@ -19,6 +19,11 @@ export function CropMarks() {
   ));
 }
 
+/** Print grain over the nearest positioned box; give that box `isolate` so it blends with the stock only. */
+export function Grain() {
+  return <span aria-hidden data-grain className="pointer-events-none absolute inset-0 grain mix-blend-soft-light" />;
+}
+
 type Props = {
   children: ReactNode;
   /**
@@ -35,13 +40,14 @@ export function ProofSheet({ children, variant = "sheet", className }: Props) {
       className={cn(
         "relative",
         variant === "sheet"
-          ? "on-stock"
+          ? "on-stock isolate"
           : "p-2 shadow-[inset_0_0_0_8px_var(--stock)] md:p-3 md:shadow-[inset_0_0_0_12px_var(--stock)]",
         className,
       )}
     >
       <CropMarks />
       {children}
+      {variant === "sheet" && <Grain />}
     </div>
   );
 }

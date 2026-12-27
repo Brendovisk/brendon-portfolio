@@ -169,6 +169,8 @@ Square, always (0px radius, including the physics pile tags, which override the 
 ### Proof Sheet (signature)
 *A pulled proof: the unit of emphasis.* Solid Proof Stock with Ink text via `on-stock`, square, padded 20px (40px from md), with eight Lead crop marks sitting 20px (32px from md) outside its corners. Holds the hero name and pitch, and the Experience list. Contents inside use 2px rules in the text colour (Ink, or Proof Stock inside the lens).
 
+Every printed stock surface (the Proof Sheets and the Selected words band) carries a fine print grain over everything on it, ink included: a tiled SVG of contrasty grey noise blended soft-light inside an isolated surface, its midpoint set so the stock's average colour doesn't shift. Moving interface in stock (the transition curtain, the reading progress fill, the climb's controls) stays flat.
+
 ### The Negative Lens
 *Proof Stock is light-sensitive.* Every solid stock surface on the home page (the hero proof, the Experience proof, Selected words) shows its negative in a circle under the pointer: Ink stock with Proof Stock type, the same words in the same places (an aria-hidden, inert copy). Rules inside stock are drawn in `border-current` so they invert with the type. The lens opens when the mouse comes in (about a tenth of the surface's width, 80 to 170px), follows with a short lag, widens 2.6x while pressed and closes on leave; on touch it opens only after a 150ms hold, so scrolling never flashes it, and closes when the finger lifts. It moves and grows by transform alone (a round window with the copy counter-transformed inside), so it never repaints. Under reduced motion it never opens.
 

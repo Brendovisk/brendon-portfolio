@@ -16,6 +16,13 @@ describe("Testimonials", () => {
     });
   });
 
+  it("prints the band on grained stock, like the proof sheets", () => {
+    render(<Testimonials />);
+    const band = screen.getByRole("region", { name: "Selected words" });
+    expect(band).toHaveClass("on-stock", "relative", "isolate");
+    expect(band.querySelector(":scope > [data-grain]")).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("leads with the recommendation, quoted in full and in order", () => {
     const { container } = render(<Testimonials />);
     const { quote, closing, name, title } = site.recommendation;
