@@ -10,6 +10,7 @@ import {
   getPostSource,
   readingTime,
 } from "@/blog/posts";
+import { ReadingProgress } from "./reading-progress";
 
 type Props = {
   params: Promise<{ slug: string; lang?: string }>;
@@ -36,7 +37,7 @@ export async function PostArticle({ params }: Props) {
         {copy.allPosts}
       </TransitionLink>
       <article className="mt-8 @container md:mt-12">
-        <header className="border-b-[10px] border-lead pb-10 md:border-b-[14px] md:pb-14">
+        <header className="pb-10 md:pb-14">
           <h1 className="max-w-[16ch] font-condensed text-[clamp(3rem,8vw,7.5rem)] leading-[0.85] font-extrabold text-balance uppercase">
             {edition.title}
           </h1>
@@ -63,6 +64,7 @@ export async function PostArticle({ params }: Props) {
             ))}
           </p>
         </header>
+        <ReadingProgress />
         <div className="mt-6 max-w-[68ch] md:mt-10 lg:ml-[calc(100%/3)]">
           <Body />
         </div>

@@ -187,6 +187,9 @@ Square, always (0px radius, including the physics pile tags, which override the 
 ### Post Card
 *A proof of the day it was set.* Blog posts (the Blog page in the Lab gallery's staggered two columns, and the three newest side by side on the home page after the Lab, in a section opened by a Lead rule like the Lab's categories) are Proof Frames like the Lab's: a 4:3 opening with the date set inside in Paper condensed 800 uppercase, the day at about 44% of the frame's width over the month and year, bottom left. The title (bold, 24px, 30px from md) and the Lead summary sit below. The whole card is the link, named by its title; on hover the title and the date turn Stock, fading in only when motion is allowed.
 
+### Reading Progress
+*The rule that inks as you read.* A post's header closes on a Lead rule (10px, 14px from md). When it reaches the top of the screen it sticks there and fills with Stock from the left as the post is read, full when the article's end comes into view; it lets go with the article. Smoothed a little with the scroll, exact under reduced motion. Decorative, so hidden from assistive tech.
+
 ### Links
 - **Email (primary action):** bold, 3px underline in current color that disappears on hover, followed by a square-capped SVG arrow (2.5 stroke). Stock on ink, Ink on stock. The address is in screen-reader text when the label is not the address.
 - **Nav and secondary:** Label type, 2px underline revealed on hover; the header Email item is Stock. Focus everywhere is a 3px Stock outline offset 4px (Ink on stock).
