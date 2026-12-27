@@ -8,12 +8,43 @@ vi.mock("@/blog/posts", async (importOriginal) => ({
   getPostSource: (slug: string) => "word ".repeat(slug === "second" ? 460 : 2300),
 }));
 
-const { PostList } = await import("./post-list");
+const { GEARS, gearPath, PostList } = await import("./post-list");
 
 const posts: Post[] = [
   { slug: "second", title: "Second post", summary: "The newer one.", date: "2026-03-01" },
   { slug: "first", title: "First post", summary: "The older one.", date: "2026-01-15" },
 ];
+
+describe("gearPath", () => {
+  const points = (d: string) =>
+    d
+      .split("Z")[0]
+      .slice(1)
+      .split("L")
+      .map((p) => p.split(" ").map(Number));
+
+  it("draws four corners per tooth, between the root and tip circles, with a hub hole", () => {
+    const d = gearPath(10, 6);
+    const outline = points(d);
+    expect(outline).toHaveLength(40);
+    for (const [x, y] of outline) {
+      const r = Math.hypot(x, y);
+      expect(r).toBeGreaterThanOrEqual(23.99);
+      expect(r).toBeLessThanOrEqual(34.81);
+    }
+    expect(d).toMatch(/Z M10\.5 0A10\.5 10\.5 0 1 0 -10\.5 0/);
+  });
+
+  it("centres the first tooth on the phase angle", () => {
+    const [, tipA, tipB] = points(gearPath(10, 6, Math.PI / 2));
+    expect((tipA[0] + tipB[0]) / 2).toBeCloseTo(0, 1);
+    expect(tipA[1]).toBeGreaterThan(30);
+  });
+
+  it("sets the gears a pitch radius apart each, so the teeth mesh", () => {
+    expect(GEARS.distance).toBe((6 * GEARS.big) / 2 + (6 * GEARS.small) / 2);
+  });
+});
 
 describe("PostList", () => {
   it("makes each post, in order, one framed card linked as a whole, named by its title and described by its summary", () => {
@@ -47,13 +78,18 @@ describe("PostList", () => {
     expect(screen.getByRole("heading", { name: "First post" })).not.toHaveAttribute("lang");
   });
 
-  it("prints the title on the sheet once, its ghost ink drawn as generated content with empty alt text", () => {
+  it("prints the title on the sheet in ink, under two decorative gears cut by the top edge", () => {
     render(<PostList posts={posts} />);
     const title = screen.getByRole("heading", { name: "Second post" });
     expect(title.textContent).toBe("Second post");
-    expect(title).toHaveAttribute("data-title", "Second post");
-    expect(title).toHaveClass("before:content-[attr(data-title)_/_'']");
-    expect(title.closest(".on-stock")).toContainElement(title);
+    expect(title).toHaveClass("text-ink");
+    const sheet = title.parentElement!;
+    expect(sheet.closest(".on-stock")).not.toBeNull();
+    expect(sheet).toHaveClass("overflow-hidden");
+    const gears = sheet.querySelector("[data-gears]")!;
+    expect(gears).toHaveAttribute("aria-hidden", "true");
+    expect(gears).toHaveClass("top-0", "-translate-y-1/2");
+    expect(gears.querySelectorAll("[data-gear]")).toHaveLength(2);
   });
 
   it("shows the date and reading time under the sheet", () => {
@@ -75,13 +111,15 @@ describe("PostList", () => {
     expect(three.querySelector("li")).not.toHaveClass("md:col-span-6");
   });
 
-  it("only slides the inks into register when motion is allowed", () => {
+  it("turns the small gear back by the teeth ratio on hover, only when motion is allowed", () => {
     render(<PostList posts={posts} />);
-    const title = screen.getByRole("heading", { name: "Second post" });
-    const ink = title.querySelector("span")!;
-    expect(title).toHaveClass("group-hover:before:translate-0", "motion-safe:before:transition-transform");
-    expect(ink).toHaveClass("group-hover:translate-0", "motion-safe:transition-transform");
-    expect(ink).not.toHaveClass("transition-transform");
+    const card = screen.getAllByRole("link")[0];
+    const big = card.querySelector('[data-gear="big"]')!;
+    const small = card.querySelector('[data-gear="small"]')!;
+    expect(big).toHaveClass("group-hover:rotate-40", "motion-safe:transition-transform");
+    expect(small).toHaveClass("group-hover:-rotate-[65.45deg]", "motion-safe:transition-transform");
+    expect(65.45).toBeCloseTo((40 * GEARS.big) / GEARS.small, 2);
+    expect(big).not.toHaveClass("transition-transform");
   });
 
   it("says so when there are no posts yet", () => {
