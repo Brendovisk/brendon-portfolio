@@ -28,8 +28,11 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("target", "_blank");
   });
 
-  it("offers the climb in the last line, before the colophon", () => {
-    render(<SiteFooter />);
+  it("offers the climb in the last line, before the colophon, only when asked", () => {
+    const { unmount } = render(<SiteFooter />);
+    expect(screen.queryByRole("button", { name: "Climb" })).toBeNull();
+    unmount();
+    render(<SiteFooter climb />);
     const climb = screen.getByRole("button", { name: "Climb" });
     const colophon = screen.getByText("Set by hand in Next.js");
     expect(climb.parentElement).toBe(colophon.parentElement);

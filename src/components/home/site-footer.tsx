@@ -3,8 +3,14 @@ import { PhysicsPile } from "@/components/motion/physics-pile";
 import { EMAIL, mailto, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
-/** Leave `rule` off where a Stock band already closes the page. */
-export function SiteFooter({ rule = true }: { rule?: boolean }) {
+type Props = {
+  /** Leave it off where a Stock band already closes the page. */
+  rule?: boolean;
+  /** Offers Climb the page; only the home page does. */
+  climb?: boolean;
+};
+
+export function SiteFooter({ rule = true, climb = false }: Props) {
   return (
     <footer className={cn("px-5 pb-6 md:px-10 md:pb-10", !rule && "pt-24 md:pt-36")}>
       {rule && <div data-footer-rule aria-hidden className="h-[10px] bg-lead md:h-[14px]" />}
@@ -49,7 +55,7 @@ export function SiteFooter({ rule = true }: { rule?: boolean }) {
       <p className="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-1 text-base text-lead">
         <span>© 2026 {site.name}</span>
         <span className="flex gap-6">
-          <ClimbThePage />
+          {climb && <ClimbThePage />}
           <span>Set by hand in Next.js</span>
         </span>
       </p>

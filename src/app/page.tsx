@@ -26,7 +26,7 @@ export default function Home() {
         <LatestPosts />
         <Testimonials />
       </main>
-      <SiteFooter rule={false} />
+      <SiteFooter rule={false} climb />
     </>
   );
 }

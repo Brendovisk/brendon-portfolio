@@ -206,7 +206,7 @@ The floor rule turns up the right side as a post of the same weight, and a hoop 
 The 404 page shows the Lab's grid distortion as is: a Stock sheet on Ink with "404" set in Ink, 4:3, centred above a Type Metal rule with the line "This page doesn’t exist, or it moved." and two ways back, home and the Lab. The pointer's speed drags the coarse grid with a slight RGB split and it relaxes back; idle, a ghost pointer keeps it moving, and under reduced motion it holds still.
 
 ### Footer
-LET'S TALK in condensed 800 at viewport scale, the Email link and the Resume, LinkedIn and GitHub links, then the Stack Pile and the colophon. On every page but home it opens with a Lead rule (10px, 14px from md), like the Lab's categories; on home the Selected words stock band already closes the page above it.
+LET'S TALK in condensed 800 at viewport scale, the Email link and the Resume, LinkedIn and GitHub links, then the Stack Pile and the colophon. On every page but home it opens with a Lead rule (10px, 14px from md), like the Lab's categories; on home the Selected words stock band already closes the page above it. Only the home page offers Climb in the colophon line.
 
 ### Loader and Curtain
 A full-screen Proof Stock sheet with an Ink counter (000 to 100) at viewport display scale and the name in Label; it lifts away (expo.inOut) and returns as the curtain between pages, carrying the destination label.
