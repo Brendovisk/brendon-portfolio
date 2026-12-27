@@ -33,7 +33,7 @@ describe("MDX components", () => {
     expect(figure.querySelector("figcaption")).toHaveTextContent("Home");
   });
 
-  it("only runs a wide image out of the text column on desktop", () => {
+  it("runs a wide image from the text column to the page's right edge on desktop", () => {
     const { container } = render(
       <>
         <Figure {...{ src: { src: "/a.webp", width: 1600, height: 330 }, alt: "Wide", wide: true }} />
@@ -41,8 +41,9 @@ describe("MDX components", () => {
       </>,
     );
     const [wide, narrow] = container.querySelectorAll("figure");
-    expect(wide.className).toMatch(/(^| )lg:-ml-/);
-    expect(narrow.className).not.toMatch(/lg:-ml-/);
+    expect(wide).toHaveClass("lg:w-[calc(100cqw*2/3)]");
+    expect(wide.className).not.toMatch(/ml-/);
+    expect(narrow.className).not.toMatch(/lg:/);
   });
 
   it("leaves the caption out when there is none", () => {

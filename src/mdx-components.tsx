@@ -23,10 +23,10 @@ export type FigureProps = {
   labels?: ZoomLabels;
 };
 
-// `wide` runs out to the page's left edge in cqw, so it needs the post's article as its container.
+// `wide` runs from the text column to the page's right edge in cqw, so it needs the post's article as its container.
 export function Figure({ src, alt, caption, wide, labels }: FigureProps) {
   return (
-    <figure className={cn("mt-10", wide && "lg:-ml-[calc(100cqw/3)] lg:w-[calc(100cqw/3+100%)]")}>
+    <figure className={cn("mt-10", wide && "lg:w-[calc(100cqw*2/3)]")}>
       <ZoomableImage
         src={src}
         alt={alt}
