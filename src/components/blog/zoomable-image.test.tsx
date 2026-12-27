@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { gsap } from "@/lib/gsap";
 import { media } from "@/test/media";
-import { overlay, ZoomableImage } from "./zoomable-image";
+import { clampView, MAX_ZOOM, overlay, pinchView, ZoomableImage } from "./zoomable-image";
 
 const src = { src: "/shot.webp", width: 1440, height: 900 };
 
@@ -27,6 +27,39 @@ describe("overlay", () => {
       scaleX: 1 / 3,
       scaleY: 1 / 3,
     });
+  });
+});
+
+describe("pinchView", () => {
+  const box = { left: 100, top: 50, width: 400, height: 300 };
+  const from = { scale: 1, x: 0, y: 0 };
+
+  it("keeps the point between the fingers under them as it scales", () => {
+    const view = pinchView(from, { x: 300, y: 200 }, { x: 300, y: 200 }, 2, box);
+    expect(view.scale).toBe(2);
+    expect(box.left + view.x + view.scale * (300 - box.left)).toBe(300);
+    expect(box.top + view.y + view.scale * (200 - box.top)).toBe(200);
+  });
+
+  it("follows the fingers as they move, and never zooms out past full view or in past the limit", () => {
+    expect(pinchView(from, { x: 300, y: 200 }, { x: 340, y: 230 }, 1, box)).toEqual({ scale: 1, x: 40, y: 30 });
+    expect(pinchView(from, { x: 300, y: 200 }, { x: 300, y: 200 }, 0.3, box).scale).toBe(1);
+    expect(pinchView(from, { x: 300, y: 200 }, { x: 300, y: 200 }, 20, box).scale).toBe(MAX_ZOOM);
+  });
+});
+
+describe("clampView", () => {
+  const screenSize = { width: 600, height: 400 };
+  const box = { left: 100, top: 50, width: 400, height: 300 };
+
+  it("leaves no gap at an edge once the image is wider than the screen", () => {
+    expect(clampView({ scale: 2, x: 50, y: 0 }, box, screenSize).x).toBe(-100);
+    expect(clampView({ scale: 2, x: -900, y: 0 }, box, screenSize).x).toBe(600 - 100 - 800);
+  });
+
+  it("keeps an image smaller than the screen fully on it", () => {
+    expect(clampView({ scale: 1, x: -150, y: 80 }, box, screenSize)).toEqual({ scale: 1, x: -100, y: 50 });
+    expect(clampView({ scale: 1, x: 20, y: -10 }, box, screenSize)).toEqual({ scale: 1, x: 20, y: -10 });
   });
 });
 
@@ -90,20 +123,72 @@ describe("ZoomableImage", () => {
     vi.restoreAllMocks();
   });
 
-  it("lets two fingers pinch the open image but stops one from scrolling the page behind", () => {
+  it("zooms only the image under two fingers, pans it with one, and keeps every touch from the page", () => {
+    media.reducedMotion = true;
     const { unmount } = renderImage();
-    const dialog = document.querySelector("dialog")!;
+    fireEvent.click(screen.getByRole("button", { name: /Expand image/ }));
+    const dialog = screen.getByRole("dialog");
+    const lens = dialog.querySelector("img")!.parentElement!;
     expect(dialog).toHaveAttribute("data-lenis-prevent-touch");
-    const move = (fingers: number) => {
-      const e = new Event("touchmove", { bubbles: true, cancelable: true });
-      Object.defineProperty(e, "touches", { value: { length: fingers } });
+    expect(dialog).toHaveClass("touch-none");
+
+    const touch = (type: string, ...points: [number, number][]) => {
+      const e = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(e, "touches", { value: points.map(([clientX, clientY]) => ({ clientX, clientY })) });
       dialog.dispatchEvent(e);
       return e.defaultPrevented;
     };
-    expect(move(1)).toBe(true);
-    expect(move(2)).toBe(false);
+    const scale = () => Number(gsap.getProperty(lens, "scale"));
+
+    touch("touchstart", [100, 100], [200, 100]);
+    expect(touch("touchmove", [50, 100], [250, 100])).toBe(true);
+    expect(scale()).toBe(2);
+    touch("touchend", [250, 100]);
+    expect(touch("touchmove", [260, 120])).toBe(true);
+    touch("touchend");
+    expect(scale()).toBe(2);
+
+    fireEvent.click(dialog);
+    expect(dialog).toHaveAttribute("open");
+
+    const gesture = new Event("gesturestart", { cancelable: true });
+    dialog.dispatchEvent(gesture);
+    expect(gesture.defaultPrevented).toBe(true);
     unmount();
-    expect(move(1)).toBe(false);
+    expect(touch("touchmove", [0, 0])).toBe(false);
+  });
+
+  it("springs back to full view when a pinch ends barely zoomed", () => {
+    media.reducedMotion = true;
+    renderImage();
+    fireEvent.click(screen.getByRole("button", { name: /Expand image/ }));
+    const dialog = screen.getByRole("dialog");
+    const lens = dialog.querySelector("img")!.parentElement!;
+    const touch = (type: string, ...points: [number, number][]) => {
+      const e = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(e, "touches", { value: points.map(([clientX, clientY]) => ({ clientX, clientY })) });
+      dialog.dispatchEvent(e);
+    };
+    touch("touchstart", [100, 100], [200, 100]);
+    touch("touchmove", [98, 100], [202, 100]);
+    expect(Number(gsap.getProperty(lens, "scale"))).toBeCloseTo(1.04);
+    touch("touchend");
+    expect(Number(gsap.getProperty(lens, "scale"))).toBe(1);
+  });
+
+  it("zooms with a trackpad pinch, which arrives as a wheel with ctrlKey", () => {
+    renderImage();
+    fireEvent.click(screen.getByRole("button", { name: /Expand image/ }));
+    const dialog = screen.getByRole("dialog");
+    const lens = dialog.querySelector("img")!.parentElement!;
+    const wheel = (ctrlKey: boolean) => {
+      const e = new WheelEvent("wheel", { deltaY: -50, ctrlKey, cancelable: true, clientX: 10, clientY: 10 });
+      dialog.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    expect(wheel(false)).toBe(false);
+    expect(wheel(true)).toBe(true);
+    expect(Number(gsap.getProperty(lens, "scale"))).toBeCloseTo(Math.exp(0.5));
   });
 
   it("leaves no tweens running after unmount", () => {
