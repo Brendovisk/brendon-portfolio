@@ -10,6 +10,7 @@ import {
   getPostSource,
   readingTime,
 } from "@/blog/posts";
+import { Figure, type FigureProps } from "@/mdx-components";
 import { ReadingProgress } from "./reading-progress";
 
 type Props = {
@@ -66,7 +67,7 @@ export async function PostArticle({ params }: Props) {
         </header>
         <ReadingProgress />
         <div className="mt-6 max-w-[68ch] md:mt-10 lg:ml-[calc(100%/3)]">
-          <Body />
+          <Body components={{ Figure: (props: FigureProps) => <Figure {...props} labels={copy.image} /> }} />
         </div>
       </article>
     </div>

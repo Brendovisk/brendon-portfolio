@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import type { ComponentProps, ReactNode } from "react";
+import { type ZoomLabels, ZoomableImage } from "@/components/blog/zoomable-image";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { cn } from "@/lib/cn";
 
@@ -14,17 +15,24 @@ function Anchor({ href = "", className, ...props }: ComponentProps<"a">) {
   return <a href={href} target="_blank" rel="noopener" className={cn(link, className)} {...props} />;
 }
 
-type FigureProps = { src: StaticImageData; alt: string; caption?: ReactNode; wide?: boolean };
+export type FigureProps = {
+  src: StaticImageData;
+  alt: string;
+  caption?: ReactNode;
+  wide?: boolean;
+  labels?: ZoomLabels;
+};
 
 // `wide` runs out to the page's left edge in cqw, so it needs the post's article as its container.
-function Figure({ src, alt, caption, wide }: FigureProps) {
+export function Figure({ src, alt, caption, wide, labels }: FigureProps) {
   return (
     <figure className={cn("mt-10", wide && "lg:-ml-[calc(100cqw/3)] lg:w-[calc(100cqw/3+100%)]")}>
-      <Image
+      <ZoomableImage
         src={src}
         alt={alt}
         sizes={wide ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 768px) 760px, 100vw"}
         className="h-auto w-full border-2 border-metal"
+        labels={labels}
       />
       {caption && <figcaption className="mt-3 text-base leading-snug text-lead">{caption}</figcaption>}
     </figure>

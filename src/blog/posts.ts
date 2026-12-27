@@ -87,15 +87,28 @@ export function translationParams(posts: readonly Post[] = POSTS): { slug: strin
   return posts.flatMap(({ slug, translations = [] }) => translations.map((t) => ({ slug, lang: segment(t.lang) })));
 }
 
-type Copy = { minRead: (minutes: number) => string; allPosts: string; readIn: string; locale: string };
+type Copy = {
+  minRead: (minutes: number) => string;
+  allPosts: string;
+  readIn: string;
+  locale: string;
+  image: { expand: string; close: string };
+};
 
 const COPY: Record<string, Copy> = {
-  en: { minRead: (n) => `${n} min read`, allPosts: "All posts", readIn: "Read in English", locale: "en-US" },
+  en: {
+    minRead: (n) => `${n} min read`,
+    allPosts: "All posts",
+    readIn: "Read in English",
+    locale: "en-US",
+    image: { expand: "Expand image", close: "Close" },
+  },
   "pt-BR": {
     minRead: (n) => `${n} min de leitura`,
     allPosts: "Todos os posts",
     readIn: "Ler em português",
     locale: "pt-BR",
+    image: { expand: "Ampliar imagem", close: "Fechar" },
   },
 };
 

@@ -190,6 +190,9 @@ Square, always (0px radius, including the physics pile tags, which override the 
 ### Reading Progress
 *The rule that inks as you read.* A post's header closes on a Lead rule (10px, 14px from md). When it reaches the top of the screen it sticks there and fills with Stock from the left as the post is read, full when the article's end comes into view; it lets go with the article. Smoothed a little with the scroll, exact under reduced motion. Decorative, so hidden from assistive tech.
 
+### Post Figure
+Images in a post sit in a 2px Type Metal border with a Lead caption below; wide strips run out to the page's left edge on desktop. Clicking one lifts it from its place to as large as the screen allows, over Ink at 95%, and clicking outside, Escape or the square-capped X (2.5 stroke, top right) sets it back where it was (expo out, 0.6s; back in 0.45s). Under reduced motion it opens and closes at once. Scrolling is locked while it's open.
+
 ### Links
 - **Email (primary action):** bold, 3px underline in current color that disappears on hover, followed by a square-capped SVG arrow (2.5 stroke). Stock on ink, Ink on stock. The address is in screen-reader text when the label is not the address.
 - **Nav and secondary:** Label type, 2px underline revealed on hover; the header Email item is Stock. Focus everywhere is a 3px Stock outline offset 4px (Ink on stock).
