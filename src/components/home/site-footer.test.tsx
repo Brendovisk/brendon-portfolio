@@ -10,6 +10,15 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: EMAIL })).toHaveAttribute("href", mailto);
   });
 
+  it("opens with a lead rule hidden from assistive tech, unless told to leave it off", () => {
+    const { container, unmount } = render(<SiteFooter />);
+    const rule = container.querySelector("[data-footer-rule]");
+    expect(rule).toHaveAttribute("aria-hidden");
+    expect(container.querySelector("footer")?.firstElementChild).toBe(rule);
+    unmount();
+    expect(render(<SiteFooter rule={false} />).container.querySelector("[data-footer-rule]")).toBeNull();
+  });
+
   it("links to the resume, LinkedIn and GitHub", () => {
     render(<SiteFooter />);
     expect(screen.getByRole("link", { name: "Resume" })).toHaveAttribute("href", site.resume);

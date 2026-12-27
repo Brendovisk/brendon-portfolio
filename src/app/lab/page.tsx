@@ -17,7 +17,7 @@ export default function LabPage() {
   return (
     <>
       <SiteHeader />
-      <main className="px-5 pt-16 pb-12 md:px-10 md:pt-24">
+      <main className="px-5 pt-16 pb-24 md:px-10 md:pt-24 md:pb-36">
         <header className="grid gap-8 md:grid-cols-[1fr_minmax(18rem,26rem)] md:items-end md:gap-10">
           <h1 className="font-condensed text-[clamp(4.25rem,15vw,14rem)] leading-[0.82] font-extrabold uppercase">
             Lab

@@ -1,11 +1,19 @@
 import { ClimbThePage } from "@/components/climb/climb-the-page";
 import { PhysicsPile } from "@/components/motion/physics-pile";
 import { EMAIL, mailto, site } from "@/content/site";
+import { cn } from "@/lib/cn";
 
-export function SiteFooter() {
+/** Leave `rule` off where a Stock band already closes the page. */
+export function SiteFooter({ rule = true }: { rule?: boolean }) {
   return (
-    <footer className="px-5 pt-24 pb-6 md:px-10 md:pt-36 md:pb-10">
-      <h2 className="font-condensed text-[clamp(4.5rem,17vw,13rem)] leading-[0.82] font-extrabold uppercase">
+    <footer className={cn("px-5 pb-6 md:px-10 md:pb-10", !rule && "pt-24 md:pt-36")}>
+      {rule && <div data-footer-rule aria-hidden className="h-[10px] bg-lead md:h-[14px]" />}
+      <h2
+        className={cn(
+          "font-condensed text-[clamp(4.5rem,17vw,13rem)] leading-[0.82] font-extrabold uppercase",
+          rule && "mt-8 md:mt-12",
+        )}
+      >
         Let’s talk
       </h2>
       <div className="mt-8 flex flex-wrap items-baseline justify-between gap-6 md:mt-12">
