@@ -123,13 +123,6 @@ export function formatDate(date: string, locale = "en-US"): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(day(date));
 }
 
-const SHORT_MONTH = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
-
-export function dateParts(date: string): { day: string; month: string; year: string } {
-  const [year, , dayOfMonth] = date.split("-");
-  return { day: String(Number(dayOfMonth)), month: SHORT_MONTH.format(day(date)), year };
-}
-
 export function rssDate(date: string): string {
   return day(date).toUTCString();
 }

@@ -1,6 +1,6 @@
 import { ProofSheet } from "@/components/home/proof-sheet";
 import { TransitionLink } from "@/components/transition/transition-link";
-import { dateParts, formatDate, type Post } from "@/blog/posts";
+import { formatDate, getPostSource, readingTime, type Post } from "@/blog/posts";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -37,9 +37,9 @@ export function PostList({ posts, titleAs = "h2", columns = 2, className }: Prop
   );
 }
 
-function PostCard({ post, titleAs: Title }: { post: Post; titleAs: "h2" | "h3" }) {
-  const { day, month, year } = dateParts(post.date);
+const slide = "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out";
 
+function PostCard({ post, titleAs: Title }: { post: Post; titleAs: "h2" | "h3" }) {
   return (
     <TransitionLink
       href={`/blog/${post.slug}`}
@@ -48,27 +48,33 @@ function PostCard({ post, titleAs: Title }: { post: Post; titleAs: "h2" | "h3" }
       aria-describedby={`post-${post.slug}-summary`}
       className="group block"
     >
-      <ProofSheet variant="frame">
-        <time
-          dateTime={post.date}
-          className="@container flex aspect-[4/3] flex-col justify-end p-5 font-condensed leading-[0.8] font-extrabold uppercase group-hover:text-stock motion-safe:transition-colors motion-safe:duration-200 md:p-7"
-        >
-          <span className="sr-only">{formatDate(post.date)}</span>
-          <span aria-hidden className="text-[44cqw] tracking-[-0.02em]">
-            {day}
-          </span>
-          <span aria-hidden className="mt-[3cqw] text-[9cqw]">
-            {month} {year}
-          </span>
-        </time>
+      <ProofSheet>
+        <div className="@container flex aspect-[4/3] items-end p-5 md:p-7">
+          {/* The ghost ink is generated content with empty alt text, so the title's text stays single. */}
+          <Title
+            id={`post-${post.slug}`}
+            lang={post.lang}
+            data-title={post.title}
+            className={cn(
+              "relative w-full font-condensed text-[16cqw] leading-[0.85] font-extrabold text-balance uppercase",
+              "before:absolute before:inset-0 before:translate-x-[0.7cqw] before:-translate-y-[0.45cqw] before:text-paper before:content-[attr(data-title)_/_''] group-hover:before:translate-0",
+              slide.replaceAll("motion-safe:", "motion-safe:before:"),
+            )}
+          >
+            <span
+              className={cn(
+                slide,
+                "relative block -translate-x-[0.2cqw] translate-y-[0.15cqw] text-ink group-hover:translate-0",
+              )}
+            >
+              {post.title}
+            </span>
+          </Title>
+        </div>
       </ProofSheet>
-      <Title
-        id={`post-${post.slug}`}
-        lang={post.lang}
-        className="mt-8 text-2xl font-bold text-balance group-hover:text-stock motion-safe:transition-colors motion-safe:duration-200 md:mt-12 md:text-3xl"
-      >
-        {post.title}
-      </Title>
+      <p className="mt-6 text-base text-stock md:mt-8">
+        <time dateTime={post.date}>{formatDate(post.date)}</time> · {readingTime(getPostSource(post.slug))} min read
+      </p>
       <p id={`post-${post.slug}-summary`} lang={post.lang} className="mt-1 max-w-[40ch] text-lg leading-snug text-lead">
         {post.summary}
       </p>

@@ -3,7 +3,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   copyFor,
-  dateParts,
   editionsOf,
   escapeXml,
   formatDate,
@@ -97,8 +96,6 @@ describe("dates", () => {
     expect(formatDate("2026-01-01")).toBe("January 1, 2026");
     expect(formatDate("2026-12-27", "pt-BR")).toBe("27 de dezembro de 2026");
     expect(rssDate("2026-12-26")).toBe("Sat, 26 Dec 2026 00:00:00 GMT");
-    expect(dateParts("2026-01-01")).toEqual({ day: "1", month: "Jan", year: "2026" });
-    expect(dateParts("2026-12-26")).toEqual({ day: "26", month: "Dec", year: "2026" });
   });
 });
 

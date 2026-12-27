@@ -167,7 +167,7 @@ Square, always (0px radius, including the physics pile tags, which override the 
 ## Components
 
 ### Proof Sheet (signature)
-*A pulled proof: the unit of emphasis.* Solid Proof Stock with Ink text via `on-stock`, square, padded 20px (40px from md), with eight Lead crop marks sitting 20px (32px from md) outside its corners. Holds the hero name and pitch, and the Experience list. Contents inside use 2px rules in the text colour (Ink, or Proof Stock inside the lens).
+*A pulled proof: the unit of emphasis.* Solid Proof Stock with Ink text via `on-stock`, square, padded 20px (40px from md), with eight Lead crop marks sitting 20px (32px from md) outside its corners. Holds the hero name and pitch, the Experience list and the blog's post cards. Contents inside use 2px rules in the text colour (Ink, or Proof Stock inside the lens).
 
 Every printed stock surface (the Proof Sheets and the Selected words band) carries a fine print grain over everything on it, ink included: a tiled SVG of contrasty grey noise blended soft-light inside an isolated surface, its midpoint set so the stock's average colour doesn't shift. Moving interface in stock (the transition curtain, the reading progress fill, the climb's controls) stays flat.
 
@@ -187,7 +187,7 @@ Every printed stock surface (the Proof Sheets and the Selected words band) carri
 *Copy set in a galley.* A Lead-framed list (10px, 14px from md), items in Title type on ink separated by 6px Type Metal rules, 20px padding (32px by 28px from md).
 
 ### Post Card
-*A proof of the day it was set.* Blog posts (the Blog page in the Lab gallery's staggered two columns, and the three newest side by side on the home page after the Lab, in a section opened by a Lead rule like the Lab's categories) are Proof Frames like the Lab's: a 4:3 opening with the date set inside in Paper condensed 800 uppercase, the day at about 44% of the frame's width over the month and year, bottom left. The title (bold, 24px, 30px from md) and the Lead summary sit below. The whole card is the link, named by its title; on hover the title and the date turn Stock, fading in only when motion is allowed.
+*A proof pulled slightly out of register.* Blog posts (the Blog page in the Lab gallery's staggered two columns, and the three newest side by side on the home page after the Lab, in a section opened by a Lead rule like the Lab's categories) are Proof Sheets: a 4:3 red stock sheet with crop marks and the print grain. The title is printed inside, bottom left, in Ink condensed 800 uppercase at about 16% of the sheet's width, with a Paper ghost of it a hair off register (up and to the right; the ink a touch the other way). Hover slides both inks into line (0.5s ease out, only when motion is allowed), leaving a clean black title. Below the sheet, a Stock line gives the date and reading time, then the Lead summary. The whole card is the link, named by its title; the ghost is generated content with empty alt text, so the title reads once.
 
 ### Reading Progress
 *The rule that inks as you read.* A post's header closes on a Lead rule (10px, 14px from md). When it reaches the top of the screen it sticks there and fills with Stock from the left as the post is read, full when the article's end comes into view; it lets go with the article. Smoothed a little with the scroll, exact under reduced motion. Decorative, so hidden from assistive tech.

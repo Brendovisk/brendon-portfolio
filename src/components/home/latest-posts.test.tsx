@@ -7,7 +7,7 @@ const posts = vi.hoisted(() => ({ list: [] as Post[] }));
 
 vi.mock("@/blog/posts", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/blog/posts")>();
-  return { ...actual, postsByDate: () => actual.postsByDate(posts.list) };
+  return { ...actual, postsByDate: () => actual.postsByDate(posts.list), getPostSource: () => "word " };
 });
 
 const { LatestPosts } = await import("./latest-posts");

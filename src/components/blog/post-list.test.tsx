@@ -1,8 +1,14 @@
 import "@/test/transition-link-mock";
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Post } from "@/blog/posts";
-import { PostList } from "./post-list";
+
+vi.mock("@/blog/posts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/blog/posts")>()),
+  getPostSource: (slug: string) => "word ".repeat(slug === "second" ? 460 : 2300),
+}));
+
+const { PostList } = await import("./post-list");
 
 const posts: Post[] = [
   { slug: "second", title: "Second post", summary: "The newer one.", date: "2026-03-01" },
@@ -19,7 +25,6 @@ describe("PostList", () => {
     expect(link).toHaveAttribute("href", "/blog/second");
     expect(link).toHaveAttribute("data-transition-label", "Blog");
     expect(link).toHaveAccessibleDescription("The newer one.");
-    expect(within(link).getByText("March 1, 2026").closest("time")).toHaveAttribute("dateTime", "2026-03-01");
     expect(link.querySelectorAll("[data-crop-mark]")).toHaveLength(8);
     expect(within(items[1]).getByRole("link", { name: "First post" })).toHaveAttribute("href", "/blog/first");
   });
@@ -42,12 +47,21 @@ describe("PostList", () => {
     expect(screen.getByRole("heading", { name: "First post" })).not.toHaveAttribute("lang");
   });
 
-  it("sets the date in the frame for the eye and reads it in full to assistive tech", () => {
+  it("prints the title on the sheet once, its ghost ink drawn as generated content with empty alt text", () => {
     render(<PostList posts={posts} />);
-    const date = screen.getByText("March 1, 2026").closest("time")!;
-    expect(screen.getByText("March 1, 2026")).toHaveClass("sr-only");
-    const parts = [...date.querySelectorAll("[aria-hidden]")].map((part) => part.textContent);
-    expect(parts).toEqual(["1", "Mar 2026"]);
+    const title = screen.getByRole("heading", { name: "Second post" });
+    expect(title.textContent).toBe("Second post");
+    expect(title).toHaveAttribute("data-title", "Second post");
+    expect(title).toHaveClass("before:content-[attr(data-title)_/_'']");
+    expect(title.closest(".on-stock")).toContainElement(title);
+  });
+
+  it("shows the date and reading time under the sheet", () => {
+    render(<PostList posts={posts} />);
+    const [second, first] = screen.getAllByRole("link");
+    expect(within(second).getByText("March 1, 2026")).toHaveAttribute("dateTime", "2026-03-01");
+    expect(second).toHaveTextContent("March 1, 2026 · 2 min read");
+    expect(first).toHaveTextContent("January 15, 2026 · 10 min read");
   });
 
   it("staggers every second card in two columns, and sets three side by side", () => {
@@ -61,11 +75,13 @@ describe("PostList", () => {
     expect(three.querySelector("li")).not.toHaveClass("md:col-span-6");
   });
 
-  it("only fades the hover colour in when motion is allowed", () => {
+  it("only slides the inks into register when motion is allowed", () => {
     render(<PostList posts={posts} />);
     const title = screen.getByRole("heading", { name: "Second post" });
-    expect(title).toHaveClass("group-hover:text-stock", "motion-safe:transition-colors");
-    expect(title).not.toHaveClass("transition-colors");
+    const ink = title.querySelector("span")!;
+    expect(title).toHaveClass("group-hover:before:translate-0", "motion-safe:before:transition-transform");
+    expect(ink).toHaveClass("group-hover:translate-0", "motion-safe:transition-transform");
+    expect(ink).not.toHaveClass("transition-transform");
   });
 
   it("says so when there are no posts yet", () => {
