@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import Image, { type StaticImageData } from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -93,6 +93,18 @@ export function ZoomableImage({
     })();
   }, [contextSafe, fromThumb, lenis]);
 
+  // A locked Lenis cancels every touch move, pinches included, so it leaves the dialog's touches alone and
+  // only one finger is stopped here, so it can't scroll the page behind. React adds touch listeners passive.
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    const pan = (e: TouchEvent) => {
+      if (e.touches.length < 2 && e.cancelable) e.preventDefault();
+    };
+    el.addEventListener("touchmove", pan, { passive: false });
+    return () => el.removeEventListener("touchmove", pan);
+  }, []);
+
   return (
     <div ref={root}>
       <button
@@ -108,6 +120,7 @@ export function ZoomableImage({
       <dialog
         ref={dialog}
         aria-label={alt}
+        data-lenis-prevent-touch
         onClick={(e) => {
           if (e.target !== large.current) close();
         }}

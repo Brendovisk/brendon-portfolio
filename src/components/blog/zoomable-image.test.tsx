@@ -90,6 +90,22 @@ describe("ZoomableImage", () => {
     vi.restoreAllMocks();
   });
 
+  it("lets two fingers pinch the open image but stops one from scrolling the page behind", () => {
+    const { unmount } = renderImage();
+    const dialog = document.querySelector("dialog")!;
+    expect(dialog).toHaveAttribute("data-lenis-prevent-touch");
+    const move = (fingers: number) => {
+      const e = new Event("touchmove", { bubbles: true, cancelable: true });
+      Object.defineProperty(e, "touches", { value: { length: fingers } });
+      dialog.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    expect(move(1)).toBe(true);
+    expect(move(2)).toBe(false);
+    unmount();
+    expect(move(1)).toBe(false);
+  });
+
   it("leaves no tweens running after unmount", () => {
     const { unmount } = renderImage();
     fireEvent.click(screen.getByRole("button", { name: /Expand image/ }));
