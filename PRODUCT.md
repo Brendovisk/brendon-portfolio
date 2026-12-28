@@ -8,11 +8,11 @@ web
 
 ## Users
 
-Recruiters and engineering managers at product companies hiring for full-time, remote frontend roles (US/EU). They arrive from a job application, LinkedIn or a referral, usually scanning several candidates, and decide in minutes whether Brendon is worth an interview.
+Anyone who wants to see what Brendon builds: engineers, designers and the wider dev community, and people who meet his work through LinkedIn, GitHub or a shared link. Some only skim the first screen; the curious stay to open the Lab, the blog, the console or the source.
 
 ## Product Purpose
 
-The personal portfolio of Brendon Franco, Software Engineer. It exists to get Brendon interviews. Success: a hiring manager leaves convinced he can turn designs into precise, fast, production-grade interfaces, and emails him.
+The personal portfolio of Brendon Franco, Software Engineer: his corner of the web to show his craft, share experiments and write. Success: a visitor leaves convinced he turns designs into precise, fast, production-grade interfaces, remembers the site, and knows how to reach him.
 
 ## Positioning
 
@@ -20,7 +20,7 @@ Brendon is an engineer who cares about how things look and feel, not a designer.
 
 ## Operating Context
 
-- Visitors compare several candidate portfolios in a row, often on a laptop during work hours, sometimes on a phone from a LinkedIn link.
+- Visitors often arrive on a laptop, sometimes on a phone from a LinkedIn link, and decide within seconds whether to stay and explore.
 - Technical reviewers may open DevTools, check Lighthouse, or read the public GitHub repo (github.com/Brendovisk/brendon-portfolio).
 
 ## Capabilities and Constraints
@@ -46,7 +46,7 @@ Brendon is an engineer who cares about how things look and feel, not a designer.
 ## Product Principles
 
 1. The site is the case study: every effect must be finished, smooth and inspectable, because there's no other work to point to.
-2. A hiring manager gets who, what and how to reach him within the first screen, without waiting on animation.
+2. Any visitor gets who, what and how to reach him within the first screen, without waiting on animation.
 3. Show craft through execution quality, not volume of effects; each effect earns its place.
 4. Honest claims only: no fabricated work, numbers or logos.
 5. Email is the single conversion; it's reachable from every page.
