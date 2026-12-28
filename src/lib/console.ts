@@ -17,7 +17,7 @@ const COMMANDS = [
   ["brendon.gravity(-1)", "type falls up (0 floats it, 1 puts it back)"],
   ["brendon.shake()", "throws every pile on the page into the air"],
   ["brendon.portrait()", "lists my seasonal portraits"],
-  ["brendon.hire()", "starts an email to me"],
+  ["brendon.email()", "starts an email to me"],
   ["brendon.resume()", "opens my resume"],
   ["brendon.source()", "opens the code for this site"],
 ] as const;
@@ -53,7 +53,7 @@ function portraitCalendar(today: Date) {
 
 export function greet() {
   console.log(
-    `%cBRENDON FRANCO%c\n\nHey, curious one. This site is set by hand in Next.js, GSAP, Matter.js and raw WebGL.\n%cThe source is open: ${site.source}\nHiring? ${EMAIL}\n\n%cType %cbrendon.help()%c for a few toys.`,
+    `%cBRENDON FRANCO%c\n\nHey, curious one. This site is set by hand in Next.js, GSAP, Matter.js and raw WebGL.\n%cThe source is open: ${site.source}\nSay hi: ${EMAIL}\n\n%cType %cbrendon.help()%c for a few toys.`,
     BANNER,
     "",
     TEXT,
@@ -117,7 +117,7 @@ export function createConsoleApi(open: Open = openUrl) {
           : "Back to the everyday portrait.",
       );
     },
-    hire() {
+    email() {
       say(`Opening an email to ${EMAIL}. Talk soon.`);
       open(mailto, false);
     },

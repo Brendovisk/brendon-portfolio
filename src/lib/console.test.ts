@@ -33,7 +33,7 @@ describe("installConsole", () => {
 describe("console API", () => {
   it("lists every command in help", () => {
     createConsoleApi().help();
-    for (const command of ["gravity", "shake", "portrait", "hire", "resume", "source"]) {
+    for (const command of ["gravity", "shake", "portrait", "email", "resume", "source"]) {
       expect(lastLine()).toContain(`brendon.${command}(`);
     }
   });
@@ -118,7 +118,7 @@ describe("console API", () => {
   it("opens the email, the resume and the source", () => {
     const open = vi.fn();
     const api = createConsoleApi(open);
-    api.hire();
+    api.email();
     expect(lastLine()).toContain(EMAIL);
     api.resume();
     api.source();
