@@ -7,7 +7,11 @@ export function LatestPosts({ count = 3 }: { count?: number }) {
   if (!posts.length) return null;
 
   return (
-    <section aria-labelledby="blog-title" className="mx-5 border-t-[10px] border-lead pt-8 pb-28 md:mx-10 md:border-t-[14px] md:pt-12 md:pb-40">
+    <section
+      aria-labelledby="blog-title"
+      data-climb-ledge
+      className="mx-5 border-t-[10px] border-lead pt-8 pb-28 md:mx-10 md:border-t-[14px] md:pt-12 md:pb-40"
+    >
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2
           id="blog-title"

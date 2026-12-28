@@ -44,7 +44,8 @@ const visible = (el: Element) =>
 
 /**
  * The solid parts of the page, in page coordinates. Fixed and sticky elements move with the screen, so
- * they're left out, as is anything marked `data-climb-ignore`. A turned element (the physics letters and
+ * they're left out, as is anything marked `data-climb-ignore`. The borders of an element marked `data-climb-ledge`
+ * are solid only from above, so a rule across the page is a ledge, not a ceiling. A turned element (the physics letters and
  * piles) counts as one tilted box, text and all. A big filled box with content in it is a section's
  * background, not a wall. Everything is cut to what its ancestors' overflow lets show.
  */
@@ -184,7 +185,8 @@ export function readTerrain(root: HTMLElement = document.body): Box[] {
       else blocks.push(box);
       continue;
     }
-    if (!turnedEl)
+    if (!turnedEl) {
+      const ledge = el.hasAttribute("data-climb-ledge");
       for (const side of borderBoxes(toPage(rect), {
         top: parseFloat(style.borderTopWidth) || 0,
         right: parseFloat(style.borderRightWidth) || 0,
@@ -192,8 +194,9 @@ export function readTerrain(root: HTMLElement = document.body): Box[] {
         left: parseFloat(style.borderLeftWidth) || 0,
       })) {
         const cut = shown(el, side);
-        if (cut) blocks.push(cut);
+        if (cut) blocks.push(ledge ? { ...cut, oneWay: true } : cut);
       }
+    }
   }
 
   return [

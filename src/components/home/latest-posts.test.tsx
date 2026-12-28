@@ -34,6 +34,12 @@ describe("LatestPosts", () => {
     expect(section.getByRole("link", { name: "Post 4" })).toHaveAttribute("href", "/blog/post-4");
   });
 
+  it("opens with a rule the climb can pass up through and stand on", () => {
+    posts.list = [post(1)];
+    render(<LatestPosts />);
+    expect(screen.getByRole("region", { name: "Blog" })).toHaveAttribute("data-climb-ledge");
+  });
+
   it("is left out until there is a post", () => {
     posts.list = [];
     const { container } = render(<LatestPosts />);
